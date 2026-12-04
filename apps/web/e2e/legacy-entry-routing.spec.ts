@@ -46,7 +46,7 @@ test('educational analysis shares the approved header, focus and mobile navigati
     await page.getByRole('link',{name:'Defense Planner',exact:true}).press('Enter');
     await expect(page).toHaveURL(/\/demo$/);
     await expect(page.getByRole('heading',{name:'Defense Frontier',exact:true})).toBeFocused();
-    await expect(page.getByRole('button',{name:'Calculate alternatives ↗',exact:true})).toBeEnabled();
+    await expect(page.getByRole('button',{name:'Calculate alternatives',exact:true})).toBeEnabled();
     await expect(page.locator('.instrumentTabs')).toHaveCount(0);
   }
 });

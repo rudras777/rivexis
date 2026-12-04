@@ -1,0 +1,87 @@
+/* Rivexis approved Ethereum orbit design. Loaded after existing components. */
+:root{
+ --color-background:#090909;--color-background-deep:#050505;
+ --color-surface:#101010;--color-surface-black:#000000;--color-surface-elevated:#191919;--color-surface-hover:#1D1D1D;
+ --color-accent:#CDE84E;--color-accent-hover:#BBD63D;--color-accent-active:#AEC832;--color-accent-muted:#A5B64B;
+ --color-text-primary:#F5F5F5;--color-text-secondary:#B3B3B3;--color-text-tertiary:#A3A3A3;--color-text-on-accent:#090909;
+ --color-border:#292929;--color-border-subtle:#1C1C1C;--color-border-active:#CDE84E;
+ --color-success:#91C967;--color-warning:#D6AE56;--color-danger:#DE6565;--color-information:#A3A3A3;
+ --brand:var(--color-accent);--brand-hover:var(--color-accent-hover);--control-primary-hover:var(--color-accent-hover);
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--bg:var(--color-background);--surface:var(--color-surface-black);--elevated:var(--color-surface-elevated);--inset:var(--color-surface);
+ --soft:var(--color-accent);--pale:var(--color-text-primary);--bronze:var(--color-text-tertiary);
+ --text:var(--color-text-primary);--secondary:var(--color-text-secondary);--text-muted:var(--color-text-tertiary);
+ --border:var(--color-border);--border-strong:#767676;--control-hover:var(--color-surface-hover);--control-selected:var(--color-surface-hover);
+ --danger:var(--color-danger);--warn:var(--color-warning);--ok:var(--color-success);
+ --danger-soft:#2B1919;--warn-soft:#292217;--ok-soft:#19251A;
+ --panel-gap:28px;--panel-radius:10px;--control-radius:8px;
+}
+:root[data-theme=light]{--brand:var(--color-accent);--brand-hover:var(--color-accent-hover);--soft:#596900;--pale:#394500;--bronze:#555555;--border:#D4D4D4;--border-strong:#737373}
+body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
+:root :is(a,button).button{background:var(--brand);border-color:var(--brand);color:var(--color-text-on-accent);box-shadow:none}
+:root :is(a,button).button:not(:disabled):not([aria-disabled=true]):hover{background:var(--brand-hover);border-color:var(--brand-hover);color:var(--color-text-on-accent)}
+:root :is(a,button).button:not(:disabled):not([aria-disabled=true]):active{background:var(--color-accent-active);border-color:var(--color-accent-active)}
+:root[data-theme=dark] ::selection{background:var(--brand);color:#090909}
+:root[data-theme=dark] :focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+:root[data-theme=dark] :is(.instrumentPanel,.panel,.settingsPanel,.historyPanel,.formSection,.accountSettingsPanel,.shellStateCard,.lookupBar:not(.demoBoundary),.marketContext,.frontierChart,.contractRead,.formCard,.modal,.modalCard,.workspaceDropdown,.connectionDialog){background:var(--surface);border-color:var(--border);box-shadow:none;border-radius:10px}
+:root[data-theme=dark] :is(.instrumentPanel,.accountSettingsPanel,.settingsPanel,.historyPanel,.formSection){padding:clamp(24px,2.1vw,32px)}
+:root[data-theme=dark] :is(.overviewMetric,.metricRibbon>div,.shockControl){background:transparent;box-shadow:none}
+:root[data-theme=dark] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:var(--inset);color:var(--text);border-color:var(--border-strong)}
+:root[data-theme=dark] :is(.top,.workspaceHeaderBar,.workspaceScope){background:var(--bg)}
+.folioNav{border-bottom:0;box-shadow:none}
+.folioNav>.brand{width:clamp(142px,13vw,205px)}
+.folioNav .desktopPublicNav{gap:clamp(8px,1.7vw,28px)}
+.folioNav .desktopPublicNav a{font-size:15px;color:var(--text)}
+.folioNav .authActions .button{padding-inline:24px}
+.composedHome .continuousHero.folioHero{
+ display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+ align-items:center;gap:clamp(16px,2vw,36px);text-align:left;
+ min-height:clamp(620px,calc(100svh - 100px),920px);
+ padding:clamp(40px,6vh,90px) max(6vw,32px) clamp(56px,8vh,100px);
+ isolation:isolate;overflow:hidden
+}
+:root[data-theme=dark] .composedHome .continuousHero.folioHero{background:radial-gradient(ellipse at 76% 58%,#141414 0%,#101010 40%,#090909 82%)}
+.composedHome .continuousHero .folioHeroCopy{position:relative;z-index:2;max-width:none;width:100%;margin:0}
+.composedHome .continuousHero h1{font-size:clamp(42px,4.15vw,76px);font-weight:400;line-height:1.12;letter-spacing:-.045em;margin:0 0 26px}
+.composedHome .continuousHero h1 em{display:inline-block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:var(--soft);white-space:normal;letter-spacing:-.045em}
+.composedHome .continuousHero .folioLead{max-width:590px;margin:0 0 36px;font-size:clamp(16px,1.45vw,22px);line-height:1.6;color:var(--text)}
+.composedHome .continuousHero .authActions{justify-content:flex-start;gap:18px}
+.composedHome .continuousHero .authActions :is(.button,.ghost){min-height:54px;min-width:150px;padding-inline:28px;font-size:16px;border-radius:9px}
+.composedHome .continuousHero .authActions .button{min-width:200px}
+.ethereumOrbitArt{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none}
+.ethereumOrbitVisual{position:relative;flex:none;width:min(116%,82.6svh,915px);aspect-ratio:1280/1147}
+.ethereumOrbitArt img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:1280/1147;object-fit:contain}
+.orbitArc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.orbitRear{z-index:0}.orbitFront{z-index:2}
+.composedHome :is(.claritySection,.liquidationShowcase,.gasShowcase,.defenseShowcase,.methodologyFolio,.folioClosing){padding-block:clamp(48px,6vw,96px)}
+.composedHome :is(.showcaseLayout,.gasLayout,.defenseLayout,.clarityLayout){margin-top:0}
+.composedHome .methodologySteps article{box-shadow:none}
+.composedHome .methodologySteps article>span{display:none}
+.composedHome .productVisual .visualCanvas{background:transparent}
+@media(max-width:1100px){.folioNav .desktopPublicNav{gap:6px}.folioNav .desktopPublicNav a{font-size:13px}.composedHome .continuousHero.folioHero{padding-inline:5vw}}
+@media(max-width:850px){.composedHome .continuousHero.folioHero{grid-template-columns:1fr;min-height:0;padding:48px 6vw 52px;gap:24px}.composedHome .continuousHero h1{font-size:clamp(38px,6.7vw,60px)}.ethereumOrbitArt{max-width:560px;width:100%;margin-inline:auto}.ethereumOrbitVisual{width:100%}.composedHome .continuousHero .folioLead{font-size:17px;margin-bottom:26px}}
+@media(max-width:600px){.folioNav>.brand{width:133px}.composedHome .continuousHero.folioHero{padding:40px 24px 36px}.composedHome .continuousHero h1{font-size:clamp(34px,8vw,48px)}.composedHome .continuousHero .authActions{gap:10px;flex-wrap:wrap}.composedHome .continuousHero .authActions :is(.button,.ghost){min-width:0;min-height:48px;font-size:14px;padding-inline:18px}.composedHome .continuousHero .authActions .button{min-width:0}.composedHome .continuousHero .folioLead{font-size:16px}}
+@media(forced-colors:active){.ethereumOrbitArt{display:none}.composedHome .continuousHero.folioHero{grid-template-columns:1fr}}
+
+/* Open analytical hierarchy; reserve black grouping for actual controls and evidence. */
+.functionIcon,.infoButton{color:var(--text-muted)}
+.workspaceNavGroup>button[data-active=true] .functionIcon,.workspaceGroupedNav>a[aria-current=page] .functionIcon{color:currentColor}
+.instrumentHeader{margin-bottom:40px}
+.workspaceMain h1,.authEntry .formCard h1{font-size:clamp(26px,2.6vw,36px);font-weight:500}
+.researchSections section{grid-template-columns:minmax(0,1fr)}
+.researchSections h2{font-size:24px}
+.eyebrow{letter-spacing:.03em;color:var(--secondary)}
+:root[data-theme=dark] :is(table,.tableScroll,.tableWrap,.accountMenu nav,.workspaceMobileNav nav,.infoTooltip,.codeBlock,pre){background:var(--color-surface-black);box-shadow:none}
+:root[data-theme=dark] .productFooter{background:var(--color-background-deep);border-top:0}
+:root[data-theme=dark] .instrumentPanel .frontierChart{border:0;border-top:1px solid var(--border);border-radius:0;padding-inline:0;background:transparent}
+.exposureThread::before{display:none}.exposureThread h3{margin-top:0}
+.authEntry.formPage{display:flex;flex-direction:column;gap:32px;max-width:560px;padding:48px 24px 64px}
+.authEditorial{width:100%;gap:20px}.authIdentity .brand{width:220px;margin-bottom:16px}.authEditorial>small{font-size:12px}
+.authEntry .formCard{max-width:none;padding:28px}
+.composedHome .productVisual .visualCanvas{display:grid;gap:24px;min-height:0;aspect-ratio:auto;padding-bottom:var(--space-7)}
+.composedHome .productVisual .visualCanvas .compositionCard{position:static;inset:auto;width:auto;max-width:none;margin:0;padding:0;transform:none}
+.composedHome .productVisual .compositionCard::before{content:none}
+.composedHome .defenseVisual .comparisonColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;height:auto;min-height:0;margin:0}
+.healthAxisRisk,.healthAxisBoundary{background:var(--warn)}
+.observationChart{--bronze:var(--warn)}

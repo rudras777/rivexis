@@ -7,7 +7,7 @@ export function usePublicSession(){return useQuery({queryKey:["public-session"],
 export function AuthActions({destination="/workspace",signupLabel="Sign up"}:{destination?:string;signupLabel?:string}){
   const q=usePublicSession(),signedIn=!!q.data?.authenticated&&q.data.email_verified;
   // Session-dependent entries load on selection, without speculative form/workspace work.
-  return <div className="authActions"><Link prefetch={false} className="ghost" href={authHref("/login",destination)}>Log in</Link><Link prefetch={false} className="button" href={signedIn?destination:authHref("/signup",destination)}>{signedIn?"Open dashboard":signupLabel}<span aria-hidden="true">↗</span></Link></div>;
+  return <div className="authActions"><Link prefetch={false} className="ghost" href={authHref("/login",destination)}>Log in</Link><Link prefetch={false} className="button" href={signedIn?destination:authHref("/signup",destination)}>{signedIn?"Open dashboard":signupLabel}</Link></div>;
 }
 export function FeatureLink({destination,children,className="textButton"}:{destination:string;children:React.ReactNode;className?:string}){
   const q=usePublicSession();return <Link prefetch={false} className={className} href={q.data?.authenticated&&q.data.email_verified?destination:authHref("/login",destination)}>{children}</Link>;

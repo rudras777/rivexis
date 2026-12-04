@@ -37,19 +37,28 @@ test('public skip navigation moves keyboard focus to the page content',async({pa
     await expect(page.locator('#main-content')).toBeFocused();
   }
 });
-test('landing diagrams and grouped resources remain legible across fourteen viewport and theme combinations',async({page,request})=>{
+test('landing model evidence and grouped resources remain legible across fourteen viewport and theme combinations',async({page})=>{
   test.setTimeout(90000);await setup(page);await page.emulateMedia({reducedMotion:'reduce'});
-  const assets=['liquidation-inputs.svg','transaction-assessment.svg','defense-branches.svg'];
-  let bytes=0;
-  for(const asset of assets){const response=await request.get('/diagrams/'+asset);expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/svg+xml');const svg=await response.text();bytes+=Buffer.byteLength(svg);expect(svg).toContain('<title');expect(svg).toContain('<desc');expect(svg).not.toMatch(/id="(?:halo|glass)"|fill="url\(#(?:halo|glass)\)"/);expect(svg).not.toMatch(/<script|<foreignObject|<image|(?:href|src)\s*=|\bon\w+=/i);}
-  expect(bytes).toBeLessThan(25000);
+  const legacyArtwork:string[]=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/diagrams/'))legacyArtwork.push(r.url())});
   for(const theme of ['dark','light'])for(const width of [320,390,768,1024,1440,1920,2560]){
     await page.setViewportSize({width,height:1000});await page.addInitScript(t=>localStorage.setItem('rivexis_theme',t),theme);await page.goto('/',{waitUntil:'domcontentloaded'});
-    await expect(page.locator('.featureDiagram')).toHaveCount(3);
-    for(const image of await page.locator('.featureDiagram').all()){await image.scrollIntoViewIfNeeded();await expect(image).toHaveJSProperty('complete',true);await expect(image).toHaveJSProperty('naturalWidth',600);expect((await image.getAttribute('alt'))!.length).toBeGreaterThan(40);const box=await image.boundingBox();expect(box!.height).toBeGreaterThan(box!.width);expect(box!.width).toBeGreaterThanOrEqual(270);expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width);}
-    for(const figure of await page.locator('.productVisual').all()){const frame=await figure.boundingBox(),canvas=await figure.locator('.visualCanvas').boundingBox();for(const card of await figure.locator('.compositionCard').all()){const style=await card.evaluate(el=>{const s=getComputedStyle(el);return{background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow}});expect(style).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none'});const box=await card.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(frame!.x);expect(box!.x+box!.width).toBeLessThanOrEqual(frame!.x+frame!.width);expect(box!.y+box!.height,`${theme} ${width}px ${await card.getAttribute('class')} caption clearance`).toBeLessThanOrEqual(canvas!.y+canvas!.height-32);}}
-    for(const figure of await page.locator('.productVisual').all()){const style=await figure.evaluate(el=>{const s=getComputedStyle(el);return{background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow,last:el.lastElementChild?.tagName}});expect(style).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none',last:'FIGCAPTION'});const canvas=await figure.locator('.visualCanvas').boundingBox(),caption=await figure.locator('figcaption').boundingBox();expect(caption!.y+.5,'caption follows canvas within half a CSS pixel of fractional-coordinate rounding').toBeGreaterThanOrEqual(canvas!.y+canvas!.height);}
-    const footer=page.getByRole('contentinfo');await expect(footer.getByRole('heading')).toHaveText(['Resources','Company','Trust']);await expect(footer.locator('a[href*="linkedin"]')).toHaveCount(0);await expect(footer.locator('a[href*="github.com"]')).toHaveCount(0);expect(await footer.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    await expect(page.locator('.featureDiagram')).toHaveCount(0);expect(legacyArtwork).toEqual([]);
+    // Read geometry together in one layout frame; retain every clearance and style assertion.
+    const figures=await page.locator('.productVisual').evaluateAll(elements=>{
+      const rect=(element:Element)=>{const {x,y,width,height}=element.getBoundingClientRect();return{x,y,width,height}};
+      const style=(element:Element)=>{const s=getComputedStyle(element);return{background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow}};
+      return elements.map(figure=>({frame:rect(figure),canvas:rect(figure.querySelector('.visualCanvas')!),caption:rect(figure.querySelector('figcaption')!),style:style(figure),last:figure.lastElementChild?.tagName,cards:Array.from(figure.querySelectorAll('.compositionCard'),card=>({box:rect(card),style:style(card),className:card.className}))}));
+    });
+    for(const {frame,canvas,caption,style,last,cards} of figures){
+      for(const card of cards){
+        expect(card.style).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none'});
+        expect(card.box.x).toBeGreaterThanOrEqual(frame.x);expect(card.box.x+card.box.width).toBeLessThanOrEqual(frame.x+frame.width);
+        expect(card.box.y+card.box.height,`${theme} ${width}px ${card.className} caption clearance`).toBeLessThanOrEqual(canvas.y+canvas.height-32);
+      }
+      expect({...style,last}).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none',last:'FIGCAPTION'});
+      expect(caption.y+.5,'caption follows canvas within half a CSS pixel of fractional-coordinate rounding').toBeGreaterThanOrEqual(canvas.y+canvas.height);
+    }
+    const footer=page.getByRole('contentinfo');await expect(footer.getByRole('heading')).toHaveText(['Resources','Company','Trust']);await expect(footer.locator('a[href*="linkedin"]')).toHaveCount(0);await expect(footer.locator('a[href*="github.com"]')).toHaveCount(0);expect(await footer.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(theme==='dark'?'rgb(5, 5, 5)':'rgba(0, 0, 0, 0)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${theme} ${width}`).toBe(true);
     for(const selector of ['.showcaseLayout','.gasLayout','.defenseLayout']){
       const layout=page.locator(selector),frame=await layout.boundingBox(),copy=await layout.locator(':scope>div').first().boundingBox(),art=await layout.locator(':scope>.productVisual').boundingBox();
@@ -66,7 +75,7 @@ test('landing diagrams and grouped resources remain legible across fourteen view
 test('landing footer resources resolve without motion controls and preserve device preferences',async({page,request})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});const footer=page.getByRole('contentinfo');
   for(const href of ['/methodology','/docs','/about','/security','/demo']){await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);expect((await request.get(href)).ok()).toBe(true);}
-  await expect(footer.locator('.publicMotionPreferences')).toHaveCount(0);await expect(footer.getByRole('button',{name:/background motion/i})).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveAttribute('data-moving','true');await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground')).toHaveAttribute('data-moving','false');await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);
+  await expect(footer.locator('.publicMotionPreferences')).toHaveCount(0);await expect(footer.getByRole('button',{name:/background motion/i})).toHaveCount(0);await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);
 });
 async function setup(page:Page,member=false){
   await page.route('**/health',r=>r.fulfill({status:200,json:{status:'ready'}}));
@@ -76,7 +85,7 @@ async function setup(page:Page,member=false){
 }
 test('guest feature entries preserve their destination and direct protected URLs withhold analysis',async({page})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});
-  await expect(page.getByRole('heading',{level:1})).toHaveText('See beyond the position.Understand the risk.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('See beyond the market.Understand the risk.');
   await expect(page.locator('.folioNav').getByRole('link',{name:'Log in',exact:true})).toBeVisible();
   await expect(page.locator('.folioNav').getByRole('link',{name:'Sign up',exact:false})).toBeVisible();
   await page.getByRole('link',{name:'Open GasGuard',exact:false}).click();
@@ -92,7 +101,7 @@ test('interactive educational analysis also requires a verified free account',as
   await expect(page.getByRole('button',{name:'Explore a hypothetical sample',exact:true})).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Log in again',exact:true})).toHaveAttribute('href','/login?next=%2Fdemo');
   await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('slider')).toHaveCount(0);
-  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(1);
+  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();
 });
 test('returning-user login opens the allowlisted feature without exposing credentials',async({page})=>{
   await setup(page);await page.route('**/api/v1/auth/web/login',async r=>{await setup(page,true);return r.fulfill({status:200,json:{csrf_token:'ENTRY_TEST_CSRF'}})});

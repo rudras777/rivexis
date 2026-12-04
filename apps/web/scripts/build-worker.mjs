@@ -12,7 +12,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const vinext=fileURLToPath(new URL('./cli.js',import.meta.resolve('vinext')));
 const wrangler=fileURLToPath(new URL('../bin/wrangler.js',import.meta.resolve('wrangler')));
 const config=path.join(root,'dist/server/wrangler.json');
-const documents=[{pathname:'/',asset:PUBLIC_DOCUMENT_ASSET,heading:'See beyond the position'},
+const documents=[{pathname:'/',asset:PUBLIC_DOCUMENT_ASSET,heading:'See beyond the market'},
  {pathname:'/forgot-password',asset:PUBLIC_RECOVERY_ASSET,heading:'Reset password'}];
 const result=spawnSync(process.execPath,[vinext,'build'],{cwd:root,stdio:'inherit',env:process.env,windowsHide:true});
 if(result.error)throw result.error;

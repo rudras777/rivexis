@@ -29,12 +29,12 @@ test('a late inspection cannot overwrite an explicitly selected educational samp
 for(const control of ['Token amount','Action','Asset','Transaction position'])for(const outcome of ['success','failure'])test(`${control} edit suppresses an obsolete transaction ${outcome}`,async({page})=>{
  const fixture=snapshot();fixture.positions.push({...fixture.positions[0],id:'second-position'});
  await page.route('**/api/v1/defi/snapshot',r=>r.fulfill({json:fixture}));const pending:Route[]=[];await page.route('**/api/v1/defi/transaction',r=>{pending.push(r)});
- await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByLabel('Public Ethereum address').fill(addressA);await page.getByRole('button',{name:'Inspect wallet',exact:true}).click();await expect(page.getByText('ON-CHAIN SNAPSHOT',{exact:true})).toBeVisible();await openWorkspaceView(page,'transactions');await page.getByLabel('Token amount').fill('1');await page.getByRole('button',{name:'Preview transaction ↗'}).click();await expect.poll(()=>pending.length).toBe(1);
+ await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByLabel('Public Ethereum address').fill(addressA);await page.getByRole('button',{name:'Inspect wallet',exact:true}).click();await expect(page.getByText('ON-CHAIN SNAPSHOT',{exact:true})).toBeVisible();await openWorkspaceView(page,'transactions');await page.getByLabel('Token amount').fill('1');await page.getByRole('button',{name:'Preview transaction'}).click();await expect.poll(()=>pending.length).toBe(1);
  if(control==='Token amount')await page.getByLabel(control).fill('2');else if(control==='Action')await page.getByLabel(control,{exact:true}).selectOption('supply');else if(control==='Asset')await page.getByLabel(control,{exact:true}).selectOption(fixture.positions[0].reserves[0].asset);else await page.getByLabel(control).selectOption('second-position');
- await page.getByRole('button',{name:'Preview transaction ↗'}).click();await expect.poll(()=>pending.length).toBe(2);
+ await page.getByRole('button',{name:'Preview transaction'}).click();await expect.poll(()=>pending.length).toBe(2);
  const response=page.waitForResponse('**/api/v1/defi/transaction');await pending[0].fulfill(outcome==='failure'?{status:503,json:{detail:'OBSOLETE_PROVIDER_ERROR'}}:{json:{status:'PREVIEW_ONLY',simulation:'SUCCEEDED_AT_BLOCK',blockNumber:'OBSOLETE_BLOCK',before:{healthFactorRaw:'1333333333333333333'},after:{healthFactorRaw:'1400000000000000000'},blockers:[],warnings:[]}});await response;
  await expect(page.getByRole('heading',{name:'SUCCEEDED AT BLOCK'})).toHaveCount(0);await expect(page.locator('.defiWorkspace [role=alert]')).toHaveCount(0);await expect(page.getByRole('button',{name:'Simulating…'})).toBeDisabled();
- await pending[1].fulfill({status:503,json:{detail:'CURRENT_PROVIDER_ERROR'}});await expect(page.locator('.defiWorkspace [role=alert]')).toHaveText('CURRENT_PROVIDER_ERROR');await expect(page.getByRole('button',{name:'Preview transaction ↗'})).toBeEnabled();
+ await pending[1].fulfill({status:503,json:{detail:'CURRENT_PROVIDER_ERROR'}});await expect(page.locator('.defiWorkspace [role=alert]')).toHaveText('CURRENT_PROVIDER_ERROR');await expect(page.getByRole('button',{name:'Preview transaction'})).toBeEnabled();
 });
 
 test('late refresh failure cannot mark a different wallet unavailable',async({page})=>{
@@ -59,7 +59,7 @@ test('a late empty report response cannot erase a newer loaded list or its succe
 });
 
 test('a stale save completion does not announce success for a replaced comparison',async({page})=>{
- let pending:Route|undefined;await page.route('**/api/v1/defi-reports',r=>{pending=r});await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();await openWorkspaceView(page,'reports');
+ let pending:Route|undefined;await page.route('**/api/v1/defi-reports',r=>{pending=r});await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives'}).click();await openWorkspaceView(page,'reports');
  const requests:string[]=[];page.on('request',request=>requests.push(new URL(request.url()).pathname));
  await page.evaluate(()=>{const events:unknown[]=[];(window as any).__saveClickEvidence=events;for(const type of ['pointerdown','pointerup','click'])document.addEventListener(type,event=>{const target=event.target as HTMLElement;events.push({type,button:target.closest('button')?.textContent?.trim(),tag:target.tagName})},true)});
  try{await page.getByRole('button',{name:'Save comparison to account',exact:true}).click();await expect.poll(()=>Boolean(pending)).toBe(true)}finally{
@@ -68,7 +68,7 @@ test('a stale save completion does not announce success for a replaced compariso
  await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();const response=page.waitForResponse('**/api/v1/defi-reports');await pending!.fulfill({json:{id:'OBSOLETE_SAVE'}});await response;await expect(page.locator('.defiWorkspace > .success[role=status]')).toHaveCount(0);await expect(page.getByText(/Report saved:/)).toHaveCount(0);await expect(page.locator('.defiWorkspace section').filter({has:page.getByRole('heading',{name:'Check for changes, with limits.',exact:true})}).getByRole('status')).toHaveText('No background monitoring is active.');
 });
 
-for(const destination of ['Stress-test this position →','Open Defense Frontier →'])test(`inspected wallet stays visible after navigating with ${destination}`,async({page})=>{
+for(const destination of ['Stress-test this position','Open Defense Frontier'])test(`inspected wallet stays visible after navigating with ${destination}`,async({page})=>{
  await page.route('**/api/v1/workspaces',r=>r.fulfill({json:{items:[{id:'QA',name:'QA workspace',role:'Individual',access_role:'OWNER'}]}}));
  await page.route('**/api/v1/account/settings',r=>r.fulfill({json:{profile:{displayName:'QA',email:'qa@example.invalid',emailVerified:true},preferences:{...DEFAULT_PREFERENCES,walletAddresses:[addressB]}}}));
  await page.route('**/api/v1/defi/snapshot',r=>r.fulfill({json:snapshot()}));

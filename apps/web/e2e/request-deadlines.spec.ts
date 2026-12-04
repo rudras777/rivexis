@@ -36,7 +36,7 @@ for(const fault of ['transport','malformed-success','proxy-transport-error','mis
  });
  await page.goto('/workspace/frontier',{waitUntil:'domcontentloaded'});
  await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();
- await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();await openWorkspaceView(page,'reports');
+ await page.getByRole('button',{name:'Calculate alternatives'}).click();await openWorkspaceView(page,'reports');
  await page.getByRole('button',{name:'Save comparison to account',exact:true}).click();
  await expect(page.locator('.defiWorkspace [role=alert]')).toContainText('Check the saved record');
  await expect(page.getByText(/Report saved:/)).toHaveCount(0);expect(writes).toBe(1);
