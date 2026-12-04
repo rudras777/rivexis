@@ -17,13 +17,13 @@ test('verified educational sample connects scenarios, constrained frontier, and 
   await page.getByLabel('WETH price shock').fill('-2000');
   await expect(page.getByText('1.333 → 1.066',{exact:true})).toBeVisible();
   await openWorkspaceView(page,'frontier');
-  await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+  await page.getByRole('button',{name:'Calculate alternatives'}).click();
   await expect(page.getByRole('heading',{name:'No alternative found that reaches your target.'})).toBeVisible();
   await expect(page.getByText('MODELED ONLY',{exact:true}).first()).toBeVisible();
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export evidence',exact:true}).click();
   expect((await download).suggestedFilename()).toBe('rivexis-risk-receipt.json');
   await openWorkspaceView(page,'transactions');
-  await expect(page.getByRole('button',{name:'Preview transaction ↗'})).toBeDisabled();
+  await expect(page.getByRole('button',{name:'Preview transaction'})).toBeDisabled();
 });
 test('invalid address and unavailable provider preserve honest no-result state',async({page})=>{
   await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByLabel('Public Ethereum address').fill('bad');await page.getByRole('button',{name:'Inspect wallet',exact:true}).click();
@@ -95,7 +95,7 @@ test('explicit Morpho coverage keeps protocol positions, scenario assets and tra
   await openWorkspaceView(page,'transactions');
   const morpho=fixture.positions.find((p:{protocol:string})=>p.protocol==='Morpho Blue');await page.getByLabel('Transaction position').selectOption(morpho.id);
   await page.getByLabel('Action',{exact:true}).selectOption('withdraw');await expect(page.getByLabel('Asset',{exact:true})).toHaveValue(morpho.collateralToken);await expect(page.getByLabel('Asset',{exact:true}).locator('option')).toHaveCount(1);await page.getByLabel('Token amount').fill('0.00001');
-  await page.getByRole('button',{name:'Preview transaction ↗'}).click();await expect(page.getByRole('heading',{name:'SUCCEEDED AT BLOCK'})).toBeVisible();expect(requests[1].positionId).toBe(morpho.id);expect(requests[1].coverage).toBe('combined');
+  await page.getByRole('button',{name:'Preview transaction'}).click();await expect(page.getByRole('heading',{name:'SUCCEEDED AT BLOCK'})).toBeVisible();expect(requests[1].positionId).toBe(morpho.id);expect(requests[1].coverage).toBe('combined');
 });
 
 test('portfolio shows exact oracle units and never hides a positive dust balance as zero',async({page})=>{
@@ -116,7 +116,7 @@ for(const width of [320,375,390,768,1024,1280,1440,1920])test(`responsive produc
   await page.setViewportSize({width,height:1000});await page.goto('/',{waitUntil:'domcontentloaded'});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`home overflow ${width}`).toBe(true);
   await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();
-  await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+  await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives'}).click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`app overflow ${width}`).toBe(true);
 });
 for(const path of ['/','/workspace','/demo','/forgot-password','/verify-email','/methodology'])test(`product surface has no serious axe findings: ${path}`,async({page})=>{
@@ -147,7 +147,7 @@ test('optional browser monitoring stops after five checks and never runs for a s
 });
 test('an already-met target ranks a zero-cost current-state alternative first',async({page})=>{
   await page.goto('/workspace',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Explore a hypothetical sample'}).click();await openWorkspaceView(page,'frontier');
-  await page.getByLabel('Target health factor',{exact:true}).fill('1.2');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+  await page.getByLabel('Target health factor',{exact:true}).fill('1.2');await page.getByRole('button',{name:'Calculate alternatives'}).click();
   const best=page.locator('.alternative').first();await expect(best).toContainText('Keep current position (no transaction)');await expect(best).toContainText('$0.00');
   await expect(best.getByRole('button',{name:'No transaction required'})).toBeDisabled();
 });

@@ -9,6 +9,7 @@ const primaryItems=[
   ["LiquidationGuard","/liquidationguard"],
   ["GasGuard","/gasguard"],
   ["Methodology","/methodology"],
+  ["About","/about"],
 ] as const;
 const mobileItems=[...primaryItems,["Defense Frontier","/defense-frontier"],["Educational demo","/demo"]] as const;
 

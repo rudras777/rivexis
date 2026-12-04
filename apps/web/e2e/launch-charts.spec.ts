@@ -45,7 +45,7 @@ test('CH03 no collateral position does not fabricate a sensitivity curve',async(
 test('CH04 stale position evidence withholds chart calculations and requires refresh',async({page})=>{
  const s=fixture();s.blockTimestamp-=181;await inspect(page,s);
  await expect(page.getByText('STALE SNAPSHOT',{exact:true})).toBeVisible();await expect(page.getByRole('region',{name:'Position charts'})).toHaveCount(0);
- await openWorkspaceView(page,'frontier');await expect(page.getByRole('button',{name:'Calculate alternatives ↗'})).toBeDisabled();
+ await openWorkspaceView(page,'frontier');await expect(page.getByRole('button',{name:'Calculate alternatives'})).toBeDisabled();
 });
 test('CH05 unsupported oracle model never plots a plausible risk curve',async({page})=>{
  const s=fixture();s.status='UNSUPPORTED';s.positions[0].reserves[0].oracleState='UNVALIDATED';s.warnings=['TEST FIXTURE: unvalidated oracle'];
@@ -66,16 +66,16 @@ test('CH07 debt-price stress updates sensitivity data and reset restores it',asy
 test('CH08 zero-capital planner gives honest empty state without scatter points',async({page})=>{
  await inspect(page,fixture());await openWorkspaceView(page,'frontier');
  await page.getByLabel('Capital budget / USD',{exact:true}).fill('0');await page.getByLabel('Assumed total fee reserve / USD',{exact:true}).fill('0');
- await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();await expect(page.getByRole('heading',{name:'No alternative found that reaches your target.'})).toBeVisible();
+ await page.getByRole('button',{name:'Calculate alternatives'}).click();await expect(page.getByRole('heading',{name:'No alternative found that reaches your target.'})).toBeVisible();
  await expect(page.getByRole('group',{name:/Scatter chart/})).toHaveCount(0);await expect(page.getByText('No feasible alternatives to plot.',{exact:false})).toBeVisible();await expect(page.locator('.frontierChart').filter({hasText:'Capital / modeled stressed health'})).not.toContainText('Debt-free');
 });
 test('CH09 debt-free planner retains zero-cost baseline without arbitrary numeric health',async({page})=>{
  const s=fixture();s.positions[0].reserves[1].debtRaw='0';s.observedDebtRaw='0';s.observedHealthFactorRaw=null;await inspect(page,s);
- await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+ await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives'}).click();
  await expect(page.getByText('No finite health factor to plot.',{exact:false})).toBeVisible();await expect(page.locator('.alternative').first()).toContainText('Keep current position');await expect(page.locator('.alternative').first()).toContainText('$0.00');
 });
 test('CH10 scatter alternatives support keyboard selection and preserve target labels',async({page})=>{
- await inspect(page,fixture());await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+ await inspect(page,fixture());await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives'}).click();
  const plot=page.getByRole('group',{name:/Scatter chart/}),second=plot.getByRole('button').nth(1);await expect(plot).toContainText('Target 1.50');
  await second.focus();await second.press('Enter');await expect(second).toHaveAttribute('aria-pressed','true');await expect(plot.getByRole('button').first()).toHaveAttribute('aria-pressed','false');
 });
@@ -100,7 +100,7 @@ test('CH13 mobile graphs expose accessible data tables without page overflow',as
 
 test('CH14 unfunded wallet keeps its finite baseline without a debt-free chart explanation',async({page})=>{
  const s=fixture();for(const position of s.positions)for(const reserve of position.reserves)reserve.walletRaw='0';
- await inspect(page,s);await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives ↗'}).click();
+ await inspect(page,s);await openWorkspaceView(page,'frontier');await page.getByRole('button',{name:'Calculate alternatives'}).click();
  await expect(page.locator('.alternative')).toHaveCount(0);await expect(page.getByText('No eligible balance-constrained action was found.',{exact:false})).toBeVisible();
  const empty=page.locator('.frontierChart').filter({hasText:'Capital / modeled stressed health'});await expect(empty).toContainText('No feasible alternatives to plot.');await expect(empty).toContainText('Current position remains in the recorded baseline');await expect(empty).not.toContainText('Debt-free');await expect(empty.locator('svg')).toHaveCount(0);
 });

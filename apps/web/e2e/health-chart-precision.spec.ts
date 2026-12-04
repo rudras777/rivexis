@@ -44,7 +44,7 @@ for(const item of [
 });
 
 test('frontier target label uses selected raw health precision',async({page})=>{
- await setup(page,6);await page.getByRole('button',{name:'Open Defense Frontier →',exact:true}).click();await page.getByLabel('Target health factor',{exact:true}).fill('1.234567');await page.getByRole('button',{name:'Calculate alternatives ↗',exact:true}).click();await expect(page.getByRole('group',{name:/Scatter chart/})).toContainText('Target 1.234567');
+ await setup(page,6);await page.getByRole('button',{name:'Open Defense Frontier',exact:true}).click();await page.getByLabel('Target health factor',{exact:true}).fill('1.234567');await page.getByRole('button',{name:'Calculate alternatives',exact:true}).click();await expect(page.getByRole('group',{name:/Scatter chart/})).toContainText('Target 1.234567');
 });
 test('educational chart uses the saved health precision without claiming live evidence',async({page})=>{
  await setup(page,4);await page.getByRole('button',{name:'Explore a hypothetical sample',exact:true}).click();await expect(page.getByText('HYPOTHETICAL SAMPLE · NOT LIVE',{exact:true})).toBeVisible();await expect(headline(page)).toHaveText('1.3333');await expect(sensitivity(page).locator('.chartReadout strong')).toHaveText('1.3333 HF');
@@ -56,9 +56,9 @@ test('USD history readouts and data tables respect disabled thousands grouping',
 });
 test('positive sub-cent defense capital is never labeled zero in chart alternatives',async({page})=>{
  try{
- await setup(page);await page.getByRole('button',{name:'Open Defense Frontier →',exact:true}).click();await page.getByLabel('Capital budget / USD',{exact:true}).fill('0.000005');await page.getByLabel('Assumed total fee reserve / USD',{exact:true}).fill('0');await page.getByRole('button',{name:'Calculate alternatives ↗',exact:true}).click();
+ await setup(page);await page.getByRole('button',{name:'Open Defense Frontier',exact:true}).click();await page.getByLabel('Capital budget / USD',{exact:true}).fill('0.000005');await page.getByLabel('Assumed total fee reserve / USD',{exact:true}).fill('0');await page.getByRole('button',{name:'Calculate alternatives',exact:true}).click();
  const plot=page.getByRole('group',{name:/Scatter chart/}),positive=plot.getByRole('button',{name:/cost <\$0\.01/});await expect(positive.first()).toBeVisible();await positive.first().press('Enter');await expect(page.locator('.frontierSelected strong')).toHaveText('<$0.01 capital used');
- await expect(page.getByLabel('Alternative',{exact:true}).locator('option:checked')).toContainText('<$0.01');await expect(page.locator('.planComparison')).toContainText(/(?:Repay|Supply) <0\.0001/);const selected=page.locator('.alternative[data-selected="true"]');await expect(selected.getByRole('heading')).toContainText('<0.0001');await selected.getByRole('button',{name:'Preview action →',exact:true}).click();
+ await expect(page.getByLabel('Alternative',{exact:true}).locator('option:checked')).toContainText('<$0.01');await expect(page.locator('.planComparison')).toContainText(/(?:Repay|Supply) <0\.0001/);const selected=page.locator('.alternative[data-selected="true"]');await expect(selected.getByRole('heading')).toContainText('<0.0001');await selected.getByRole('button',{name:'Preview action',exact:true}).click();
  // Navigation mounts the transaction form before its draft-prefill effect runs.
  // Assert the settled value, rather than synchronously reading the empty initial field.
  await expect.poll(async()=>Number(await page.getByLabel('Token amount',{exact:true}).inputValue())).toBeGreaterThan(0);
