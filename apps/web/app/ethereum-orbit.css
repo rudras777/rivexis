@@ -45,8 +45,6 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 .composedHome :is(.showcaseLayout,.gasLayout,.defenseLayout,.clarityLayout){margin-top:0}
 .composedHome .methodologySteps article{box-shadow:none}
 .composedHome .methodologySteps article>span{display:none}
-.composedHome .productVisual .featureDiagram{display:none}
-.composedHome .productVisual .compositionCard::before{display:none}
 .composedHome .productVisual .visualCanvas{background:transparent}
 @media(max-width:1100px){.folioNav .desktopPublicNav{gap:6px}.folioNav .desktopPublicNav a{font-size:13px}.composedHome .continuousHero.folioHero{padding-inline:5vw}}
 @media(max-width:850px){.composedHome .continuousHero.folioHero{grid-template-columns:1fr;min-height:0;padding:48px 6vw 52px;gap:24px}.composedHome .continuousHero h1{font-size:clamp(38px,6.7vw,60px)}.ethereumOrbitArt{max-width:560px;width:100%;margin-inline:auto}.composedHome .continuousHero .folioLead{font-size:17px;margin-bottom:26px}}

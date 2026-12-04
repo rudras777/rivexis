@@ -66,7 +66,7 @@ test('landing diagrams and grouped resources remain legible across fourteen view
 test('landing footer resources resolve without motion controls and preserve device preferences',async({page,request})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});const footer=page.getByRole('contentinfo');
   for(const href of ['/methodology','/docs','/about','/security','/demo']){await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);expect((await request.get(href)).ok()).toBe(true);}
-  await expect(footer.locator('.publicMotionPreferences')).toHaveCount(0);await expect(footer.getByRole('button',{name:/background motion/i})).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveAttribute('data-moving','true');await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground')).toHaveAttribute('data-moving','false');await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);
+  await expect(footer.locator('.publicMotionPreferences')).toHaveCount(0);await expect(footer.getByRole('button',{name:/background motion/i})).toHaveCount(0);await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);
 });
 async function setup(page:Page,member=false){
   await page.route('**/health',r=>r.fulfill({status:200,json:{status:'ready'}}));
@@ -76,7 +76,7 @@ async function setup(page:Page,member=false){
 }
 test('guest feature entries preserve their destination and direct protected URLs withhold analysis',async({page})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});
-  await expect(page.getByRole('heading',{level:1})).toHaveText('See beyond the position.Understand the risk.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('See beyond the market.Understand the risk.');
   await expect(page.locator('.folioNav').getByRole('link',{name:'Log in',exact:true})).toBeVisible();
   await expect(page.locator('.folioNav').getByRole('link',{name:'Sign up',exact:false})).toBeVisible();
   await page.getByRole('link',{name:'Open GasGuard',exact:false}).click();
@@ -92,7 +92,7 @@ test('interactive educational analysis also requires a verified free account',as
   await expect(page.getByRole('button',{name:'Explore a hypothetical sample',exact:true})).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Log in again',exact:true})).toHaveAttribute('href','/login?next=%2Fdemo');
   await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('slider')).toHaveCount(0);
-  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(1);
+  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();
 });
 test('returning-user login opens the allowlisted feature without exposing credentials',async({page})=>{
   await setup(page);await page.route('**/api/v1/auth/web/login',async r=>{await setup(page,true);return r.fulfill({status:200,json:{csrf_token:'ENTRY_TEST_CSRF'}})});
