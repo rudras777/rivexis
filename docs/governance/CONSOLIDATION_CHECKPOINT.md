@@ -1,5 +1,7 @@
 # Consolidation checkpoint
 
+**4 December institutional interface candidate (not deployed):** Presentation-only redesign on `feature/institutional-interface`: neutral black functional surfaces, retained original background/logo/brand accents, Geist typography, icon-led existing navigation, shared metrics and responsive controls. No financial, authentication, API, database or infrastructure changes. Source and visual verification remain candidate-scoped; no production release is authorized. See delivery evidence for test counts and remaining reference/acceptance limitations.
+
 **19 November development candidate (not deployed/active):** Optional official exchange display, reorg-safe reference-history retention and owner-scoped scheduled-risk monitoring/outbox preparation are implemented on `feature/market-risk-monitoring`. The new durable worker, schema, Cron and Brevo sends remain disabled/unapplied. Existing infrastructure, authentication, reports and validated Aave/Morpho coverage are preserved. [Scope, provider rights/costs, validation boundaries and rollback](../MARKET_RISK_MONITORING_20261119.md). Exact tested head and CI/review evidence are recorded in the implementation PR and delivery report; no earlier acceptance is relabeled as a fresh production test.
 
 

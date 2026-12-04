@@ -6,6 +6,8 @@ import "./completion.css";
 import "./institutional-controls.css";
 import "./landing.css";
 import "./workspace-refinement.css";
+import "./controls.css";
+import "./terminal.css";
 import {BlockchainBackground} from "@/components/BlockchainBackground";
 import {APPEARANCE_BOOTSTRAP} from "@/lib/appearance-bootstrap";
 import {PrecisionInteractions} from "@/components/PrecisionInteractions";
