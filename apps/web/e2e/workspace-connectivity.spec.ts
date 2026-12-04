@@ -89,7 +89,12 @@ for(const viewport of [{width:650,height:240},{width:1920,height:240},{width:144
  await trigger.focus();await page.keyboard.press('ArrowDown');const dropdown=nav.locator('.workspaceDropdown').filter({visible:true});await expect(dropdown).toBeVisible();
  const panel=mobile?nav:dropdown,box=(await panel.boundingBox())!;expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(viewport.height-8);
  for(const link of await dropdown.getByRole('link').all()){
-  await link.focus();await expect(link).toBeFocused();const a=(await link.boundingBox())!,p=(await panel.boundingBox())!;expect(a.y).toBeGreaterThanOrEqual(p.y);expect(a.y+a.height).toBeLessThanOrEqual(p.y+p.height);
+  await link.focus();await expect(link).toBeFocused();
+  // Require full visual intersection, including scroll-container clipping,
+  // before retaining both strict panel-boundary measurements.
+  await expect(link).toBeInViewport({ratio:1});
+  await expect.poll(()=>link.evaluate((el,mobile)=>{const parent=el.closest(mobile?'nav':'.workspaceDropdown')!;const a=el.getBoundingClientRect(),p=parent.getBoundingClientRect();return a.top>=p.top&&a.bottom<=p.bottom},mobile),{message:'Focused destination must fit entirely inside its scroll panel'}).toBe(true);
+  const a=(await link.boundingBox())!,p=(await panel.boundingBox())!;expect(a.y).toBeGreaterThanOrEqual(p.y);expect(a.y+a.height).toBeLessThanOrEqual(p.y+p.height);
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
