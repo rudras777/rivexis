@@ -12,7 +12,7 @@
   --accent-hover: #502509;
 
   color-scheme: dark;
-  --bg: var(--background-primary);
+  --bg: var(--surface-black);
   --surface: var(--surface-dark);
   --elevated: color-mix(in srgb, var(--surface-dark) 88%, var(--text-secondary));
   --inset: var(--surface-black);
@@ -99,4 +99,72 @@ input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(-
 /* Existing financial charts retain the teal/champagne distinction and legend meaning. */
 .frontierChart, .observationChart, .riskFolio, .healthAxis {
   --soft: var(--chart-primary); --bronze: var(--chart-secondary);
+}
+
+/* The supplied reference uses paper content between a green masthead and dark panels. */
+:is(.composedHome, .appShell, .formPage, .researchPage) {
+  color-scheme: light;
+  background: var(--background-secondary) !important;
+  color: var(--text-dark);
+  --bg: var(--background-secondary);
+  --inset: color-mix(in srgb, var(--background-secondary) 92%, var(--text-secondary));
+  --elevated: color-mix(in srgb, var(--background-secondary) 85%, var(--text-secondary));
+  --text: var(--text-dark); --secondary: var(--text-dark);
+  --text-muted: color-mix(in srgb, var(--text-dark) 80%, var(--background-secondary));
+  --soft: var(--background-primary); --pale: var(--text-dark); --bronze: var(--accent-primary);
+  --border: color-mix(in srgb, var(--text-dark) 18%, transparent);
+  --border-strong: color-mix(in srgb, var(--text-dark) 55%, transparent);
+  --focus-ring: var(--background-primary);
+  --danger: #9E352C; --warn: #805B24; --ok: #326C55;
+  --danger-soft: #F7EAE7; --warn-soft: #F3ECDD; --ok-soft: #E4F0E8;
+  --chart-primary: #326C6A; --chart-secondary: #756244;
+}
+
+:is(.top, .workspaceHeaderBar, .continuousHero, .productFooter),
+:root:not([data-theme=light]) :is(.instrumentPanel, .panel, .settingsPanel, .historyPanel,
+  .formSection, .accountSettingsPanel, .shellStateCard, .lookupBar, .formCard,
+  .workspaceDropdown, .accountMenu nav, .workspaceMobileNav nav, .mobileNav nav,
+  .connectionDialog, .infoTooltip, .modal, .modalCard, .frontierChart, .contractRead,
+  .marketContext, .heroInstrument, .trustSection, .evidenceDetails dl, .settingsConfirmation,
+  .exchangeChartFrame, .codeBlock, pre, .compositionCard, .exposureThread li) {
+  color-scheme: dark;
+  color: var(--text-primary);
+  --bg: var(--surface-dark); --surface: var(--surface-dark); --inset: var(--surface-black);
+  --elevated: color-mix(in srgb, var(--surface-dark) 88%, var(--text-secondary));
+  --text: var(--text-primary); --secondary: var(--text-secondary); --text-muted: var(--text-secondary);
+  --soft: var(--text-secondary); --pale: var(--text-primary); --bronze: var(--text-secondary);
+  --border: var(--border-subtle);
+  --border-strong: color-mix(in srgb, var(--text-secondary) 58%, transparent);
+  --focus-ring: var(--background-secondary);
+  --danger: #EDA29A; --warn: #DDC08D; --ok: #80BBA7;
+  --danger-soft: #342626; --warn-soft: #302C24; --ok-soft: #20342D;
+  --chart-primary: #80AAA1; --chart-secondary: #B5A383;
+}
+
+.top, .workspaceHeaderBar, .composedHome .continuousHero { background: var(--background-primary); --bg: var(--background-primary); }
+.productFooter, .productFooter.landingFooter { background: var(--surface-dark); }
+:root:not([data-theme=light]) .exposureThread li { background: var(--surface-dark); }
+.exposureThread { gap: 14px; }
+.exposureThread::before { border-color: transparent; }
+.exposureThread li { padding: 18px 12px; border-radius: 8px; }
+@media (max-width: 600px) { .exposureThread { flex-direction: column; } }
+:root:not([data-theme=light]) .composedHome .productVisual .visualCanvas .compositionCard { background: var(--surface-dark); }
+:is(.frontierChart, .observationChart, .riskFolio, .healthAxis) { --soft: var(--chart-primary); --bronze: var(--chart-secondary); }
+:root:not([data-theme=light]) :is(.frontierChart, .observationChart, .riskFolio, .healthAxis) { --soft: var(--chart-primary); --bronze: var(--chart-secondary); }
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { color: var(--text); }
+
+/* Let the reference's green/paper transition appear without a full empty viewport. */
+.composedHome .continuousHero.folioHero { min-height: 0; padding-block: 32px 36px; }
+.continuousHero .folioHeroFoot { margin-top: 32px; padding-top: 20px; }
+
+:root[data-contrast=high] :is(.composedHome, .appShell, .formPage, .researchPage,
+  .methodologyFolio, .top, .workspaceHeaderBar, .continuousHero, .productFooter,
+  .instrumentPanel, .panel, .settingsPanel, .historyPanel, .formSection,
+  .accountSettingsPanel, .shellStateCard, .lookupBar, .formCard, .workspaceDropdown,
+  .accountMenu nav, .workspaceMobileNav nav, .mobileNav nav, .connectionDialog,
+  .infoTooltip, .modal, .modalCard, .frontierChart, .contractRead, .marketContext,
+  .heroInstrument, .trustSection, .evidenceDetails dl, .settingsConfirmation,
+  .exchangeChartFrame, .codeBlock, pre, .compositionCard, .exposureThread li) {
+  --secondary: var(--text); --text-muted: var(--text);
+  --border: var(--soft); --border-strong: var(--soft);
 }
