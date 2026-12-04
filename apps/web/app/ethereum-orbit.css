@@ -79,7 +79,7 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 .authEntry.formPage{display:flex;flex-direction:column;gap:32px;max-width:560px;padding:48px 24px 64px}
 .authEditorial{width:100%;gap:20px}.authIdentity .brand{width:220px;margin-bottom:16px}.authEditorial>small{font-size:12px}
 .authEntry .formCard{max-width:none;padding:28px}
-.composedHome .productVisual .visualCanvas{display:grid;gap:24px;min-height:0;aspect-ratio:auto;padding-bottom:32px}
+.composedHome .productVisual .visualCanvas{display:grid;gap:24px;min-height:0;aspect-ratio:auto;padding-bottom:var(--space-7)}
 .composedHome .productVisual .visualCanvas .compositionCard{position:static;inset:auto;width:auto;max-width:none;margin:0;padding:0;transform:none}
 .composedHome .productVisual .compositionCard::before{content:none}
 .composedHome .defenseVisual .comparisonColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;height:auto;min-height:0;margin:0}
