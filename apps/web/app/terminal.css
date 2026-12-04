@@ -61,7 +61,7 @@ th{font-size:12px;font-weight:500;letter-spacing:.02em}td{font-size:14px;line-he
 
 @media(max-width:1120px){.workspaceScope{top:74px}}
 
-@media(max-width:380px){.workspaceHeaderBar .brand{width:86px}.walletHeaderControl .walletHeaderLabel{display:none}.workspaceHeaderActions .walletHeaderControl .functionIcon{display:block}.walletHeaderControl.ghost{width:44px;min-width:44px;padding:10px!important}}
+@media(max-width:420px){.workspaceHeaderBar .brand{width:86px}.walletHeaderControl .walletHeaderLabel{display:none}.workspaceHeaderActions .walletHeaderControl .functionIcon{display:block}.walletHeaderControl.ghost{width:44px;min-width:44px;padding:10px!important}}
 @media(max-width:700px){[data-text-size=large] .walletHeaderControl .walletHeaderLabel{display:none}[data-text-size=large] .workspaceHeaderActions .walletHeaderControl .functionIcon{display:block}[data-text-size=large] .walletHeaderControl.ghost{width:44px;min-width:44px;padding:10px!important}[data-text-size=large] .workspaceHeaderBar .brand{width:86px}}
 
 @media(min-width:1121px) and (max-width:1400px){.workspaceHeaderBar{gap:16px;padding-inline:24px}.workspaceHeaderBar .brand{width:128px}.workspaceGroupedNav{gap:2px}.workspaceGroupedNav>a,.workspaceNavGroup>button{font-size:13px;padding-inline:5px;gap:6px}.workspaceGroupedNav .functionIcon{width:18px;height:18px}.workspaceHeaderActions{gap:4px}.walletHeaderControl.ghost{padding-inline:8px!important}}
