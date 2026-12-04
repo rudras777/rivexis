@@ -3,12 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 import path from 'node:path';
 // Keep each release's screenshots immutable instead of overwriting prior evidence.
 const output=path.resolve('../../../../outputs',`public-${process.env.RIVEXIS_EXPECTED_BUILD_SHA}`);
-async function capturePortraits(page:Page,mode:'desktop'|'mobile'){
+async function captureModelEvidence(page:Page,mode:'desktop'|'mobile'){
  await expect(page.locator('.productVisual')).toHaveCount(3);
  for(const [index,name] of ['liquidation','gasguard','defense'].entries()){
-  const figure=page.locator('.productVisual').nth(index),image=figure.locator('.featureDiagram');
-  await image.scrollIntoViewIfNeeded();await expect(image).toHaveJSProperty('complete',true);await expect(image).toHaveJSProperty('naturalWidth',600);
-  const box=await image.boundingBox();expect(box!.height).toBeGreaterThan(box!.width);
+  const figure=page.locator('.productVisual').nth(index);
+  await figure.scrollIntoViewIfNeeded();await expect(figure.locator('.featureDiagram')).toHaveCount(0);
+  const canvas=await figure.locator('.visualCanvas').boundingBox(),caption=await figure.locator('figcaption').boundingBox();
+  expect(canvas!.width).toBeGreaterThan(0);expect(canvas!.height).toBeGreaterThan(0);
+  expect(caption!.y+.5,'model disclosure follows its evidence').toBeGreaterThanOrEqual(canvas!.y+canvas!.height);
   for(const card of await figure.locator('.compositionCard').all())expect(await card.evaluate(el=>{const s=getComputedStyle(el);return{background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow}})).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none'});
   await figure.screenshot({path:path.join(output,`footerless-live-${mode}-${name}.png`)});
  }
@@ -20,7 +22,7 @@ test('the existing production URL serves the intended exact build and continuous
  const illustration=page.locator('.thresholdPlate');await expect(illustration.locator('.thresholdHeadline strong')).toHaveText(['1.333','1.066']);await expect(illustration.locator('.healthAxis')).toHaveAttribute('aria-label',/threshold 1.000, baseline 1.333, scenario 1.066/);await expect(illustration).toContainText('Hypothetical inputs; no live oracle or execution evidence');await illustration.screenshot({path:path.join(output,'footerless-public-liquidation-illustration.png')});
  for(const selector of ['.showcaseLayout','.gasLayout','.defenseLayout']){const layout=page.locator(selector),copy=await layout.locator(':scope>div').first().boundingBox(),art=await layout.locator(':scope>.productVisual').boundingBox();const [left,right]=selector==='.gasLayout'?[art!,copy!]:[copy!,art!];expect(left.x+left.width,`${selector} alternating columns`).toBeLessThan(right.x);}
  await expect(page.getByRole('contentinfo').locator('a[href*="github.com"]')).toHaveCount(0);
- await capturePortraits(page,'desktop');
+ await captureModelEvidence(page,'desktop');
  await page.setViewportSize({width:1440,height:1600});
  for(const name of ['liquidation','gas','defense']){const section=page.locator(`.${name}Showcase`),box=await section.boundingBox();expect(box!.width).toBeGreaterThan(1440*.98);await section.screenshot({path:path.join(output,`footerless-live-desktop-${name}-section.png`)})}
 });
@@ -48,7 +50,7 @@ for(const route of ['/api/v1/workspaces','/api/v1/defi-reports','/api/v1/account
 });
 test('deployed mobile themes retain accessible navigation, native motion fallback and no overflow',async({page})=>{
  test.setTimeout(60000);await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:390,height:844});
- for(const theme of ['dark','light']){await page.addInitScript(t=>localStorage.setItem('rivexis_theme',t),theme);await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('link',{name:'Sign up',exact:false}).first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(scan.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');await page.screenshot({path:path.join(output,`footerless-public-guest-mobile-${theme}.png`)});if(theme==='dark')await capturePortraits(page,'mobile');await page.getByLabel('Menu — open navigation',{exact:true}).click();await expect(page.getByRole('navigation',{name:'Mobile navigation'})).toBeVisible()}
+ for(const theme of ['dark','light']){await page.addInitScript(t=>localStorage.setItem('rivexis_theme',t),theme);await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('link',{name:'Sign up',exact:false}).first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();expect(scan.violations.filter(v=>v.impact==='serious'||v.impact==='critical')).toEqual([]);expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');await page.screenshot({path:path.join(output,`footerless-public-guest-mobile-${theme}.png`)});if(theme==='dark')await captureModelEvidence(page,'mobile');await page.getByLabel('Menu — open navigation',{exact:true}).click();await expect(page.getByRole('navigation',{name:'Mobile navigation'})).toBeVisible()}
 });
 test('deployed shared background pauses and respects reduced motion',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
