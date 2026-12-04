@@ -63,18 +63,18 @@ test('workspace page alignment settles immediately while public scrolling keeps 
 const menuCases=[
  ['Risk Intelligence','/workspace'],['Transaction Intelligence','/workspace/transactions'],['Decision Intelligence','/workspace/frontier'],['On-Chain','/workspace/contracts'],['Research & Monitoring','/workspace/reports'],
 ] as const;
-for(const width of [375,1920])for(const [category,route] of menuCases)test(`dropdown descriptions remain readable for ${category} at ${width}px`,async({page})=>{
+for(const width of [375,1920])for(const [category,route] of menuCases)test(`icon and name destinations remain readable for ${category} at ${width}px`,async({page})=>{
  await setup(page);await page.setViewportSize({width,height:900});await page.goto(route,{waitUntil:'domcontentloaded'});
  if(width<1120)await page.getByLabel('Open workspace navigation').click();
  const nav=page.getByRole('navigation',{name:width<1120?'Mobile workspace':'Workspace',exact:true});
  const trigger=nav.getByRole('button',{name:category,exact:true});await trigger.focus();await page.keyboard.press('ArrowDown');
  const dropdown=nav.locator('.workspaceDropdown').filter({visible:true});await expect(dropdown).toBeVisible();
  const rows=await dropdown.getByRole('link').evaluateAll(links=>links.map(link=>{
-  const box=link.getBoundingClientRect(),label=link.querySelector('strong')!.getBoundingClientRect(),description=link.querySelector('span')!.getBoundingClientRect(),after=getComputedStyle(link,'::after');
-  const lineTop=box.bottom-parseFloat(after.bottom)-parseFloat(after.height);
-  return {name:link.getAttribute('aria-label')??'Menu destination',labelInside:label.top>=box.top&&label.bottom<=box.bottom&&label.left>=box.left&&label.right<=box.right,descriptionInside:description.top>=label.bottom&&description.bottom<=box.bottom&&description.left>=box.left&&description.right<=box.right,decorationCrossesDescription:after.content!=='none'&&after.content!=='normal'&&after.display!=='none'&&lineTop<description.bottom&&lineTop+parseFloat(after.height)>description.top,leftAligned:Math.abs(label.left-description.left)<1};
+  const box=link.getBoundingClientRect(),label=link.querySelector('strong')!.getBoundingClientRect(),icon=link.querySelector('svg')!,iconBox=icon.getBoundingClientRect();
+  return {name:link.getAttribute('aria-label')??'Menu destination',labelInside:label.top>=box.top&&label.bottom<=box.bottom&&label.left>=box.left&&label.right<=box.right,iconInside:iconBox.top>=box.top&&iconBox.bottom<=box.bottom&&iconBox.left>=box.left&&iconBox.right<=label.left,decorativeIcon:icon.getAttribute('aria-hidden')==='true',nameOnly:link.textContent?.trim()===link.getAttribute('aria-label'),touchTarget:box.height>=40};
  }));
- for(const row of rows){expect(row.labelInside,row.name).toBe(true);expect(row.descriptionInside,row.name).toBe(true);expect(row.decorationCrossesDescription,row.name).toBe(false);expect(row.leftAligned,row.name).toBe(true)}
+ expect(rows.length).toBeGreaterThan(0);
+ for(const row of rows){expect(row.labelInside,row.name).toBe(true);expect(row.iconInside,row.name).toBe(true);expect(row.decorativeIcon,row.name).toBe(true);expect(row.nameOnly,row.name).toBe(true);expect(row.touchTarget,row.name).toBe(true)}
  await expect(dropdown.locator('[aria-current=page]')).toHaveCount(1);
  await page.screenshot({path:test.info().outputPath(`menu-${width}.png`)});
  await page.keyboard.press('Escape');if(width<1120){await expect(page.getByLabel('Open workspace navigation')).toBeFocused();await expect(nav).toBeHidden()}else{await expect(trigger).toBeFocused();await expect(dropdown).toBeHidden()}
