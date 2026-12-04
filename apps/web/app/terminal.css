@@ -1,6 +1,5 @@
 /* Functional surfaces are separate from the original atmospheric background. */
-:root{--surface:#0b0b0b;--elevated:#171717;--inset:#0a0a0a;--border:#292929;--border-strong:#414141;--panel-gap:28px;--panel-radius:10px;--control-radius:6px}
-:root[data-theme=light]{--surface:#fafaf7;--elevated:#e9ece8;--inset:#f0f1ed;--border:#d6ddda;--border-strong:#a7b4ae}
+:root{--panel-gap:28px;--panel-radius:10px;--control-radius:6px}
 body{font-size:15px}
 .functionIcon{flex:none;vertical-align:middle;color:var(--soft)}
 .instrumentHeader h1{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:500;letter-spacing:-.025em}

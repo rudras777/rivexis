@@ -5,7 +5,7 @@
   --control-gap: 8px;
   --control-hover: color-mix(in srgb, var(--soft) 10%, transparent);
   --control-selected: color-mix(in srgb, var(--soft) 16%, transparent);
-  --control-primary-hover: #3a7773;
+  --control-primary-hover: var(--accent-hover);
   --control-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -39,7 +39,7 @@ button, .button, .ghost, .textButton, .criticalButton, .iconButton, summary {
   box-shadow: none;
 }
 
-:is(button, a).button { background: var(--brand); border-color: var(--brand); color: #f4f5ef; }
+:is(button, a).button { background: var(--brand); border-color: var(--brand); color: var(--background-secondary); }
 :is(button, a).ghost { background: transparent; border-color: var(--border-strong); color: var(--text); }
 :is(button, a).textButton { background: transparent; color: var(--soft); padding-inline: 10px; }
 :is(button, a).criticalButton { background: transparent; border-color: var(--border-strong); color: var(--danger); }

@@ -1,0 +1,102 @@
+/* Colour authority. Geometry, typography, content and financial semantics stay in their existing modules. */
+:root {
+  --background-primary: #0C3D01;
+  --background-secondary: #F3F4F1;
+  --surface-dark: #071B05;
+  --surface-black: #000000;
+  --accent-primary: #3C1700;
+  --text-primary: #F3F4F1;
+  --text-dark: #242824;
+  --text-secondary: #A3B39A;
+  --border-subtle: rgba(243, 244, 241, 0.12);
+  --accent-hover: #502509;
+
+  color-scheme: dark;
+  --bg: var(--background-primary);
+  --surface: var(--surface-dark);
+  --elevated: color-mix(in srgb, var(--surface-dark) 88%, var(--text-secondary));
+  --inset: var(--surface-black);
+  --brand: var(--accent-primary);
+  --brand-hover: var(--accent-hover);
+  --control-primary-hover: var(--accent-hover);
+  --text: var(--text-primary);
+  --secondary: var(--text-secondary);
+  --text-muted: var(--text-secondary);
+  --soft: var(--text-secondary);
+  --pale: var(--text-primary);
+  --bronze: var(--text-secondary);
+  --border: var(--border-subtle);
+  --border-strong: color-mix(in srgb, var(--text-secondary) 58%, transparent);
+  --scrim: color-mix(in srgb, var(--surface-black) 78%, transparent);
+  --focus-ring: var(--background-secondary);
+
+  /* Retain positive/negative, warning and financial-series identities. */
+  --danger: #EDA29A; --warn: #DDC08D; --ok: #80BBA7;
+  --danger-soft: #342626; --warn-soft: #302C24; --ok-soft: #20342D;
+  --chart-primary: #80AAA1; --chart-secondary: #B5A383;
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: var(--background-secondary);
+  --surface: var(--background-secondary);
+  --inset: color-mix(in srgb, var(--background-secondary) 92%, var(--text-secondary));
+  --elevated: color-mix(in srgb, var(--background-secondary) 85%, var(--text-secondary));
+  --text: var(--text-dark);
+  --secondary: var(--text-dark);
+  --text-muted: color-mix(in srgb, var(--text-dark) 80%, var(--background-secondary));
+  --soft: var(--background-primary);
+  --pale: var(--text-dark);
+  --bronze: var(--accent-primary);
+  --border: color-mix(in srgb, var(--text-dark) 18%, transparent);
+  --border-strong: color-mix(in srgb, var(--text-dark) 55%, transparent);
+  --focus-ring: var(--background-primary);
+  --danger: #9E352C; --warn: #805B24; --ok: #326C55;
+  --danger-soft: #F7EAE7; --warn-soft: #F3ECDD; --ok-soft: #E4F0E8;
+  --chart-primary: #326C6A; --chart-secondary: #756244;
+}
+
+:root[data-contrast=high] {
+  --secondary: var(--text); --text-muted: var(--text);
+  --border: var(--soft); --border-strong: var(--soft);
+}
+
+/* Solid ground replaces decorative light, without changing component placement. */
+.blockchainBackground, .blockchainBackground[data-context] { opacity: 0; }
+.blockchainBackground * { animation: none !important; }
+.blockchainAtmosphere, .blockchainCube span, .blockchainCube .topFace,
+.cubeCore::before, .cubeCore::after, .cubeHalo { background: none; }
+.cubeCore { box-shadow: none; }
+.continuousHero h1 em { color: var(--text); }
+.composedHome .productVisual .compositionCard::before { background: none; }
+.riskFolio, .visualSignal, .workspaceDropdown, .accountMenu nav,
+.workspaceMobileNav nav, .folioNav .mobileNav > nav, .infoTooltip { box-shadow: none; }
+
+/* Controls inherit the palette in every theme; focus remains high-contrast. */
+:is(button, a).button { color: var(--background-secondary); border-color: var(--text-secondary); }
+@media (hover: hover) {
+  :is(button, a).button:not(:disabled):not([aria-disabled=true]):hover { border-color: var(--text-secondary); }
+}
+button:focus-visible, a:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+:focus-visible { outline-color: var(--focus-ring); }
+input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(--soft); }
+::selection { background: var(--accent-primary); color: var(--background-secondary); }
+
+/* An existing research section provides the warm editorial counterpoint. */
+.composedHome .methodologyFolio {
+  background: var(--background-secondary);
+  color: var(--text-dark);
+  --bg: var(--background-secondary); --text: var(--text-dark);
+  --secondary: var(--text-dark);
+  --text-muted: color-mix(in srgb, var(--text-dark) 80%, var(--background-secondary));
+  --soft: var(--background-primary); --bronze: var(--accent-primary);
+  --border: color-mix(in srgb, var(--text-dark) 18%, transparent);
+  --border-strong: color-mix(in srgb, var(--text-dark) 55%, transparent);
+  --focus-ring: var(--background-primary);
+}
+
+/* Existing financial charts retain the teal/champagne distinction and legend meaning. */
+.frontierChart, .observationChart, .riskFolio, .healthAxis {
+  --soft: var(--chart-primary); --bronze: var(--chart-secondary);
+}
