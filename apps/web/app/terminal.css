@@ -1,0 +1,67 @@
+/* Functional surfaces are separate from the original atmospheric background. */
+:root{--surface:#0b0b0b;--elevated:#171717;--inset:#0a0a0a;--border:#292929;--border-strong:#414141;--panel-gap:28px;--panel-radius:10px;--control-radius:6px}
+:root[data-theme=light]{--surface:#fafaf7;--elevated:#e9ece8;--inset:#f0f1ed;--border:#d6ddda;--border-strong:#a7b4ae}
+body{font-size:15px}
+.functionIcon{flex:none;vertical-align:middle;color:var(--soft)}
+.instrumentHeader h1{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:500;letter-spacing:-.025em}
+.instrumentHeader h1 .functionIcon{width:26px;height:26px}
+.workspaceHeaderBar{gap:24px;background:var(--bg);border-bottom:1px solid var(--border)}
+.workspaceHeaderActions{flex:none}.workspaceHeaderActions .ghost{gap:8px}
+.workspaceGroupedNav{min-width:0;gap:6px}
+.workspaceGroupedNav>a,.workspaceNavGroup>button{gap:7px;font-size:14px;padding-inline:8px;min-height:44px;background:transparent;border-radius:0}
+.workspaceNavGroup>button[data-active=true],.workspaceNavGroup>button[aria-expanded=true],.workspaceGroupedNav>a[aria-current=page]{background:transparent;color:var(--text);text-decoration:underline;text-underline-offset:10px;text-decoration-color:var(--soft)}
+.workspaceDropdown{min-width:260px;max-width:calc(100vw - 32px);padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 12px 32px #0003}
+.workspaceDropdown a{flex-direction:row;align-items:center;gap:12px;padding:12px!important;min-height:46px}
+.workspaceDropdown strong{font-size:14px;font-weight:400}
+.workspaceScope{min-height:70px;padding-block:16px 0;position:sticky;top:84px;background:var(--bg);z-index:25}
+.workspaceScope .workspaceSelector{font-size:12px;letter-spacing:.03em;gap:14px}
+.workspaceScope select{min-height:44px;font-size:14px;max-width:420px}
+.appShell>.workspaceMain{padding-top:28px;padding-bottom:64px;min-width:0}
+.instrumentPanel,.panel,.settingsPanel,.historyPanel,.formSection,.accountSettingsPanel,.shellStateCard{border-radius:var(--panel-radius);padding:24px;background:var(--surface);margin-bottom:var(--panel-gap);min-width:0}
+.instrumentPanel h2,.sectionHeading h2,.accountSettingsPanel h2{font-size:21px;font-weight:500;letter-spacing:-.02em}
+.instrumentPanel h3,.accountSettingsPanel h3{font-size:18px;font-weight:500}
+.instrumentPanel p,.accountSettingsPanel p{font-size:14px;line-height:1.75}
+.portfolioMetrics{gap:0;margin-block:8px 28px}
+.overviewMetric{background:transparent;border:0;border-radius:0;padding:18px 24px;gap:12px}
+.overviewMetric+.overviewMetric{border-left:1px solid var(--border)}
+.overviewMetric>strong,.metricRibbon strong,.marketPrice,.scenarioResult strong{font-family:inherit;font-weight:500;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.overviewMetric>span,.metricRibbon span{font-size:13px}
+.overviewMetric>small,.metricRibbon small{font-size:12px;line-height:1.6}
+.metricRibbon{border-block:0;margin-block:24px 32px;gap:24px}
+.metricRibbon>div{padding-inline:0;border:0}
+.metricRibbon strong{font-size:30px}
+.marketContext{padding:24px!important;border-radius:10px}
+.lookupBar:not(.demoBoundary){padding:24px;gap:14px;border-radius:10px}
+.lookupBar form{grid-template-columns:minmax(220px,.9fr) minmax(0,2fr);column-gap:24px}
+.lookupBar label,.field{font-size:13px}
+.lookupControls input{font-family:inherit;min-width:0}
+.lookupSecondary .textButton{font-size:13px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{min-height:46px;font-size:14px;border-radius:6px;background:var(--inset)}
+:is(button,a):is(.button,.ghost,.criticalButton){min-height:46px;font-size:14px;border-radius:8px;font-weight:500;box-shadow:none}
+.instrumentTabs,.settingsTabs{background:transparent;border:0;border-radius:0;padding:0;gap:24px;margin-bottom:28px}
+.instrumentTabs button,.settingsTabs button{font-size:14px;border:0;border-radius:0;background:transparent;border-bottom:2px solid transparent;padding:12px 0;flex:0 0 auto}
+.instrumentTabs button.selected,.settingsTabs button[aria-selected=true]{background:transparent;border-color:var(--soft)}
+.tableScroll,.tableWrap,.dataTable,.historyTable{max-width:100%;overflow-x:auto}
+th{font-size:12px;font-weight:500;letter-spacing:.02em}td{font-size:14px;line-height:1.6}th,td{padding:14px 16px;border-bottom-color:var(--border)}
+.twoColumns,.scenarioGrid{gap:28px}.shockControl{background:transparent;padding-inline:0}
+.frontierChart,.contractRead{border-radius:8px;background:var(--surface);border-color:var(--border)}
+.alternative[data-selected=true]{background:var(--surface)}
+.accountMenu nav,.workspaceMobileNav nav,.connectionDialog,.infoTooltip,.modal,.modalCard{background:var(--surface);border-color:var(--border);border-radius:8px}
+.accountMenu nav>a{display:flex;align-items:center;gap:12px;font-size:14px}
+.accountSettingsPanel{min-height:330px}.settingsSaveBar{background:var(--bg)}
+.authEntry .formCard{background:var(--surface);padding:32px;border-radius:10px}
+.modeLabel{border:0;padding:0;white-space:normal;font-size:12px}
+.instrumentFooter{font-size:12px;line-height:1.7;gap:16px}
+@media(min-width:1200px){.appShell>.workspaceMain,.workspaceScope{padding-inline:clamp(36px,3vw,56px)}}
+/* Full category names remain available before the header can become crowded. */
+@media(max-width:1120px){.workspaceDesktopNav.workspaceGroupedNav{display:none}.workspaceMobileNav{display:block}.workspaceGroupedMobile .workspaceNavGroup>button{font-size:14px;gap:10px}.workspaceGroupedMobile>a{display:flex;align-items:center;gap:10px;padding:12px}.workspaceGroupedMobile .workspaceDropdown{background:transparent;max-width:100%}}
+@media(max-width:1000px){.lookupBar form{grid-template-columns:1fr;row-gap:8px}.lookupBar form>.field{grid-row:auto;grid-column:1}.lookupBar form>label:not(.field),.lookupControls{grid-column:1}.lookupBar form>.field{margin-bottom:12px}.overviewMetric{padding:16px}.marketQuoteGrid{gap:20px}}
+@media(max-width:700px){.workspaceHeaderBar .brand{width:110px}.workspaceHeaderActions .walletHeaderControl .functionIcon,.accountMenu summary>.functionIcon{display:none}.workspaceScope{padding-top:14px;min-height:0}.workspaceScope .workspaceSelector{font-size:11px}.workspaceScope select{max-width:100%;font-size:13px}.instrumentHeader h1{font-size:28px}.lookupBar:not(.demoBoundary){padding:20px}.lookupControls{align-items:stretch}.lookupControls .button{width:100%}.lookupSecondary{gap:6px}.lookupSecondary .textButton{white-space:normal;text-align:left}.instrumentPanel,.accountSettingsPanel{padding:20px}.overviewMetric{padding:16px 0}.overviewMetric+.overviewMetric{border-left:0;border-top:1px solid var(--border)}.metricRibbon{gap:24px 12px}.metricRibbon strong{font-size:26px}.metricRibbon>div{min-width:0}.marketContext{padding:20px!important}.twoColumns,.scenarioGrid{grid-template-columns:1fr}.instrumentTabs,.settingsTabs{gap:22px}.instrumentFooter{font-size:11px}.authEntry .formCard{padding:24px}.sectionHeading{align-items:flex-start}.workspaceHeaderActions{gap:4px}.accountMenu summary{padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.functionIcon{transition:none}}
+
+@media(max-width:1120px){.workspaceScope{top:74px}}
+
+@media(max-width:420px){.workspaceHeaderBar .brand{width:86px}.walletHeaderControl .walletHeaderLabel{display:none}.workspaceHeaderActions .walletHeaderControl .functionIcon{display:block}.walletHeaderControl.ghost{width:44px;min-width:44px;padding:10px!important}}
+@media(max-width:700px){[data-text-size=large] .walletHeaderControl .walletHeaderLabel{display:none}[data-text-size=large] .workspaceHeaderActions .walletHeaderControl .functionIcon{display:block}[data-text-size=large] .walletHeaderControl.ghost{width:44px;min-width:44px;padding:10px!important}[data-text-size=large] .workspaceHeaderBar .brand{width:86px}}
+
+@media(min-width:1121px) and (max-width:1400px){.workspaceHeaderBar{gap:16px;padding-inline:24px}.workspaceHeaderBar .brand{width:128px}.workspaceGroupedNav{gap:2px}.workspaceGroupedNav>a,.workspaceNavGroup>button{font-size:13px;padding-inline:5px;gap:6px}.workspaceGroupedNav .functionIcon{width:18px;height:18px}.workspaceHeaderActions{gap:4px}.walletHeaderControl.ghost{padding-inline:8px!important}}

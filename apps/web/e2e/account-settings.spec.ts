@@ -72,7 +72,10 @@ for(const fault of ['degraded503','transport','malformed-json'])test(`Settings r
   if(fault==='malformed-json')return r.fulfill({contentType:'application/json',body:'{'});
   return r.fulfill({status:503,headers:{'sb-error-code':'SUPABASE_EDGE_RUNTIME_SERVICE_DEGRADED'},json:{detail:'Provider temporarily unavailable'}});
  });
- await page.goto('/workspace/settings',{waitUntil:'domcontentloaded'});await expect(page.getByRole('button',{name:'Retry settings',exact:true})).toBeEnabled();const initial=reads;
+ // This fixture intentionally returns a503/transport failure. Verify the real
+ // committed document and rendered retry state, not Firefox's load-state event.
+ const document=await page.goto('/workspace/settings',{waitUntil:'commit'});expect(document?.status()).toBe(200);
+ await expect(page).toHaveURL(/\/workspace\/settings$/);await expect(page.getByRole('button',{name:'Retry settings',exact:true})).toBeEnabled();const initial=reads;expect(initial).toBeGreaterThanOrEqual(1);
  healthy=true;await page.getByRole('button',{name:'Retry settings',exact:true}).click();await expect(page.getByLabel('Display name')).toHaveValue('Recovered analyst');expect(reads).toBe(initial+1);expect(writes).toBe(0);
 });
 
