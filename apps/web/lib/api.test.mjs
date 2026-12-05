@@ -2,6 +2,10 @@ import {test,afterEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {api,apiBlob,ApiError,setCsrfToken,API_REQUEST_TIMEOUT_MS} from './api.ts';
 const realFetch=globalThis.fetch;
+test('Google launch needs no pre-existing session CSRF and is never replayed',async()=>{
+ let calls=0;globalThis.fetch=async(url,init)=>{calls++;assert.ok(String(url).endsWith('/api/v1/auth/google/start'));assert.equal(init.method,'POST');assert.equal(init.credentials,'include');return Response.json({url:'fixture'})};
+ assert.deepEqual(await api('/api/v1/auth/google/start',{method:'POST',body:'{}'}),{url:'fixture'});assert.equal(calls,1);
+});
 afterEach(()=>{globalThis.fetch=realFetch;setCsrfToken(null)});
 const pending=signal=>new Promise((_,reject)=>{
  if(signal.aborted)return reject(signal.reason);

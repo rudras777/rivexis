@@ -8,6 +8,7 @@ import {authHref,intendedDestination} from "@/lib/auth-destination";
 import {useRouter} from "next/navigation";
 import {usePublicSession} from "@/components/AuthActions";
 import {AuthFrame} from "@/components/AuthFrame";
+import {GoogleSignIn} from "@/components/GoogleSignIn";
 import {api,setCsrfToken} from "@/lib/api";
 import {authErrorMessage} from "@/lib/auth";
 import {removeDeviceHint} from "@/lib/browser-storage.mjs";
@@ -29,7 +30,9 @@ export default function Login(){
   useEffect(()=>{
     const query=new URLSearchParams(window.location.search);
     const fragment=new URLSearchParams(window.location.hash.replace(/^#/,""));
-    if(query.get("error")||fragment.get("error")||query.get("error_code")||fragment.get("error_code")){
+    if(query.get("google")==="failed"){
+      setError("Google sign-in did not complete. Try again or use email login.");query.delete("google");
+    }else if(query.get("error")||fragment.get("error")||query.get("error_code")||fragment.get("error_code")){
       setError("This email verification link is invalid or expired. Request a new verification link.");
     }else if(query.get("verified")==="1"){
       setNotice("Log in to continue after verifying your email.");
@@ -61,6 +64,7 @@ export default function Login(){
       <h1>Log in</h1>
       <p>Access your Rivexis workspace.</p>
       {notice&&<div className="success" role="status">{notice}</div>}
+      <GoogleSignIn destination={destination}/>
       <form className="form" method="post" aria-busy={!isReady||isSubmitting} onSubmit={handleSubmit(submit)}>
         <label className="field">Email<input type="email" autoComplete="email" required {...register("email")} disabled={!isReady}/></label>
         <div className="passwordField"><label className="field">Password<input type={showPassword?"text":"password"} autoComplete="current-password" required minLength={8} {...register("password")} disabled={!isReady}/></label><button className="passwordReveal" type="button" disabled={!isReady} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"Show"}</button></div>

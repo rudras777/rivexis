@@ -8,6 +8,7 @@ import {authHref,intendedDestination} from "@/lib/auth-destination";
 import {useRouter} from "next/navigation";
 import {usePublicSession} from "@/components/AuthActions";
 import {AuthFrame} from "@/components/AuthFrame";
+import {GoogleSignIn} from "@/components/GoogleSignIn";
 import {api,setCsrfToken} from "@/lib/api";
 import {authErrorMessage} from "@/lib/auth";
 import {writeDeviceHint} from "@/lib/browser-storage.mjs";
@@ -52,6 +53,7 @@ export default function Signup(){
 
   return <AuthFrame mode="signup">
       <h1>Create an account</h1>
+      <GoogleSignIn destination={destination}/>
       <p>Save your risk comparisons and retain your decision evidence.</p>
       <form className="form" method="post" aria-busy={!isReady||isSubmitting} onSubmit={handleSubmit(submit)}>
         <label className="field">Email<input type="email" autoComplete="email" required {...register("email")} disabled={!isReady}/></label>

@@ -1,5 +1,15 @@
 # API Specification
 
+## Google browser sign-in (prepared, inactive — 2026-12-06)
+
+The existing same-origin BFF forwards these routes to `rivexis-api`; no bearer tokens are returned to browser JavaScript. See [activation and acceptance](GOOGLE_SIGN_IN.md).
+
+- `GET /api/v1/auth/google/status`: `{enabled:boolean}` describes explicit activation, not provider health. Missing configuration yields `false`; other methods return 405.
+- `POST /api/v1/auth/google/start`: JSON `{next?:string}` with exact first-party Origin. Returns `{url:string}` and a five-minute signed HttpOnly PKCE cookie. `next` uses the existing supported workspace destination list; unrecognized values fall back to `/workspace`. Cross-site requests return 403, existing session cookies return 409, inactive/unavailable configuration returns 503. This pre-login endpoint has no session CSRF requirement; exact Origin checking and PKCE bind the flow instead.
+- `GET /api/v1/auth/google/callback?state=<nonce>&code=<single-use-code>`: validates the signed browser flow, exchanges through Supabase, independently verifies identity and confirmed email, uses the existing account bridge, clears the transient cookie and sets the existing HttpOnly session cookie with a fresh CSRF token. Returns 303 to the clean intended first-party path. Failure/cancellation returns 303 to `/login?google=failed` and clears the transient cookie. Existing sessions are never replaced. Responses are no-store/no-referrer. The normal CSRF recovery endpoint supplies CSRF after navigation.
+
+Email login, verification/recovery and existing tenant authorization are retained. Google provider credentials and the cookie signing secret remain server-side. No Google account access beyond OpenID/email/profile is requested and no identity is manually merged by email.
+
 Base path: `/api/v1`.
 
 Authentication: `POST /auth/signup`, `POST /auth/login`, `POST /auth/logout`, `GET /me`, `PATCH /me/role`.

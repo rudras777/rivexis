@@ -14,6 +14,7 @@ import {handleOnChain} from "./onchain-http.mjs";
 import {sampleSnapshot} from "./defi-sample.mjs";
 import {handleDefiMonitor} from "./defi-monitor-http.mjs";
 import {LIVE_ORIGIN,PUBLIC_ORIGINS,authEmailOrigin} from "./public-origin.mjs";
+import {googleAuth} from "./google-auth.mjs";
 
 type Json=Record<string,unknown>;
 type SessionCookie={access_token:string;refresh_token:string;csrf:string};
@@ -583,6 +584,10 @@ Deno.serve(async(req:Request)=>{
   const path=position>=0?url.pathname.slice(position+marker.length)||"/":url.pathname;
   try{
     if(path==="/health")return json(req,{status:"ready",service:"rivexis-api",runtime:"supabase-edge",api_version:"v1",environment:"production",capabilities:{organization_workspace_create:true}});
+    if(path.startsWith("/api/v1/auth/google/"))return await googleAuth(req,path,{
+      enabled:Deno.env.get("RIVEXIS_GOOGLE_AUTH_ENABLED")==="true",secret:Deno.env.get("RIVEXIS_GOOGLE_COOKIE_SECRET")??"",
+      origins:PUBLIC_ORIGINS,supabaseUrl:SUPABASE_URL,anonKey:ANON_KEY,createClient,ensureUser:ensureAppUser,sessionCookie,
+    });
     if(path==="/api/v1/auth/session-status"){
       if(req.method!=="GET")return error(req,405,"GET required");
       const session=await authenticate(req);

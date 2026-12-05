@@ -1,5 +1,45 @@
 import {expect,test} from './browser-test';
 
+for(const path of ['/login','/signup']){
+ for(const width of [390,1440])test(`Google entry ${path} fits ${width}px without changing email login`,async({page},testInfo)=>{
+  await page.setViewportSize({width,height:900});
+  await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
+  await page.route('**/api/v1/auth/google/status',route=>route.fulfill({json:{enabled:true}}));
+  await page.route('**/api/v1/auth/google/start',route=>route.fulfill({status:503,json:{detail:'fixture unavailable'}}));
+  await page.goto(path);
+  await expect(page.getByRole('button',{name:'Continue with Google'})).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath(`google-${path.slice(1)}-${width}.png`),fullPage:true});
+  await page.getByRole('button',{name:'Continue with Google'}).click();
+  await expect(page.locator('.formCard [role=alert]')).toHaveText('Google sign-in is unavailable. Try again or use email login.');
+  await expect(page.getByLabel('Email',{exact:true})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Continue with Google'})).toBeEnabled();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ });
+ test(`inactive Google entry leaves ${path} usable`,async({page})=>{
+  await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
+  await page.route('**/api/v1/auth/google/status',route=>route.fulfill({json:{enabled:false}}));
+  await page.goto(path);await expect(page.getByLabel('Email',{exact:true})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Continue with Google'})).toHaveCount(0);
+ });
+}
+test('Google launch carries safe destination and rejects an unexpected provider host',async({page})=>{
+ await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
+ await page.route('**/api/v1/auth/google/status',route=>route.fulfill({json:{enabled:true}}));
+ let launches=0;
+ await page.route('**/api/v1/auth/google/start',route=>{
+  launches++;expect(route.request().method()).toBe('POST');expect(route.request().postDataJSON()).toEqual({next:'/workspace/reports'});
+  return route.fulfill({json:{url:'https://evil.invalid/auth/v1/authorize?provider=google'}});
+ });
+ await page.goto('/login?next=/workspace/reports');await page.getByRole('button',{name:'Continue with Google'}).click();
+ await expect(page.locator('.formCard [role=alert]')).toContainText('Google sign-in is unavailable');expect(launches).toBe(1);
+ await expect(page).toHaveURL(url=>url.pathname==='/login'&&url.searchParams.get('next')==='/workspace/reports');
+});
+test('Google cancellation has distinct feedback and removes the error marker',async({page})=>{
+ await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
+ await page.goto('/login?google=failed');await expect(page.locator('.formCard [role=alert]')).toHaveText('Google sign-in did not complete. Try again or use email login.');
+ await expect(page).toHaveURL(/\/login$/);
+});
+
 const cases=[
   {name:'login',path:'/login',endpoint:'/api/v1/auth/web/login',fields:[['Email','fixture@example.invalid'],['Password','synthetic-password-123']],button:'Log in',status:401,body:{detail:'Invalid credentials'},feedback:'Invalid email or password.'},
   {name:'signup',path:'/signup',endpoint:'/api/v1/auth/web/signup',fields:[['Email','fixture@example.invalid'],['Password','synthetic-password-123']],button:'Continue',status:200,body:{verification_required:true,email_status:'accepted'},feedback:'Follow the instructions in the email to confirm your address.'},
