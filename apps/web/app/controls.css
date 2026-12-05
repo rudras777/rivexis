@@ -1,7 +1,7 @@
 /* Shared control geometry. Keep this after the page styles in RootLayout. */
 :root {
   --control-height: 40px;
-  --control-radius: 4px;
+  --control-radius: 12px;
   --control-gap: 8px;
   --control-hover: color-mix(in srgb, var(--soft) 10%, transparent);
   --control-selected: color-mix(in srgb, var(--soft) 16%, transparent);

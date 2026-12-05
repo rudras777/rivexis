@@ -16,7 +16,7 @@
  --border:var(--color-border);--border-strong:#767676;--control-hover:var(--color-surface-hover);--control-selected:var(--color-surface-hover);
  --danger:var(--color-danger);--warn:var(--color-warning);--ok:var(--color-success);
  --danger-soft:#2B1919;--warn-soft:#292217;--ok-soft:#19251A;
- --panel-gap:24px;--panel-radius:6px;--control-radius:6px;
+ --panel-gap:24px;--panel-radius:20px;--control-radius:12px;
 }
 :root[data-theme=light]{--brand:var(--color-accent);--brand-hover:var(--color-accent-hover);--soft:#596900;--pale:#394500;--bronze:#555555;--border:#D4D4D4;--border-strong:#737373}
 body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
@@ -25,8 +25,8 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 :root :is(a,button).button:not(:disabled):not([aria-disabled=true]):active{background:var(--color-accent-active);border-color:var(--color-accent-active)}
 :root[data-theme=dark] ::selection{background:var(--brand);color:#090909}
 :root[data-theme=dark] :focus-visible{outline:2px solid var(--soft);outline-offset:3px}
-:root[data-theme=dark] :is(.instrumentPanel,.panel,.settingsPanel,.historyPanel,.formSection,.accountSettingsPanel,.shellStateCard,.marketContext,.frontierChart,.contractRead,.formCard,.modal,.modalCard,.connectionDialog){background:var(--surface);border-color:var(--border);box-shadow:none;border-radius:6px}
-:root[data-theme=dark] :is(.instrumentPanel,.accountSettingsPanel,.settingsPanel,.historyPanel,.formSection){padding:20px}
+:root[data-theme=dark] :is(.instrumentPanel,.panel,.settingsPanel,.historyPanel,.formSection,.accountSettingsPanel,.shellStateCard,.marketContext,.frontierChart,.contractRead,.formCard,.modal,.modalCard,.connectionDialog){background:var(--surface);border-color:var(--border);box-shadow:none;border-radius:var(--panel-radius)}
+:root[data-theme=dark] :is(.instrumentPanel,.accountSettingsPanel,.settingsPanel,.historyPanel,.formSection){padding:24px}
 :root[data-theme=dark] .top{background:var(--bg)}
 :root[data-theme=dark] :is(table,.tableScroll,.tableWrap,.infoTooltip,.codeBlock,pre){background:var(--color-surface-black);box-shadow:none}
 :root[data-theme=dark] :is(.overviewMetric,.metricRibbon>div,.shockControl){background:transparent;box-shadow:none}
