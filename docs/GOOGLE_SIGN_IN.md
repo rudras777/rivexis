@@ -24,3 +24,7 @@ No service was purchased. This adds two Edge requests per completed login plus a
 Disable `RIVEXIS_GOOGLE_AUTH_ENABLED` to stop new flows, then revert the reviewed commit/API package if needed. Retain Google-created users and identities. See [the decision and cookie contract](adr/0005-google-pkce-session-handoff.md).
 
 Repository privacy is a separate task: owner selected keeping the public repository until GitHub Pro supports retaining protected branches. Do not remove the six enforced checks to make it private. Cloudflare and Codex GitHub Apps are installed; confirm their private repository access after a future approved plan/visibility change.
+
+## CI security repair
+
+The first candidate's API tests passed, but its mandatory pip-audit step in run `47558614212` rejected the existing CI-only transitive `filelock==4.2.10` with 30 advisories. The reviewed fix is the non-yanked `4.3.0` wheel from official PyPI; its downloaded SHA-256 matches `f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979`. It supports Python >=3.11, adds no dependencies and its PyPI release metadata reports no vulnerabilities at review time. Only this package's exact version/hash changes; all other reviewed pins and mandatory audit/verification steps remain. This is a build/test dependency repair, not a production Python deployment. [Official release](https://github.com/tox-dev/filelock/releases/tag/4.3.0), [PyPI metadata](https://pypi.org/pypi/filelock/4.3.0/json). Do not roll back this security pin when disabling Google sign-in.
