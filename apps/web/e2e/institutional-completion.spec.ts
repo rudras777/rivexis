@@ -1,4 +1,4 @@
-import {test,expect,type Page} from './browser-test';
+import {test,expect,openWorkspaceSwitcher,type Page} from './browser-test';
 import {sampleSnapshot} from '../../../supabase/functions/rivexis-api/defi-sample.mjs';
 import {frontier,format} from '../../../supabase/functions/rivexis-api/defi-unified-model.mjs';
 import {readFileSync} from 'node:fs';
@@ -91,10 +91,12 @@ test('unverified identities receive a usable verification route before workspace
  await setup(page);await page.route('**/api/v1/workspaces',r=>r.fulfill({status:403,json:{detail:'Email verification is required before analysis or reports'}}));
  await page.goto('/workspace/frontier',{waitUntil:'domcontentloaded'});await expect(page.getByRole('heading',{name:'Verify your email'})).toBeVisible();await expect(page.getByRole('link',{name:'Verify email',exact:true})).toHaveAttribute('href','/verify-email?next=%2Fworkspace%2Ffrontier');await expect(page.getByRole('button',{name:'Inspect wallet',exact:true})).toHaveCount(0);
 });
-test('landing depth and cursor effects are bounded, optional and never replace the native pointer',async({page})=>{
+test('public and account pages retain the native cursor without a decorative overlay',async({page})=>{
  await setup(page);await page.setViewportSize({width:1440,height:1000});await page.goto('/',{waitUntil:'domcontentloaded'});
  await expect(page.locator('.heroFolioWrap')).toHaveCount(0);await expect(page.getByRole('slider')).toHaveCount(0);
- await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toBeHidden();
+ await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toHaveCount(0);
+ await page.getByRole('link',{name:'Log in',exact:true}).first().hover();await expect(page.locator('.precisionPointer')).toHaveCount(0);
+ for(const route of ['/login','/workspace']){await page.goto(route,{waitUntil:'domcontentloaded'});await expect(page.locator('.precisionPointer')).toHaveCount(0);expect(await page.evaluate(()=>getComputedStyle(document.body).cursor)).not.toBe('none')}
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');expect(await page.evaluate(()=>getComputedStyle(document.body).cursor)).not.toBe('none');
 });
 
@@ -150,20 +152,24 @@ test('historical multi-action comparisons keep every individual preview disabled
  await expect(page.getByText('HISTORICAL COMPARISON · REFRESH REQUIRED')).toBeVisible();const buttons=page.locator('.alternative').first().getByRole('button');await expect(buttons).toHaveCount(2);await expect(buttons.nth(0)).toBeDisabled();await expect(buttons.nth(1)).toBeDisabled();expect(transactionRequests).toBe(0);
 });
 
-test('workspace inspection remains compact, aligned and reachable across terminal breakpoints',async({page})=>{
+test('workspace inspection has separated navigation and readable aligned controls across breakpoints',async({page})=>{
  test.setTimeout(60000);await setup(page);
  for(const width of [360,390,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:1000});await page.goto('/workspace',{waitUntil:'domcontentloaded'});
   const inspect=page.getByRole('button',{name:'Inspect wallet',exact:true});await expect(inspect).toBeVisible();
   const geometry=await inspect.evaluate(button=>{
-   const input=document.querySelector('#wallet-address')!,header=document.querySelector('.workspaceHeaderBar')!,scope=document.querySelector('.workspaceScope')!,heading=document.querySelector('.instrumentHeader')!;
-   return {button:button.getBoundingClientRect().toJSON(),input:input.getBoundingClientRect().toJSON(),header:header.getBoundingClientRect().toJSON(),scope:scope.getBoundingClientRect().toJSON(),heading:heading.getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth>innerWidth};
+   const input=document.querySelector('#wallet-address')!,header=document.querySelector('.workspaceHeaderBar')!,heading=document.querySelector('.instrumentHeader')!;
+   return {button:button.getBoundingClientRect().toJSON(),input:input.getBoundingClientRect().toJSON(),header:header.getBoundingClientRect().toJSON(),heading:heading.getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth>innerWidth};
   });
-  expect(geometry.header.height).toBeLessThanOrEqual(68);expect(geometry.scope.height).toBeLessThanOrEqual(60);
-  expect(geometry.heading.y,`${width}px first content`).toBeLessThan(160);expect(geometry.overflow).toBe(false);
+  expect(geometry.header.height).toBe(width<=700?64:80);
+  expect(geometry.heading.y,`${width}px first content`).toBeLessThan(width<=700?160:200);expect(geometry.overflow).toBe(false);
   expect(geometry.button.height).toBeGreaterThanOrEqual(width<=700?44:40);
   if(width>700){expect(Math.abs(geometry.button.y-geometry.input.y)).toBeLessThan(2);expect(Math.abs(geometry.button.height-geometry.input.height)).toBeLessThan(2)}
   else expect(geometry.button.y).toBeGreaterThanOrEqual(geometry.input.bottom);
+  await expect(page.locator('.workspaceScope')).toHaveCount(0);const selector=await openWorkspaceSwitcher(page);await expect(selector).toBeVisible();await expect(selector).toHaveValue('COMPLETION_WORKSPACE');await expect(page.locator('.accountMenu .workspaceSelector')).toContainText('Workspace');await page.getByLabel('Account menu',{exact:true}).click();
+  const brand=page.locator('.workspaceHeaderBar .brand');const placement=await brand.evaluate(el=>({logo:el.getBoundingClientRect().toJSON(),header:el.closest('header')!.getBoundingClientRect().toJSON()}));expect(placement.logo.width).toBeGreaterThanOrEqual(width<=700?112:144);expect(Math.abs(placement.logo.y+placement.logo.height/2-placement.header.y-placement.header.height/2)).toBeLessThan(2);await expect(brand.locator('svg image')).toHaveAttribute('href','/brand/rivexis-x-original.png');await expect(brand.locator('svg image')).toHaveAttribute('filter',/^url\(#brand-tint-/);
+  await expect(page.locator('.workspaceHeaderBar')).not.toContainText('⌄');await expect(page.locator('.instrumentFooter,.emptyPositionNote,.precisionPointer')).toHaveCount(0);
+  if(width>=1440){const nav=page.locator('.workspaceDesktopNav');const gaps=await nav.evaluate(el=>Array.from(el.children).slice(1).map((child,i)=>child.getBoundingClientRect().left-el.children[i].getBoundingClientRect().right));for(const gap of gaps)expect(gap).toBeGreaterThanOrEqual(20);await expect(nav.getByRole('button').first()).toHaveCSS('font-weight','400')}
   await page.getByRole('button',{name:'Explore a hypothetical sample',exact:true}).click();
   await expect(page.getByText('HYPOTHETICAL SAMPLE · NOT LIVE',{exact:true})).toBeVisible();
   await expect(page.getByRole('region',{name:'Observed portfolio metrics'})).toContainText('$30,000.00');

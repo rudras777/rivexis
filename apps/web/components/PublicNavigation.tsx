@@ -42,7 +42,7 @@ export function PublicNavigation(){
         event.stopPropagation();
       }
     }}>
-      <summary ref={trigger} aria-label="Menu — open navigation">Menu <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
+      <summary ref={trigger} aria-label="Menu — open navigation">Menu</summary>
       <nav aria-label="Mobile navigation">
         {mobileItems.map(([label,href])=><Link key={href} href={href} onClick={select} aria-current={path===href?"page":undefined}>{label}</Link>)}
       </nav>

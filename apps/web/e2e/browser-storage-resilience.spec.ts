@@ -1,4 +1,4 @@
-import {expect,test,type Page} from './browser-test';
+import {openWorkspaceSwitcher,expect,test,type Page} from './browser-test';
 import {DEFAULT_PREFERENCES} from '../../../supabase/functions/rivexis-api/account-preferences.mjs';
 import {sampleSnapshot} from '../../../supabase/functions/rivexis-api/defi-sample.mjs';
 
@@ -67,8 +67,8 @@ for(const [label,fault] of [
 ] as const)test(label+' preserves authorized workspace access and repeated switching',async({page})=>{
   const state=await setup(page);await denyStorage(page,fault);await page.goto('/workspace/overview',{waitUntil:'domcontentloaded'});
   const selector=page.locator('.workspaceSelector select');await expect(selector).toHaveValue(primary.id);
-  await selector.selectOption(second.id);await expect(selector).toHaveValue(second.id);
-  await selector.selectOption(primary.id);await expect(selector).toHaveValue(primary.id);
+  await (await openWorkspaceSwitcher(page)).selectOption(second.id);await expect(selector).toHaveValue(second.id);
+  await (await openWorkspaceSwitcher(page)).selectOption(primary.id);await expect(selector).toHaveValue(primary.id);
   await page.reload({waitUntil:'domcontentloaded'});await expect(selector).toHaveValue(primary.id);expect(state.errors).toEqual([]);
 });
 

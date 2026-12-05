@@ -68,3 +68,10 @@ export const test=base.extend({browser:[async({browser,browserName},use,workerIn
   };
   try{await use(browser)}finally{browser.newContext=create}
 },{scope:'worker'}]});
+
+// Workspace context lives in Account; use the same visible user interaction in tests.
+export async function openWorkspaceSwitcher(page:Page){
+ const menu=page.locator('.accountMenu');
+ if(!await menu.evaluate(el=>(el as HTMLDetailsElement).open))await page.getByLabel('Account menu',{exact:true}).click();
+ return page.getByRole('combobox',{name:'ACTIVE WORKSPACE',exact:true});
+}

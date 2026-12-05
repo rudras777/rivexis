@@ -1,5 +1,13 @@
 # RIVEXIS brand system
 
+## Current web treatment — 5 December 2026
+
+The owner requested theme-matched logo color, size and placement after the Groww-reference layout clarification. The shared web Brand component retains the existing outlined lettering, original X geometry, source assets and proportions. A unique per-instance SVG filter reads the untouched original metallic X, neutralizes its blue color and applies a pale yellow tint (channel slopes1/.99/.78). It retains the full shading range with zero intercept and identity alpha: no lifted shadows, flattened texture, raster resampling or invented logo. This follows the owner correction that metallic highlights and folds must remain visible. Wordmark lettering follows the existing primary-text token.
+
+Desktop workspace/public headers use160px width (144px in the intermediate workspace header), mobile120px/112px, auth160px and footer144px. Flex centering and common page gutters align the wordmark with the toolbar and content. Existing home-link labels remain. Browser checks cover actual placement, theme rendering, no overflow and keyboard access. Source PNGs, favicon/share/report/PDF exports remain unchanged historical assets; this scoped web treatment does not claim those exports were regenerated. The current interface palette is owned by ethereum-orbit.css; the older teal palette/export notes below remain historical provenance. Exact-head release evidence belongs to the implementation PR/delivery receipt.
+
+## Historical source and export provenance
+
 RIVEXIS means **Risk · Value · Execution · Analysis**. No version suffix appears in the public identity.
 
 The interface retains its royal obsidian/graphite palette, ivory text, teal and bronze accents. On 10 November the owner explicitly corrected the X: use the supplied metallic blue-and-silver artwork itself. The subsequent owner instruction explicitly requests website colors. The active artwork now uses a deterministic teal/graphite/ivory treatment; the interface palette is unchanged.

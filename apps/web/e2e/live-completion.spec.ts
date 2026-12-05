@@ -58,7 +58,7 @@ test('deployed shared background pauses and respects reduced motion',async({page
  // Server-rendered art can be visible before its client effect is mounted.
  const session=page.waitForResponse(r=>r.url().endsWith('/api/v1/auth/session-status')&&r.status()===200);
  await page.goto('/',{waitUntil:'domcontentloaded'});await session;
- await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.publicMotionPreferences')).toHaveCount(0);await expect(page.getByRole('contentinfo').getByRole('button',{name:/background motion/i})).toHaveCount(0);await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toBeHidden();
+ await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.publicMotionPreferences')).toHaveCount(0);await expect(page.getByRole('contentinfo').getByRole('button',{name:/background motion/i})).toHaveCount(0);await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.backgroundMotionButton')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toHaveCount(0);
 });
 
 test('real guest auth pages render secure forms without submitting any credentials',async({page})=>{
