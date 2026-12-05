@@ -52,6 +52,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - run: npm run test:api-edge
+      - run: npx --yes deno@2.9.6 test --frozen-lockfile --config supabase/functions/rivexis-api/deno.json supabase/functions/rivexis-api/google-auth-sdk.test.ts
       - run: npm run test:defi
       - run: node --test supabase/functions/rivexis-defi-monitor/*.test.mjs apps/web/lib/market-widget.test.mjs
       - run: npx --yes deno@2.9.6 check --frozen-lockfile --config supabase/functions/rivexis-api/deno.json supabase/functions/rivexis-defi-monitor/index.ts
