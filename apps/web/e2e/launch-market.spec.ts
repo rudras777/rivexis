@@ -176,8 +176,7 @@ for(const width of [1440,390])test(`market clarity: separated metrics, compact c
  const metrics=page.getByRole('region',{name:'Current analysis overview'});await expect(metrics.locator('article')).toHaveCount(3);await expect(metrics).toContainText('Inspect a wallet to view this metric');
  const grid=await metrics.evaluate(el=>getComputedStyle(el).display);expect(grid).toBe('grid');
  await panel(page).getByText('ETH / USD · oracle observations',{exact:true}).click();const chart=panel(page).locator('figure').filter({hasText:'ETH / USD · observed oracle history'});const before=await chart.locator('.chartReadout').innerText();await chart.getByRole('img').focus();await page.keyboard.press('ArrowLeft');await expect(chart.locator('.chartReadout')).not.toHaveText(before);
- await page.evaluate(()=>window.scrollTo(0,0));const initialHeader=await page.locator('.workspaceHeaderBar').boundingBox(),initialScope=await page.locator('.workspaceScope').boundingBox();expect(initialScope!.y).toBeGreaterThanOrEqual(initialHeader!.y+initialHeader!.height-1);expect(initialScope!.height).toBeLessThanOrEqual(60);
- await page.evaluate(()=>window.scrollTo(0,400));const header=await page.locator('.workspaceHeaderBar').boundingBox(),scope=await page.locator('.workspaceScope').boundingBox();expect(header!.y).toBe(0);expect(scope!.y+scope!.height).toBeLessThanOrEqual(header!.height);expect(scope!.y).toBeLessThan(initialScope!.y);
+ await expect(page.locator('.workspaceScope')).toHaveCount(0);await page.evaluate(()=>window.scrollTo(0,400));const header=await page.locator('.workspaceHeaderBar').boundingBox();expect(header!.y).toBe(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await page.evaluate(()=>window.scrollTo(0,0));
  await page.screenshot({path:`../../../../outputs/workspace-clarity-fixture-${width}.png`,fullPage:true});
 });

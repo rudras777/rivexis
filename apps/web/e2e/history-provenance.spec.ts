@@ -1,4 +1,4 @@
-import {expect,test} from './browser-test';
+import {openWorkspaceSwitcher,expect,test} from './browser-test';
 
 const corsHeaders={
   "Access-Control-Allow-Origin":"http://127.0.0.1:3000",
@@ -73,7 +73,7 @@ test.describe("History canonical provenance",()=>{
     await expect(detail).toContainText("analysis-alpha");
     expect(decisionDetailCalls).toBe(1);
 
-    await page.getByRole("combobox",{name:"ACTIVE WORKSPACE"}).selectOption("w-beta");
+    await (await openWorkspaceSwitcher(page)).selectOption("w-beta");
     await expect(page.getByText("analysis-beta")).toBeVisible();
     await expect(page.getByTestId("history-provenance-detail")).toHaveCount(0);
     await expect(page.getByText("ethereum_rpc")).toHaveCount(0);

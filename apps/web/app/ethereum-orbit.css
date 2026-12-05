@@ -26,13 +26,13 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 :root[data-theme=dark] ::selection{background:var(--brand);color:#090909}
 :root[data-theme=dark] :focus-visible{outline:2px solid var(--soft);outline-offset:3px}
 :root[data-theme=dark] :is(.instrumentPanel,.panel,.settingsPanel,.historyPanel,.formSection,.accountSettingsPanel,.shellStateCard,.marketContext,.frontierChart,.contractRead,.formCard,.modal,.modalCard,.connectionDialog){background:var(--surface);border-color:var(--border);box-shadow:none;border-radius:var(--panel-radius)}
-:root[data-theme=dark] :is(.instrumentPanel,.accountSettingsPanel,.settingsPanel,.historyPanel,.formSection){padding:24px}
+:root[data-theme=dark] :is(.instrumentPanel,.accountSettingsPanel,.settingsPanel,.historyPanel,.formSection){padding:28px}
 :root[data-theme=dark] .top{background:var(--bg)}
 :root[data-theme=dark] :is(table,.tableScroll,.tableWrap,.infoTooltip,.codeBlock,pre){background:var(--color-surface-black);box-shadow:none}
 :root[data-theme=dark] :is(.overviewMetric,.metricRibbon>div,.shockControl){background:transparent;box-shadow:none}
 :root[data-theme=dark] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:var(--inset);color:var(--text);border-color:var(--border-strong)}
 .folioNav{border-bottom:0;box-shadow:none}
-.folioNav>.brand{width:clamp(142px,13vw,205px)}
+.folioNav>.brand{width:160px}
 .folioNav .desktopPublicNav{gap:clamp(8px,1.7vw,28px)}
 .folioNav .desktopPublicNav a{font-size:15px;color:var(--text)}
 .folioNav .authActions .button{padding-inline:24px}
@@ -62,7 +62,7 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 .composedHome .productVisual .visualCanvas{background:transparent}
 @media(max-width:1100px){.folioNav .desktopPublicNav{gap:6px}.folioNav .desktopPublicNav a{font-size:13px}.composedHome .continuousHero.folioHero{padding-inline:5vw}}
 @media(max-width:850px){.composedHome .continuousHero.folioHero{grid-template-columns:1fr;min-height:0;padding:48px 6vw 52px;gap:24px}.composedHome .continuousHero h1{font-size:clamp(38px,6.7vw,60px)}.ethereumOrbitArt{max-width:560px;width:100%;margin-inline:auto}.ethereumOrbitVisual{width:100%}.composedHome .continuousHero .folioLead{font-size:17px;margin-bottom:26px}}
-@media(max-width:600px){.folioNav>.brand{width:133px}.composedHome .continuousHero.folioHero{padding:40px 24px 36px}.composedHome .continuousHero h1{font-size:clamp(34px,8vw,48px)}.composedHome .continuousHero .authActions{gap:10px;flex-wrap:wrap}.composedHome .continuousHero .authActions :is(.button,.ghost){min-width:0;min-height:48px;font-size:14px;padding-inline:18px}.composedHome .continuousHero .authActions .button{min-width:0}.composedHome .continuousHero .folioLead{font-size:16px}}
+@media(max-width:600px){.folioNav>.brand{width:120px}.composedHome .continuousHero.folioHero{padding:40px 24px 36px}.composedHome .continuousHero h1{font-size:clamp(34px,8vw,48px)}.composedHome .continuousHero .authActions{gap:10px;flex-wrap:wrap}.composedHome .continuousHero .authActions :is(.button,.ghost){min-width:0;min-height:48px;font-size:14px;padding-inline:18px}.composedHome .continuousHero .authActions .button{min-width:0}.composedHome .continuousHero .folioLead{font-size:16px}}
 @media(forced-colors:active){.ethereumOrbitArt{display:none}.composedHome .continuousHero.folioHero{grid-template-columns:1fr}}
 
 /* Open analytical hierarchy; reserve black grouping for actual controls and evidence. */
@@ -75,7 +75,7 @@ body{font-family:var(--font-geist-sans),Arial,Helvetica,sans-serif}
 :root[data-theme=dark] .instrumentPanel .frontierChart{border:0;border-top:1px solid var(--border);border-radius:0;padding-inline:0;background:transparent}
 .exposureThread::before{display:none}.exposureThread h3{margin-top:0}
 .authEntry.formPage{display:flex;flex-direction:column;gap:32px;max-width:560px;padding:48px 24px 64px}
-.authEditorial{width:100%;gap:20px}.authIdentity .brand{width:220px;margin-bottom:16px}.authEditorial>small{font-size:12px}
+.authEditorial{width:100%;gap:20px}.authIdentity .brand{width:160px;margin-bottom:24px}.authEditorial>small{font-size:12px}
 .authEntry .formCard{max-width:none;padding:28px}
 .composedHome .productVisual .visualCanvas{display:grid;gap:24px;min-height:0;aspect-ratio:auto;padding-bottom:var(--space-7)}
 .composedHome .productVisual .visualCanvas .compositionCard{position:static;inset:auto;width:auto;max-width:none;margin:0;padding:0;transform:none}

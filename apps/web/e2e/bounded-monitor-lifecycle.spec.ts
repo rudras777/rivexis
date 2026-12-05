@@ -1,4 +1,4 @@
-import {test,expect,type Page,type Route} from './browser-test';
+import {openWorkspaceSwitcher,test,expect,type Page,type Route} from './browser-test';
 import {sampleSnapshot} from '../../../supabase/functions/rivexis-api/defi-sample.mjs';
 import {DEFAULT_PREFERENCES} from '../../../supabase/functions/rivexis-api/account-preferences.mjs';
 
@@ -50,7 +50,7 @@ test('wallet context reset aborts monitoring immediately and does not reinstate 
 });
 
 test('switching the active workspace stops monitoring and discards its pending reply',async({page})=>{
- const api=await setup(page);await start(page,api.pending);await page.getByRole('combobox',{name:'ACTIVE WORKSPACE',exact:true}).selectOption('OTHER');
+ const api=await setup(page);await start(page,api.pending);await (await openWorkspaceSwitcher(page)).selectOption('OTHER');
  await expect(monitor(page).getByRole('button',{name:'Start five bounded checks',exact:true})).toBeVisible();await expect(monitor(page).getByRole('status')).toContainText('active workspace changed');
  await api.respond(0,{observedCollateralRaw:'9900000000000'});await page.clock.runFor(1);await expect(page.locator('.evidenceStrip')).toContainText('Block 28000200');await page.clock.fastForward(240000);expect(api.reads()).toBe(2);
 });
