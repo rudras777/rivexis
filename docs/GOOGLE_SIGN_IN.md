@@ -2,6 +2,8 @@
 
 2026-12-06: source prepared for review, not deployed or active. Owner dashboard inspection reached MFA; provider readiness is unverified. Do not expose an active button based on this document alone.
 
+Subsequent owner inspection: Supabase access verified; Google provider disabled and client credentials blank, confirmed-email requirement retained, anonymous/manual linking disabled. Google Cloud project `rivexis-authentication` created after the owner directed proceeding with the specific project/client scope. Google Cloud first-use terms accepted only after explicit approval; no trial/billing activated. OAuth app form uses Rivexis, the owner's support/contact email, and External/testing audience. Google API Services User Data Policy acceptance is a separate pending step. No OAuth client, provider activation or deployment is implied by project creation. Before public activation, review the factual Google-data disclosure at `/security#google-signin-privacy`, set that public privacy URL and the actual homepage in Google branding, and verify support/deletion-request handling with the owner. The notice prepares a manual request channel; it does not add an automatic account-deletion API or claim a retention schedule.
+
 ## Configuration and authorization
 
 Use the existing Supabase project `ivszvufdonfgwjpfgwii` and existing Rivexis infrastructure. Google sign-in is separate from Gmail API access and requires only OpenID/email/profile, never Gmail, Drive, offline access or Google refresh-token scopes.

@@ -40,6 +40,17 @@ test('Google cancellation has distinct feedback and removes the error marker',as
  await expect(page).toHaveURL(/\/login$/);
 });
 
+test('Google privacy disclosure opens before any identity handoff',async({page})=>{
+ await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
+ await page.route('**/api/v1/auth/google/status',route=>route.fulfill({json:{enabled:true}}));
+ let launches=0;await page.route('**/api/v1/auth/google/start',route=>{launches++;return route.fulfill({status:503,json:{detail:'Not requested'}})});
+ await page.goto('/login');await page.getByRole('link',{name:'Google sign-in privacy',exact:true}).click();
+ await expect(page).toHaveURL(/\/security#google-signin-privacy$/);
+ await expect(page.getByRole('heading',{name:'Google sign-in and your data',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'review or revoke Rivexis access in your Google Account',exact:true})).toHaveAttribute('href','https://myaccount.google.com/connections');
+ expect(launches).toBe(0);
+});
+
 const cases=[
   {name:'login',path:'/login',endpoint:'/api/v1/auth/web/login',fields:[['Email','fixture@example.invalid'],['Password','synthetic-password-123']],button:'Log in',status:401,body:{detail:'Invalid credentials'},feedback:'Invalid email or password.'},
   {name:'signup',path:'/signup',endpoint:'/api/v1/auth/web/signup',fields:[['Email','fixture@example.invalid'],['Password','synthetic-password-123']],button:'Continue',status:200,body:{verification_required:true,email_status:'accepted'},feedback:'Follow the instructions in the email to confirm your address.'},
