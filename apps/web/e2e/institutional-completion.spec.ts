@@ -147,3 +147,24 @@ test('historical multi-action comparisons keep every individual preview disabled
  await page.goto('/workspace/reports',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Load saved reports'}).click();await page.getByRole('button',{name:'Open comparison'}).click();
  await expect(page.getByText('HISTORICAL COMPARISON · REFRESH REQUIRED')).toBeVisible();const buttons=page.locator('.alternative').first().getByRole('button');await expect(buttons).toHaveCount(2);await expect(buttons.nth(0)).toBeDisabled();await expect(buttons.nth(1)).toBeDisabled();expect(transactionRequests).toBe(0);
 });
+
+test('workspace inspection remains compact, aligned and reachable across terminal breakpoints',async({page})=>{
+ test.setTimeout(60000);await setup(page);
+ for(const width of [360,390,768,1024,1280,1440,1920]){
+  await page.setViewportSize({width,height:1000});await page.goto('/workspace',{waitUntil:'domcontentloaded'});
+  const inspect=page.getByRole('button',{name:'Inspect wallet',exact:true});await expect(inspect).toBeVisible();
+  const geometry=await inspect.evaluate(button=>{
+   const input=document.querySelector('#wallet-address')!,header=document.querySelector('.workspaceHeaderBar')!,scope=document.querySelector('.workspaceScope')!,heading=document.querySelector('.instrumentHeader')!;
+   return {button:button.getBoundingClientRect().toJSON(),input:input.getBoundingClientRect().toJSON(),header:header.getBoundingClientRect().toJSON(),scope:scope.getBoundingClientRect().toJSON(),heading:heading.getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  expect(geometry.header.height).toBeLessThanOrEqual(68);expect(geometry.scope.height).toBeLessThanOrEqual(60);
+  expect(geometry.heading.y,`${width}px first content`).toBeLessThan(160);expect(geometry.overflow).toBe(false);
+  expect(geometry.button.height).toBeGreaterThanOrEqual(width<=700?44:40);
+  if(width>700){expect(Math.abs(geometry.button.y-geometry.input.y)).toBeLessThan(2);expect(Math.abs(geometry.button.height-geometry.input.height)).toBeLessThan(2)}
+  else expect(geometry.button.y).toBeGreaterThanOrEqual(geometry.input.bottom);
+  await page.getByRole('button',{name:'Explore a hypothetical sample',exact:true}).click();
+  await expect(page.getByText('HYPOTHETICAL SAMPLE · NOT LIVE',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Observed portfolio metrics'})).toContainText('$30,000.00');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
