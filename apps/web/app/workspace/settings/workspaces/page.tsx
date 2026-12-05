@@ -168,7 +168,7 @@ export default function Settings(){
   const membershipBusy=updateMember.isPending||acceptClaim.isPending||removeMember.isPending;
 
   return <>
-    <div className="workspaceHeader"><div><h1>Workspaces & Organizations</h1><p>Operate personal workspaces, organization membership, and access roles from one evidence-boundary-aware control surface.</p></div><span className="badge">ACTIVE {workspaceId}</span></div>
+    <div className="workspaceHeader"><div><h1>Workspaces & Organizations</h1><p>Manage workspaces, members and access roles.</p></div><span className="badge">ACTIVE {workspaceId}</span></div>
 
     <section className="panel"><h2>Your workspaces</h2>
       {ws.isPending?<p>Loading authorized workspaces…</p>:null}
