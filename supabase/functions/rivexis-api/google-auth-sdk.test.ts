@@ -1,5 +1,5 @@
 import {createClient} from "npm:@supabase/supabase-js@2.117.3";
-import {googleAuth} from "./google-auth.mjs";
+import {googleAuth,googleSigningSecret} from "./google-auth.mjs";
 
 // Pinned SDK integration with a synthetic transport. No live network/identity.
 Deno.test("pinned SDK persists PKCE verifier through signed cookie and exchanges once",async()=>{
@@ -17,7 +17,9 @@ Deno.test("pinned SDK persists PKCE verifier through signed cookie and exchanges
   }
   check(url.pathname==="/auth/v1/user");reads++;return Response.json(user);
  };
- const dependencies={enabled:true,secret:"fixture-only-cookie-signing-secret-123456",origins:new Set([origin]),supabaseUrl:provider,anonKey:"fixture-public",
+ const secret=await googleSigningSecret({serviceKey:"fixture-only-server-root-not-a-live-key-0123456789",anonKey:"fixture-public",supabaseUrl:provider});
+ check(secret.length===43);
+ const dependencies={enabled:true,secret,origins:new Set([origin]),supabaseUrl:provider,anonKey:"fixture-public",
   createClient:(url:string,key:string,options:Parameters<typeof createClient>[2])=>createClient(url,key,{...options,global:{fetch:transport}}),
   ensureUser:async()=>{ensures++},sessionCookie:()=>"rvx_session=fixture; Path=/; HttpOnly; Secure; SameSite=Lax"};
  const start=await googleAuth(new Request(origin+"/api/v1/auth/google/start",{method:"POST",headers:{origin,"x-rivexis-forwarded-origin":origin},body:JSON.stringify({next:"/workspace/reports"})}),"/api/v1/auth/google/start",dependencies);

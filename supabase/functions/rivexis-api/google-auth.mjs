@@ -27,6 +27,21 @@ async function verify(value,secret){
  }catch{return null}
 }
 
+// Domain-separated server-only key; never use the service key directly as a MAC key.
+// An explicit override is supported for independent key rotation. Invalid overrides
+// fail closed rather than silently selecting a different key.
+export async function googleSigningSecret({override=undefined,serviceKey,anonKey,supabaseUrl}){
+ if(override!==undefined&&override!=='')return typeof override==='string'&&override.length>=32?override:'';
+ if(typeof serviceKey!=='string'||serviceKey.length<32||serviceKey===anonKey||serviceKey.startsWith('sb_publishable_'))return '';
+ try{
+  const project=new URL(supabaseUrl);
+  if(project.protocol!=='https:')return '';
+  const material=await crypto.subtle.importKey('raw',encoder.encode(serviceKey),'HKDF',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:encoder.encode(project.origin),info:encoder.encode('rivexis/google-auth/pkce-cookie/v1')},material,256);
+  return base64(new Uint8Array(bits));
+ }catch{return ''}
+}
+
 /** Dependencies are injected for isolated provider/security tests. */
 export async function googleAuth(req,path,{enabled,secret,origins,supabaseUrl,anonKey,createClient,ensureUser,sessionCookie,now=Date.now}){
  const active=enabled===true&&typeof secret==='string'&&secret.length>=32;
