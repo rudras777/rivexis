@@ -23,6 +23,8 @@ test('desktop workspace content uses the viewport across overview, contracts and
   const {bounds,box}=await content.evaluate(el=>({bounds:el.closest('.workspaceMain')!.getBoundingClientRect().toJSON(),box:el.getBoundingClientRect().toJSON()}));
   expect(bounds.width).toBeGreaterThan(width*.98);expect(box.width,`${route} ${width}px`).toBeGreaterThan(width*.89);
   expect(box.x-bounds.x).toBeLessThanOrEqual(width*.035);expect(bounds.x+bounds.width-box.x-box.width).toBeLessThanOrEqual(width*.035);
+  const sectionSizes=await main.locator('h2').evaluateAll(headings=>headings.filter(el=>el.getBoundingClientRect().height>0).map(el=>parseFloat(getComputedStyle(el).fontSize)));
+  for(const size of sectionSizes)expect(size,`${route} section title at ${width}px`).toBeLessThanOrEqual(20);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
