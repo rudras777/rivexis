@@ -30,3 +30,7 @@ manual-loss-budget@0.1.0 and manual-collateral-target@0.1.0: REVERSE_RISK_202612
 ## Additive manual strategy registry
 
 manual-sequence@0.1.0, manual-strategy-comparison@0.1.0 and manual-borrow-vs-sell@0.1.0: STRATEGY_COMPARISON_20261206.md records immutable primitive accounting, common-horizon manual terminal marks/interest/external flows and a narrow fixed-fee one-action break-even. VERIFIED LOCAL for32boundary tests+32independent vectors; no UI/deployment/activation or generic trusted-report adapter. Full phase7 remains PARTIAL. Current public manual-state workflow remains the sole activated V2.1 model; financial reference checks do not confer a financial audit or real-world execution feasibility.
+
+## Current released manual scope
+
+Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.

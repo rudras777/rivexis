@@ -164,6 +164,9 @@ Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing produc
 
 P01 baseline capture is recorded in BASELINE_20261206.json; current source and both live hosts match accepted PR151. P02 existing security/provider gaps remain inspection-only. The new local foundation has 30 passing cases including 64 independent reference vectors, typed interfaces, lossless state restoration and a zero-baseline-change guard. Never interpret a prior release result as a fresh V2.1 test. Optional network work remains disabled until rights and measured free capacity are proven. GitHub Pro purchase is disallowed by the new INR0 mandate.
 
+## Reverse Risk local UI acceptance — 6 December 2026
+
+Phase6 remains PARTIAL. Isolated two-solver/three-collateral-objective route and manual evidence are locally verified:140package/504combined cases,240independent Fraction vectors,99three-engine UI cases. See REVERSE_WORKFLOW_20261206.md. No protocol validation, live connection, general optimizer or deployment. New charge INR0. This candidate is separate from the approved Pre-Trade release.
 ## Pre-Trade local acceptance — 6 December 2026
 
 Phase5 remains PARTIAL: consolidated four-kernel manual UI and exact JSON evidence verified locally;95package/459combined financial cases and117three-engine browser cases passed. See PRETRADE_WORKFLOW_20261206.md for scope, missing capabilities and release gates. Separate manual balance-sheet release is active (MANUAL_RELEASE_20261206.md). New Pre-Trade activation is unapproved; reverse/comparison models are excluded from this UI slice. Original baseline files remain unchanged; new charge INR0.
@@ -171,3 +174,7 @@ Phase5 remains PARTIAL: consolidated four-kernel manual UI and exact JSON eviden
 ## Current released scope — 6 December 2026
 
 Manual balance sheet and four manual Pre-Trade calculators are verified production/active; see MANUAL_RELEASE_20261206.md and PRETRADE_RELEASE_20261206.md. Phase5 remains PARTIAL with unsupported scope explicitly excluded. Reverse models remain inactive; this integration preserves every released Pre-Trade source file while restoring the separate manual reverse exports/tests. No reverse activation approval is present.
+
+## Current released manual scope
+
+Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
