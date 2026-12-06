@@ -32,3 +32,17 @@ solveCollateralTarget({...collateral,objective:'NONMONOTONE'});
 solveLossBudget({...loss,availableCapital:undefined});
 // @ts-expect-error Generic manual weighted collateral cannot impersonate an oracle observation.
 solveCollateralTarget({...collateral,dataMode:'VERIFIED_OBSERVATION'});
+import {compareManualSequences,compareBorrowVsSell,manualInterestGrowth,simulateManualSequence,type ComparisonInput,type ComparisonResult} from '../index.mjs';
+declare const comparison:ComparisonInput;
+const compared:ComparisonResult=compareManualSequences(comparison);void compared;
+void compareBorrowVsSell(comparison,{sellCandidateId:'sell',borrowCandidateId:'borrow'});
+void simulateManualSequence(input.currentState,[{kind:'borrow',liabilityId:'loan',amount:'1',fee:'0'}]);
+void manualInterestGrowth(input.currentState.asOf,'2027-12-06T00:00:00Z',{convention:'SIMPLE_ACT_365F',annualRate:'0.1'});
+// @ts-expect-error A period rate cannot silently stand for an annual rate.
+manualInterestGrowth('2026-12-06T00:00:00Z','2027-12-06T00:00:00Z',{convention:'COMPOUND_EXPLICIT_PERIODS',annualRate:'0.1',periods:12});
+// @ts-expect-error No hidden ranking score is a supported comparison metric.
+compareManualSequences({...comparison,selectedMetric:'BEST_BUY_SCORE'});
+// @ts-expect-error A model sequence cannot contain signing or real execution.
+simulateManualSequence(input.currentState,[{kind:'sign',fee:'0'}]);
+// @ts-expect-error Comparison inputs cannot impersonate verified/live observations.
+compareManualSequences({...comparison,dataMode:'VERIFIED_OBSERVATION'});
