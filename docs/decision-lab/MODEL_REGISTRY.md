@@ -1,0 +1,13 @@
+# Initial model governance
+
+Owner: Rivexis implementation owner; independent external validator not appointed. Internal arithmetic checks are not an independent audit. No new model is currently production-active.
+
+| Model | Version | Purpose / data | Method / units | Validation / exclusions | Release status |
+|---|---|---|---|---|---|
+| manual-state |0.1.0|Explicit manual balance-sheet state | Sum(quantity Ã— assumed base price)+cashâˆ’liabilities; base-currency exact rational amounts |30 local tests including64 independently generated Python Fraction vectors; fixed locks/fees/cash/debt constraints. No derivatives/FX/look-through/protocol eligibility | VERIFIED LOCAL for this bounded scope; typed contract and release gates pending final receipt |
+
+Arithmetic conventions: [architecture](ARCHITECTURE.md). Inputs have canonical namespaced IDs and explicit base currency and UTC valuation time. Display rounding is18 places half-even, exact fractions retained. An undefined denominator raises a stable model error; missing or unsupported data is never zero. Asset and debt are independent; a collateral designation does not add value. An internal buy/borrow accounting primitive is not a complete pre-trade or multi-action product.
+
+Independent reference procedure: `python scripts/decision-lab/reference_foundation.py` prints64deterministic cases using only Python Fraction and independently stated accounting equations. The Node test compares exact numerator/denominator, not rounded UI values. Tests also retain hand-derived35.60spot-fee and no-profit-on-borrow fixtures. There is no target-code import in the Python reference. Protocol-exact golden vectors remain covered by the frozen existing suite, not by these generic manual equations.
+
+Versions are never silently reinterpreted in saved reports. Before changing economic semantics, add a new model version, preserve prior fixtures or state inability to reproduce, record risk review and rerun independent references and existing regressions. Later models require their own formulas, assumptions, units, data requirements, limitations, reference cases, license/dependency record and release gate. Standard public financial formulas are not asserted proprietary.

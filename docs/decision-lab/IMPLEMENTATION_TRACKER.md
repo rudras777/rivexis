@@ -1,0 +1,165 @@
+# Decision Lab V2.1 implementation tracker
+
+Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing product is frozen. Additional expenditure ceiling: **INR 0**. No date-based release schedule.
+
+## Baseline and evidence
+
+- Source baseline: `39ccf14f7ba371debf7b8fd65687de93313479a9` (released PR151). Local branch `feature/decision-lab-foundation-20261206`.
+- Source main freshly fetched 6 December 2026; production identities and historical reports require read-only re-verification.
+- No new network integrations, production writes, dependencies, paid tools, subscription, or infrastructure changes authorized by this implementation.
+- Every row starts NOT STARTED unless explicitly updated with evidence. A blocked live prerequisite does not block pure local work.
+- Requirement descriptions and complete phase inventory: [versioned manifest](REQUIREMENTS_V2_1.json).
+- Evidence records are append-only. This tracked file cannot contain its own future commit; exact tested/published heads belong in evidence receipts and PR metadata.
+
+## Requirement ledger
+
+| ID | Priority | Dependencies | Status | Implementation / evidence | Rollback / residual risk / founder action | Cost delta |
+|---|---|---|---|---|---|---|
+| 1.1 Read-only discovery | P0 | P01 and per-feature gates | PARTIAL | BASELINE_20261206.json; actual current hosts/commit and fresh364+42 baseline cases; full acceptance gaps stated | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 1.2 Inventory the actual feature set and live route/API contracts | P0 | P01 and per-feature gates | PARTIAL | BASELINE_20261206.json; actual current hosts/commit and fresh364+42 baseline cases; full acceptance gaps stated | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 1.3 Check dated November records against actual current state | P0 | P01 and per-feature gates | PARTIAL | BASELINE_20261206.json; actual current hosts/commit and fresh364+42 baseline cases; full acceptance gaps stated | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 1.4 Freeze baseline | P0 | P01 and per-feature gates | PARTIAL | BASELINE_20261206.json; actual current hosts/commit and fresh364+42 baseline cases; full acceptance gaps stated | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 1.5 Create change plan: branch protection, exact release gate, feature flags, environment separation, migration compatibility, ownership/permissions, cost ceilings and rollback | P0 | P01 and per-feature gates | PARTIAL | BASELINE_20261206.json; actual current hosts/commit and fresh364+42 baseline cases; full acceptance gaps stated | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 2.1 Recheck owner MFA for Supabase, Cloudflare, GitHub, email and DNS account as applicable | P0 | P01 and per-feature gates | PARTIAL | COST_LEDGER.md / SECURITY_AND_RELEASE_GATES.md; new local-only containment; old provider/MFA/recovery gaps unaltered | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 2.2 Data minimization | P0 | P01 and per-feature gates | PARTIAL | COST_LEDGER.md / SECURITY_AND_RELEASE_GATES.md; new local-only containment; old provider/MFA/recovery gaps unaltered | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 2.3 Provider cost ledger | P0 | P01 and per-feature gates | PARTIAL | COST_LEDGER.md / SECURITY_AND_RELEASE_GATES.md; new local-only containment; old provider/MFA/recovery gaps unaltered | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 2.4 Recoverability | P0 | P01 and per-feature gates | PARTIAL | COST_LEDGER.md / SECURITY_AND_RELEASE_GATES.md; new local-only containment; old provider/MFA/recovery gaps unaltered | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.1 Architectural boundary | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.2 Canonical state: a local/manual Financial Digital Twin, not a new standalone navigation page | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.3 Versioned request/result schema (adapt names to repo, never replace existing contract without compatibility plan) | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.4 Data modes: MANUAL HYPOTHETICAL (user or explicit example inputs); HISTORICAL OBSERVATION (licensed/imported historical data with timestamps, source and adjustments); VERIFIED OBSE | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.5 Arithmetic | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.6 Performance | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 3.7 Numerical evidence | P0 | P02 and per-feature gates | PARTIAL | packages/decision-lab v0.1.0; manual valuation/four accounting primitives and exact snapshots; independent reference/type tests; full twin/worker/scenario scope outstanding | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 4.1 Add one first-class navigation item /decision-lab (verify actual route convention) | P0 | P03 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 4.2 Intent-first entry: "What are you evaluating?" Actions: buy/sell/swap; open a trade; find exposure limit; borrow/repay/supply/withdraw; compare alternatives; rebalance/hedge; exit; | P0 | P03 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 4.3 Unified results page: lead with objective and modeled outcome, then baseline vs proposed changes, net P&L/cost/exposure/equity and relevant metrics, constraints, stress cases, comp | P0 | P03 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 4.4 Daily workflow: persist user-selected base currency, optional default manual capital/risk inputs, saved scenario templates, last active decision and locally saved portfolio, with c | P0 | P03 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 5.1 Spot trade ledger | P0 | P04 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 5.2 Linear derivatives scenario | P0 | P04 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 5.3 Position-sizing and risk/reward | P0 | P04 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 5.4 Token dilution conditional valuation | P0 | P04 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 5.5 Independent golden checks (before UI): spot buy 2 units at 100 with 1% quote fee =202 out; sell at 120 with 1% fee =237.60 in; net gain 35.60 | P0 | P04 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 6.1 Simple loss budget | P0 | P05 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 6.2 Borrowing and collateral reverse solve | P0 | P05 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 6.3 General constraints | P0 | P05 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 6.4 Golden cases: C=10000,r=.02,d=.10 -> 200 budget, 2000 exposure | P0 | P05 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 7.1 Define objective, horizon, baseline state, desired cash/return/risk constraints, candidate action sequences and scenarios | P0 | P06 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 7.2 Borrow vs sell | P0 | P06 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 7.3 Multi-action simulation | P0 | P06 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.1 Manual portfolio and data ingestion | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.2 Return conventions | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.3 Statistical risk | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.4 Risk-adjusted performance | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.5 Tail risk | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.6 Historical and Monte Carlo simulations | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.7 Capital Allocation Optimizer | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.8 Hedging | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.9 Hidden Exposure Analyzer | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.10 Research outputs | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.11 Golden cases: weights 50/30/20%, shocks -20/-30/-40% -> -27%, value 100000 ->73000 | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 9.1 Manual exit simulator | P1 | P08 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 9.2 Liquidity and price impact | P1 | P08 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 9.3 DeFi withdrawal feasibility | P1 | P08 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 9.4 Golden cases: mark 10000, explicit slippage 200, fee 40, gas 10 -> net proceeds 9750 before debt repayment; debt settled 2000 -> remaining cash 7750 | P1 | P08 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 10.1 Rate and cash-flow engine | P1 | P09 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 10.2 Liquidity pool accounting | P1 | P09 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 10.3 Lending/leveraged yield scenarios | P1 | P09 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 10.4 Golden cases: P=10000, simple APR 12%, t=.5 -> 600 gross; costs 150 ->450 net incremental if principal flat and no other risks | P1 | P09 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 11.1 Local decision journal | P1 | P10 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 11.2 Thesis invalidation rules | P1 | P10 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 11.3 Actual outcome verification | P1 | P10 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 11.4 Scheduled monitoring (conditional) | P1 | P10 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 11.5 Golden cases: rule HF<1.3, observations 1.5,1.3,1.29 -> only third breaches for strict operator | P1 | P10 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.1 LiquidationGuard / Portfolio Intelligence | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.2 Scenario Lab | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.3 Defense Frontier | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.4 GasGuard / Transaction Intelligence | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.5 Reports, account and on-chain inspection | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 12.6 Optional next-generation capabilities, only as bounded extensions after P0/P1 pass | P1 | P11 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 13.1 First inspect existing validated Aave/Morpho coverage read-only | P2 | P12 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 13.2 Adapter contract: canonical market and chain/venue/instrument IDs, protocol version and parameter source, supported actions/modes, input validation, block/time pinned observations, | P2 | P12 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 13.3 Data-source rights register | P2 | P12 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 13.4 Historical data: user CSV import as primary; optional small bundled datasets only when verifiable licensing permits use, redistribution and derived output in commercial product | P2 | P12 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 14.1 Public utility | P1 | P13 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 14.2 Analyst-specific daily workflows | P1 | P13 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 14.3 User feedback and metrics | P1 | P13 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 14.4 Revenue experiments | P1 | P13 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 15.1 API/SDK foundation | P2 | P14 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 15.2 Model governance | P2 | P14 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 15.3 Enterprise policy design | P2 | P14 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 15.4 Acquisition data-room preparation, sanitized and local/private | P2 | P14 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 16.1 Matrix of required test suites | P0 | P15 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 16.2 Golden reference ledger | P0 | P15 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 16.3 Performance | P0 | P15 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 16.4 Security and financial risk launch criteria | P0 | P15 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 16.5 Evidence | P0 | P15 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 18.1 Release discipline | P0 | P17 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 18.2 Canary and smoke | P0 | P17 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 18.3 Required deliverables in repository or authorized workspace, adapt paths to conventions: IMPLEMENTATION_TRACKER with full 15-capability and seven-module mapping plus existing regre | P0 | P17 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 18.4 Founder-facing acceptance report (mandatory table per module and requirement): | P0 | P17 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+
+## Capability and regression ledger
+
+| ID | Module | Capability | Status / scope |
+|---|---|---|---|
+| CAP-01 | A | Decision Comparison | NOT STARTED |
+| CAP-02 | B | Reverse Risk Solver | NOT STARTED |
+| CAP-03 | C | Pre-Trade Financial Analysis | NOT STARTED |
+| CAP-04 | D | Exit Feasibility | NOT STARTED |
+| CAP-05 | E | Portfolio Decision Impact | NOT STARTED |
+| CAP-06 | F | Decision Invalidation | NOT STARTED |
+| CAP-07 | G | True Net Yield | NOT STARTED |
+| CAP-08 | E | Capital Allocation | NOT STARTED |
+| CAP-09 | A | Borrow vs Sell | NOT STARTED |
+| CAP-10 | A | Multi-Action Strategy | NOT STARTED |
+| CAP-11 | E/A | Historical Crisis Replay | NOT STARTED |
+| CAP-12 | E | Hedging | NOT STARTED |
+| CAP-13 | E | Hidden Exposure | NOT STARTED |
+| CAP-14 | C | Token Dilution | NOT STARTED |
+| CAP-15 | F | Decision Journal and Verification | NOT STARTED |
+| OLD-01 | Existing frozen product | landing/brand/domain/navigation/SEO | Baseline pending; no changes allowed |
+| OLD-02 | Existing frozen product | signup/login/recovery/session/logout | Baseline pending; no changes allowed |
+| OLD-03 | Existing frozen product | wallet consent/disconnect/account/network | Baseline pending; no changes allowed |
+| OLD-04 | Existing frozen product | LiquidationGuard | Baseline pending; no changes allowed |
+| OLD-05 | Existing frozen product | Scenario Lab | Baseline pending; no changes allowed |
+| OLD-06 | Existing frozen product | Defense Frontier | Baseline pending; no changes allowed |
+| OLD-07 | Existing frozen product | GasGuard | Baseline pending; no changes allowed |
+| OLD-08 | Existing frozen product | Monitoring & Reports | Baseline pending; no changes allowed |
+| OLD-09 | Existing frozen product | Settings | Baseline pending; no changes allowed |
+| OLD-10 | Existing frozen product | on-chain inspection | Baseline pending; no changes allowed |
+| OLD-11 | Existing frozen product | report save/reopen/export and tenant access | Baseline pending; no changes allowed |
+| QUANT-01 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-02 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-03 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-04 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-05 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-06 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-07 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-08 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-09 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| QUANT-10 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-01 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-02 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-03 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-04 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-05 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-06 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-07 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-08 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-09 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| BIZ-10 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-01 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-02 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-03 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-04 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-05 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-06 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-07 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-08 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-09 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+| SEC-10 | Appendix A | See mandate manifest / acceptance matrix | NOT STARTED |
+
+## Checkpoint
+
+P01 baseline capture is recorded in BASELINE_20261206.json; current source and both live hosts match accepted PR151. P02 existing security/provider gaps remain inspection-only. The new local foundation has 30 passing cases including 64 independent reference vectors, typed interfaces, lossless state restoration and a zero-baseline-change guard. Never interpret a prior release result as a fresh V2.1 test. Optional network work remains disabled until rights and measured free capacity are proven. GitHub Pro purchase is disallowed by the new INR0 mandate.

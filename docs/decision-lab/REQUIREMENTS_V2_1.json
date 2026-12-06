@@ -1,0 +1,413 @@
+{
+  "mandateVersion": "2.1",
+  "sourceSha256": "7c61e2eb0b6894a57f7974fe245a721512a94055615483e3d2defe059f6c418d",
+  "sourceCharacters": 124831,
+  "phases": [
+    {
+      "id": "P01",
+      "title": "BASELINE, DISCOVERY AND PRESERVATION"
+    },
+    {
+      "id": "P02",
+      "title": "SECURITY, PRIVACY, OPERATIONS AND COST CONTAINMENT"
+    },
+    {
+      "id": "P03",
+      "title": "QUANTITATIVE ENGINE, SHARED STATE AND FINANCIAL CONTRACT"
+    },
+    {
+      "id": "P04",
+      "title": "DECISION LAB PRODUCT EXPERIENCE"
+    },
+    {
+      "id": "P05",
+      "title": "MODULE C: PRE-TRADE INTELLIGENCE AND TOKEN DILUTION"
+    },
+    {
+      "id": "P06",
+      "title": "MODULE B: REVERSE RISK SOLVER"
+    },
+    {
+      "id": "P07",
+      "title": "MODULE A: DECISION COMPARISON, BORROW VS SELL AND MULTI-ACTION"
+    },
+    {
+      "id": "P08",
+      "title": "MODULE E: PORTFOLIO DECISION IMPACT AND ANALYST QUANT WORKBENCH"
+    },
+    {
+      "id": "P09",
+      "title": "MODULE D: EXIT INTELLIGENCE"
+    },
+    {
+      "id": "P10",
+      "title": "MODULE G: YIELD INTELLIGENCE"
+    },
+    {
+      "id": "P11",
+      "title": "MODULE F: DECISION JOURNAL, VERIFICATION AND INVALIDATION"
+    },
+    {
+      "id": "P12",
+      "title": "READ-ONLY EXISTING ENGINE INTEGRATION AND ADDITIVE ADVANCED RESEARCH"
+    },
+    {
+      "id": "P13",
+      "title": "PROTOCOL, VENUE AND DATA COVERAGE (CONDITIONAL)"
+    },
+    {
+      "id": "P14",
+      "title": "COMMERCIAL READINESS, DAILY USE, ANALYST WORKFLOW AND SEO"
+    },
+    {
+      "id": "P15",
+      "title": "API, SDK, ACQUISITION READINESS AND INSTITUTIONAL GOVERNANCE"
+    },
+    {
+      "id": "P16",
+      "title": "TESTING, VALIDATION, PERFORMANCE AND SECURITY ACCEPTANCE"
+    },
+    {
+      "id": "P17",
+      "title": "IMMEDIATE EXECUTION AND READINESS-BASED ACTIVATION"
+    },
+    {
+      "id": "P18",
+      "title": "CONTROLLED DEPLOYMENT, HANDOVER AND FOUNDER ACCEPTANCE"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "1.1",
+      "summary": "Read-only discovery"
+    },
+    {
+      "id": "1.2",
+      "summary": "Inventory the actual feature set and live route/API contracts"
+    },
+    {
+      "id": "1.3",
+      "summary": "Check dated November records against actual current state"
+    },
+    {
+      "id": "1.4",
+      "summary": "Freeze baseline"
+    },
+    {
+      "id": "1.5",
+      "summary": "Create change plan: branch protection, exact release gate, feature flags, environment separation, migration compatibility, ownership/permissions, cost ceilings and rollback"
+    },
+    {
+      "id": "2.1",
+      "summary": "Recheck owner MFA for Supabase, Cloudflare, GitHub, email and DNS account as applicable"
+    },
+    {
+      "id": "2.2",
+      "summary": "Data minimization"
+    },
+    {
+      "id": "2.3",
+      "summary": "Provider cost ledger"
+    },
+    {
+      "id": "2.4",
+      "summary": "Recoverability"
+    },
+    {
+      "id": "3.1",
+      "summary": "Architectural boundary"
+    },
+    {
+      "id": "3.2",
+      "summary": "Canonical state: a local/manual Financial Digital Twin, not a new standalone navigation page"
+    },
+    {
+      "id": "3.3",
+      "summary": "Versioned request/result schema (adapt names to repo, never replace existing contract without compatibility plan)"
+    },
+    {
+      "id": "3.4",
+      "summary": "Data modes: MANUAL HYPOTHETICAL (user or explicit example inputs); HISTORICAL OBSERVATION (licensed/imported historical data with timestamps, source and adjustments); VERIFIED OBSE"
+    },
+    {
+      "id": "3.5",
+      "summary": "Arithmetic"
+    },
+    {
+      "id": "3.6",
+      "summary": "Performance"
+    },
+    {
+      "id": "3.7",
+      "summary": "Numerical evidence"
+    },
+    {
+      "id": "4.1",
+      "summary": "Add one first-class navigation item /decision-lab (verify actual route convention)"
+    },
+    {
+      "id": "4.2",
+      "summary": "Intent-first entry: \"What are you evaluating?\" Actions: buy/sell/swap; open a trade; find exposure limit; borrow/repay/supply/withdraw; compare alternatives; rebalance/hedge; exit;"
+    },
+    {
+      "id": "4.3",
+      "summary": "Unified results page: lead with objective and modeled outcome, then baseline vs proposed changes, net P&L/cost/exposure/equity and relevant metrics, constraints, stress cases, comp"
+    },
+    {
+      "id": "4.4",
+      "summary": "Daily workflow: persist user-selected base currency, optional default manual capital/risk inputs, saved scenario templates, last active decision and locally saved portfolio, with c"
+    },
+    {
+      "id": "5.1",
+      "summary": "Spot trade ledger"
+    },
+    {
+      "id": "5.2",
+      "summary": "Linear derivatives scenario"
+    },
+    {
+      "id": "5.3",
+      "summary": "Position-sizing and risk/reward"
+    },
+    {
+      "id": "5.4",
+      "summary": "Token dilution conditional valuation"
+    },
+    {
+      "id": "5.5",
+      "summary": "Independent golden checks (before UI): spot buy 2 units at 100 with 1% quote fee =202 out; sell at 120 with 1% fee =237.60 in; net gain 35.60"
+    },
+    {
+      "id": "6.1",
+      "summary": "Simple loss budget"
+    },
+    {
+      "id": "6.2",
+      "summary": "Borrowing and collateral reverse solve"
+    },
+    {
+      "id": "6.3",
+      "summary": "General constraints"
+    },
+    {
+      "id": "6.4",
+      "summary": "Golden cases: C=10000,r=.02,d=.10 -> 200 budget, 2000 exposure"
+    },
+    {
+      "id": "7.1",
+      "summary": "Define objective, horizon, baseline state, desired cash/return/risk constraints, candidate action sequences and scenarios"
+    },
+    {
+      "id": "7.2",
+      "summary": "Borrow vs sell"
+    },
+    {
+      "id": "7.3",
+      "summary": "Multi-action simulation"
+    },
+    {
+      "id": "8.1",
+      "summary": "Manual portfolio and data ingestion"
+    },
+    {
+      "id": "8.2",
+      "summary": "Return conventions"
+    },
+    {
+      "id": "8.3",
+      "summary": "Statistical risk"
+    },
+    {
+      "id": "8.4",
+      "summary": "Risk-adjusted performance"
+    },
+    {
+      "id": "8.5",
+      "summary": "Tail risk"
+    },
+    {
+      "id": "8.6",
+      "summary": "Historical and Monte Carlo simulations"
+    },
+    {
+      "id": "8.7",
+      "summary": "Capital Allocation Optimizer"
+    },
+    {
+      "id": "8.8",
+      "summary": "Hedging"
+    },
+    {
+      "id": "8.9",
+      "summary": "Hidden Exposure Analyzer"
+    },
+    {
+      "id": "8.10",
+      "summary": "Research outputs"
+    },
+    {
+      "id": "8.11",
+      "summary": "Golden cases: weights 50/30/20%, shocks -20/-30/-40% -> -27%, value 100000 ->73000"
+    },
+    {
+      "id": "9.1",
+      "summary": "Manual exit simulator"
+    },
+    {
+      "id": "9.2",
+      "summary": "Liquidity and price impact"
+    },
+    {
+      "id": "9.3",
+      "summary": "DeFi withdrawal feasibility"
+    },
+    {
+      "id": "9.4",
+      "summary": "Golden cases: mark 10000, explicit slippage 200, fee 40, gas 10 -> net proceeds 9750 before debt repayment; debt settled 2000 -> remaining cash 7750"
+    },
+    {
+      "id": "10.1",
+      "summary": "Rate and cash-flow engine"
+    },
+    {
+      "id": "10.2",
+      "summary": "Liquidity pool accounting"
+    },
+    {
+      "id": "10.3",
+      "summary": "Lending/leveraged yield scenarios"
+    },
+    {
+      "id": "10.4",
+      "summary": "Golden cases: P=10000, simple APR 12%, t=.5 -> 600 gross; costs 150 ->450 net incremental if principal flat and no other risks"
+    },
+    {
+      "id": "11.1",
+      "summary": "Local decision journal"
+    },
+    {
+      "id": "11.2",
+      "summary": "Thesis invalidation rules"
+    },
+    {
+      "id": "11.3",
+      "summary": "Actual outcome verification"
+    },
+    {
+      "id": "11.4",
+      "summary": "Scheduled monitoring (conditional)"
+    },
+    {
+      "id": "11.5",
+      "summary": "Golden cases: rule HF<1.3, observations 1.5,1.3,1.29 -> only third breaches for strict operator"
+    },
+    {
+      "id": "12.1",
+      "summary": "LiquidationGuard / Portfolio Intelligence"
+    },
+    {
+      "id": "12.2",
+      "summary": "Scenario Lab"
+    },
+    {
+      "id": "12.3",
+      "summary": "Defense Frontier"
+    },
+    {
+      "id": "12.4",
+      "summary": "GasGuard / Transaction Intelligence"
+    },
+    {
+      "id": "12.5",
+      "summary": "Reports, account and on-chain inspection"
+    },
+    {
+      "id": "12.6",
+      "summary": "Optional next-generation capabilities, only as bounded extensions after P0/P1 pass"
+    },
+    {
+      "id": "13.1",
+      "summary": "First inspect existing validated Aave/Morpho coverage read-only"
+    },
+    {
+      "id": "13.2",
+      "summary": "Adapter contract: canonical market and chain/venue/instrument IDs, protocol version and parameter source, supported actions/modes, input validation, block/time pinned observations,"
+    },
+    {
+      "id": "13.3",
+      "summary": "Data-source rights register"
+    },
+    {
+      "id": "13.4",
+      "summary": "Historical data: user CSV import as primary; optional small bundled datasets only when verifiable licensing permits use, redistribution and derived output in commercial product"
+    },
+    {
+      "id": "14.1",
+      "summary": "Public utility"
+    },
+    {
+      "id": "14.2",
+      "summary": "Analyst-specific daily workflows"
+    },
+    {
+      "id": "14.3",
+      "summary": "User feedback and metrics"
+    },
+    {
+      "id": "14.4",
+      "summary": "Revenue experiments"
+    },
+    {
+      "id": "15.1",
+      "summary": "API/SDK foundation"
+    },
+    {
+      "id": "15.2",
+      "summary": "Model governance"
+    },
+    {
+      "id": "15.3",
+      "summary": "Enterprise policy design"
+    },
+    {
+      "id": "15.4",
+      "summary": "Acquisition data-room preparation, sanitized and local/private"
+    },
+    {
+      "id": "16.1",
+      "summary": "Matrix of required test suites"
+    },
+    {
+      "id": "16.2",
+      "summary": "Golden reference ledger"
+    },
+    {
+      "id": "16.3",
+      "summary": "Performance"
+    },
+    {
+      "id": "16.4",
+      "summary": "Security and financial risk launch criteria"
+    },
+    {
+      "id": "16.5",
+      "summary": "Evidence"
+    },
+    {
+      "id": "18.1",
+      "summary": "Release discipline"
+    },
+    {
+      "id": "18.2",
+      "summary": "Canary and smoke"
+    },
+    {
+      "id": "18.3",
+      "summary": "Required deliverables in repository or authorized workspace, adapt paths to conventions: IMPLEMENTATION_TRACKER with full 15-capability and seven-module mapping plus existing regre"
+    },
+    {
+      "id": "18.4",
+      "summary": "Founder-facing acceptance report (mandatory table per module and requirement):"
+    }
+  ]
+}
