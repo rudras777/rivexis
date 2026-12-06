@@ -3,11 +3,32 @@ import {expect,test} from './browser-test';
 for(const path of ['/login','/signup']){
  for(const width of [390,1440])test(`Google entry ${path} fits ${width}px without changing email login`,async({page},testInfo)=>{
   await page.setViewportSize({width,height:900});
+  await page.route('**/health',route=>route.fulfill({json:{status:'ready'}}));
   await page.route('**/api/v1/auth/session-status',route=>route.fulfill({json:{authenticated:false,email_verified:false}}));
   await page.route('**/api/v1/auth/google/status',route=>route.fulfill({json:{enabled:true}}));
   await page.route('**/api/v1/auth/google/start',route=>route.fulfill({status:503,json:{detail:'fixture unavailable'}}));
   await page.goto(path);
   await expect(page.getByRole('button',{name:'Continue with Google'})).toBeVisible();
+  await expect(page.locator('.formCard')).toHaveCSS('border-top-width','0px');
+  if(width===1440){
+   await expect(page.locator('.authVisual')).toBeVisible();
+   await expect.poll(()=>page.locator('.authVisual img').evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth>0)).toBe(true);
+   const artwork=await page.locator('.authVisual img').boundingBox();
+   const panel=await page.locator('.authVisual').boundingBox();
+   const form=await page.locator('.formCard').boundingBox();
+   expect(artwork!.x).toBeGreaterThanOrEqual(panel!.x+24);
+   expect(artwork!.x+artwork!.width).toBeLessThanOrEqual(panel!.x+panel!.width-24);
+   expect(artwork!.x-form!.x-form!.width).toBeGreaterThanOrEqual(48);
+  }
+  else await expect(page.locator('.authVisual')).toBeHidden();
+  const email=await page.getByLabel('Email',{exact:true}).boundingBox();
+  const google=await page.getByRole('button',{name:'Continue with Google'}).boundingBox();
+  expect(email!.y).toBeGreaterThan(google!.y+google!.height+24);
+  expect(email!.width).toBeGreaterThanOrEqual(width===390?width-50:390);
+  await expect(page.getByRole('button',{name:'Continue with Google'})).toHaveCSS('background-color','rgb(19, 19, 20)');
+  const logo=await page.getByRole('link',{name:'Rivexis home',exact:true}).boundingBox();
+  expect(logo!.x).toBeLessThanOrEqual(32);
+  expect(logo!.y).toBeLessThanOrEqual(32);
   await page.screenshot({path:testInfo.outputPath(`google-${path.slice(1)}-${width}.png`),fullPage:true});
   await page.getByRole('button',{name:'Continue with Google'}).click();
   await expect(page.locator('.formCard [role=alert]')).toHaveText('Google sign-in is unavailable. Try again or use email login.');

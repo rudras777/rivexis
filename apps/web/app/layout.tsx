@@ -9,6 +9,7 @@ import "./workspace-refinement.css";
 import "./controls.css";
 import "./terminal.css";
 import "./ethereum-orbit.css";
+import "./auth-entry.css";
 import {APPEARANCE_BOOTSTRAP} from "@/lib/appearance-bootstrap";
 import {GeistSans} from "geist/font/sans";
 import {Providers} from "@/components/Providers";

@@ -67,10 +67,10 @@ export default function Login(){
       <GoogleSignIn destination={destination}/>
       <form className="form" method="post" aria-busy={!isReady||isSubmitting} onSubmit={handleSubmit(submit)}>
         <label className="field">Email<input type="email" autoComplete="email" required {...register("email")} disabled={!isReady}/></label>
-        <div className="passwordField"><label className="field">Password<input type={showPassword?"text":"password"} autoComplete="current-password" required minLength={8} {...register("password")} disabled={!isReady}/></label><button className="passwordReveal" type="button" disabled={!isReady} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"Show"}</button></div>
+        <div className="passwordField"><a className="authForgot" href="/forgot-password">Forgot your password?</a><label className="field">Password<input type={showPassword?"text":"password"} autoComplete="current-password" required minLength={8} {...register("password")} disabled={!isReady}/></label><button className="passwordReveal" type="button" disabled={!isReady} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"Show"}</button></div>
         {error&&<div className="error" role="alert">{error}</div>}
         <button className="button" type="submit" disabled={!isReady||isSubmitting}>{isSubmitting?"Logging in…":"Log in"}</button>
       </form>
-      <p className="authNote"><a href="/forgot-password">Forgot your password?</a> <a href="/verify-email">Verify an existing account</a>. Need an account? <a href={authHref("/signup",destination)}>Create one</a>.</p>
+      <div className="authFooter"><p>New to Rivexis? <a href={authHref("/signup",destination)}>Create one</a></p><a className="authVerify" href="/verify-email">Verify an existing account</a></div>
   </AuthFrame>;
 }

@@ -20,5 +20,5 @@ export function GoogleSignIn({destination}:{destination:string}){
    window.location.assign(target.href);
   }catch{setError("Google sign-in is unavailable. Try again or use email login.");setBusy(false)}
  }
- return <div className="form"><button type="button" className="button secondary" disabled={busy} onClick={start}>{busy?"Connecting…":"Continue with Google"}</button><a className="authNote" href="/security#google-signin-privacy">Google sign-in privacy</a>{error&&<div className="error" role="alert">{error}</div>}</div>;
+ return <div className="googleEntry"><button type="button" className="button googleButton" disabled={busy} onClick={start}><img src="/brand/google-g.png" width={20} height={20} alt=""/>{busy?"Connecting…":"Continue with Google"}</button><a className="googlePrivacy" href="/security#google-signin-privacy">Google sign-in privacy</a>{error&&<div className="error" role="alert">{error}</div>}<div className="authDivider"><span>or</span></div></div>;
 }
