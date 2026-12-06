@@ -1,0 +1,36 @@
+/* Shared account entry: open form column and existing Rivexis artwork. */
+.authSplit.authEntry.formPage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;max-width:none;min-height:100svh;margin:0;padding:0;place-items:stretch}
+.authSplit .authContent{display:flex;flex-direction:column;min-width:0;padding:28px 32px 48px}
+.authSplit .authIdentity{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.authSplit .authIdentity .brand{width:156px;margin:0;flex:none;align-self:flex-start}
+.authSplit .authBack{color:var(--text-muted);font-size:13px;padding-block:12px;text-decoration:none;white-space:nowrap}
+.authSplit.authEntry .formCard{width:100%;max-width:400px;margin:auto;padding:64px 0 32px;background:transparent;border:0;border-radius:0;box-shadow:none}
+:root[data-theme=dark] .authSplit .formCard{background:transparent;border:0;border-radius:0;box-shadow:none}
+.authSplit .formCard h1{font-size:32px;font-weight:500;line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}
+.authSplit .formCard>p{margin:0;color:var(--text-muted);font-size:14px;line-height:1.65}
+.authSplit .form{gap:22px;margin-top:28px}
+.authSplit .field{display:grid;gap:9px;margin:0;font-size:14px;line-height:1.5}
+.authSplit .field input{height:52px;min-height:52px;border-radius:12px;padding:13px 16px;font-size:15px;background:var(--inset);color:var(--text);border:1px solid var(--border-strong);width:100%}
+.authSplit .passwordField input{padding-right:66px}
+.authSplit .passwordReveal{bottom:4px;right:5px;min-height:44px;font-size:12px}
+.authForgot{position:absolute;top:0;right:0;font-size:12px;font-weight:400;color:var(--text-muted);text-decoration:none;line-height:21px}
+.authSplit .form>.button{min-height:52px;margin:6px 0 0;border-radius:999px;font-size:15px;font-weight:500;justify-content:center}
+.googleEntry{margin-top:30px}
+:root .authSplit button.googleButton{position:relative;width:100%;min-height:52px;justify-content:center;border:1px solid #8e918f;border-radius:999px;background:#131314;color:#e3e3e3;font-size:14px;font-weight:500;padding:14px 44px;box-shadow:none}
+:root .authSplit button.googleButton:not(:disabled):not([aria-disabled=true]):is(:hover,:active){background:#202021;border-color:#b5b8b5;color:#e3e3e3;transform:none}
+.googleButton img{position:absolute;left:16px;width:20px;height:20px;object-fit:contain;background:#fff;border-radius:50%}
+.googlePrivacy{display:block;width:fit-content;margin:10px auto 0;padding:3px 0;font-size:11px;color:var(--text-muted);text-decoration:none;text-underline-offset:3px}
+.authDivider{display:flex;align-items:center;gap:18px;margin-top:22px;color:var(--text-muted);font-size:13px;line-height:1}
+.authDivider::before,.authDivider::after{content:"";flex:1;height:1px;background:var(--border)}
+.authSplit .authFooter{text-align:center;margin-top:28px;display:grid;gap:14px;color:var(--text-muted);font-size:13px;line-height:1.6}
+.authFooter p{margin:0;font-size:inherit}
+.authFooter a{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.authFooter .authVerify{color:var(--text-muted);font-size:12px}
+.authSplit :is(.authBack,.authForgot,.googlePrivacy):hover{color:var(--text);text-decoration:underline}
+.authVisual{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;min-width:0;padding:32px;background:radial-gradient(ellipse at 70% 38%,#cde84e10,transparent 65%),var(--color-background-deep)}
+.authVisualOrbit{position:relative;width:100%;max-width:620px}
+.authVisualOrbit img{display:block;width:100%;height:auto}
+.authVisualOrbit::after{content:"";position:absolute;inset:36% 2%;border:1px solid var(--soft);border-radius:50%;transform:rotate(-24deg);opacity:.65}
+@media(max-width:900px){.authSplit.authEntry.formPage{grid-template-columns:1fr}.authSplit .authVisual{display:none}.authSplit .authContent{min-height:100svh;padding:28px 32px 40px}.authSplit.authEntry .formCard{padding-top:56px}}
+@media(max-width:480px){.authSplit .authContent{padding:24px 24px 36px}.authSplit .authIdentity .brand{width:128px}.authSplit .authBack{font-size:12px}.authSplit.authEntry .formCard{padding:48px 0 12px}.authSplit .formCard h1{font-size:29px}.authSplit .formCard>p{font-size:13px}.authSplit .form{gap:20px}.authSplit .authFooter{gap:12px}.authSplit .googleEntry{margin-top:26px}}
+@media(forced-colors:active){.authVisual{display:none}.authSplit.authEntry.formPage{grid-template-columns:1fr}.authSplit .googleButton{background:ButtonFace;color:ButtonText;border-color:ButtonText}}

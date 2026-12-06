@@ -53,8 +53,8 @@ export default function Signup(){
 
   return <AuthFrame mode="signup">
       <h1>Create an account</h1>
-      <GoogleSignIn destination={destination}/>
       <p>Save your risk comparisons and retain your decision evidence.</p>
+      <GoogleSignIn destination={destination}/>
       <form className="form" method="post" aria-busy={!isReady||isSubmitting} onSubmit={handleSubmit(submit)}>
         <label className="field">Email<input type="email" autoComplete="email" required {...register("email")} disabled={!isReady}/></label>
         <div className="passwordField"><label className="field">Password<input type={showPassword?"text":"password"} autoComplete="new-password" required minLength={8} {...register("password")} disabled={!isReady}/></label><button className="passwordReveal" type="button" disabled={!isReady} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"Show"}</button></div>
@@ -62,6 +62,6 @@ export default function Signup(){
         {error&&<div className="error" role="alert">{error}</div>}
         <button className="button" type="submit" disabled={!isReady||isSubmitting}>{isSubmitting?"Creating account…":"Continue"}</button>
       </form>
-      <p className="authNote">New accounts require email verification. Already registered this address? <a href={authHref("/login",destination)}>Log in</a> or <a href="/forgot-password">reset your password</a>.</p>
+      <div className="authFooter"><p>Already have an account? <a href={authHref("/login",destination)}>Log in</a></p><p className="authVerify">New accounts require email verification.</p><a className="authVerify" href="/forgot-password">Reset your password</a></div>
   </AuthFrame>;
 }
