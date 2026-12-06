@@ -94,3 +94,17 @@ export interface BorrowSellScenarioResult {readonly schemaVersion:'1';readonly m
 export function evaluateBorrowSellScenario(input:BorrowSellScenarioInput):BorrowSellScenarioResult;
 export function borrowSellEconomicRequest(input:BorrowSellScenarioInput):string;
 export function createBorrowSellEvidence(input:BorrowSellScenarioInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<BorrowSellScenarioResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+
+/** Internal numerical primitives, not an imported-data or verified performance model. */
+export type ExactObservation=string|Decimal;
+export interface ExactInterval {readonly lower:Decimal;readonly upper:Decimal;readonly exact:boolean}
+export interface RootInterval extends ExactInterval {readonly decimalPlaces:number;readonly positiveBelowPrecision:boolean;readonly method:string}
+export function sampleMoments(input:readonly ExactObservation[]):Readonly<{n:number;arithmeticMean:Decimal;sampleVariance:Decimal|null;method:string}>;
+export function sampleCovariance(left:readonly ExactObservation[],right:readonly ExactObservation[]):Readonly<{n:number;covariance:Decimal|null;leftVariance:Decimal|null;rightVariance:Decimal|null;correlationSquared:Decimal|null;correlationSign:-1|0|1|null;method:string}>;
+export function squareRootBracket(input:ExactObservation,decimalPlaces?:number):RootInterval;
+export function compoundSimpleReturns(input:readonly ExactObservation[]):Readonly<{n:number;growthFactor:Decimal;cumulativeReturn:Decimal;positiveWealthPath:boolean;method:string}>;
+export function maximumDrawdown(input:readonly ExactObservation[]):Readonly<{n:number;drawdowns:readonly Decimal[];maximumDrawdown:Decimal;lossMagnitude:Decimal;peakIndex:number;troughIndex:number;recoveryIndex:number|null;method:string}>;
+export function historicalTailRisk(input:readonly ExactObservation[],confidence:ExactObservation,minimumTailObservations:number):Readonly<{n:number;confidence:Decimal;effectiveTailObservations:Decimal;minimumTailObservations:number;status:'DEFINED'|'INSUFFICIENT_SAMPLE';valueAtRisk:Decimal|null;expectedShortfall:Decimal|null;method:string}>;
+export function validateCovarianceMatrix(input:readonly (readonly ExactObservation[])[]):Readonly<{matrix:readonly (readonly Decimal[])[];rank:number;positiveSemidefinite:true;tolerance:Decimal;method:string}>;
+export function portfolioCovarianceRisk(weights:readonly ExactObservation[],covariance:readonly (readonly ExactObservation[])[]):Readonly<{n:number;variance:Decimal;volatility:RootInterval;componentVariance:readonly Decimal[];percentageRiskContribution:readonly (Decimal|null)[];marginalVolatilityContribution:readonly (ExactInterval|null)[];componentVolatilityContribution:readonly (ExactInterval|null)[];netExposure:Decimal;grossExposure:Decimal;matrixRank:number;method:string}>;
+export function exposureConcentration(weights:readonly ExactObservation[],normalization:'NONNEGATIVE_SUM_ONE'|'ABSOLUTE_GROSS'):Readonly<{normalization:'NONNEGATIVE_SUM_ONE'|'ABSOLUTE_GROSS';herfindahl:Decimal|null;effectiveCount:Decimal|null;method:string}>;
