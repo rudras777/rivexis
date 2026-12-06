@@ -7,3 +7,4 @@ import '../../../packages/decision-lab/test/pretrade-reference.test.mjs';
 import '../../../packages/decision-lab/test/reverse-risk.test.mjs';
 import '../../../packages/decision-lab/test/reverse-reference.test.mjs';
 import '../../../packages/decision-lab/test/reference-regeneration.test.mjs';
+import '../../../packages/decision-lab/test/reverse-evidence.test.mjs';
