@@ -30,7 +30,8 @@ async function verify(value,secret){
 // Domain-separated server-only key; never use the service key directly as a MAC key.
 // An explicit override is supported for independent key rotation. Invalid overrides
 // fail closed rather than silently selecting a different key.
-export async function googleSigningSecret({override=undefined,serviceKey,anonKey,supabaseUrl}){
+/** @param {{override?: string,serviceKey: string,anonKey: string,supabaseUrl: string}} settings */
+export async function googleSigningSecret({override,serviceKey,anonKey,supabaseUrl}){
  if(override!==undefined&&override!=='')return typeof override==='string'&&override.length>=32?override:'';
  if(typeof serviceKey!=='string'||serviceKey.length<32||serviceKey===anonKey||serviceKey.startsWith('sb_publishable_'))return '';
  try{
