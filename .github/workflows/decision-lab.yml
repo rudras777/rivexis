@@ -29,4 +29,15 @@ jobs:
       - run: npm run build:web
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.config.mts
+      - name: Diagnose the two observed Firefox baseline failures without retries
+        working-directory: apps/web
+        run: >-
+          node ../../node_modules/@playwright/test/cli.js test
+          bounded-monitor-lifecycle.spec.ts browser-storage-resilience.spec.ts
+          --config playwright.compatibility.config.ts --project=firefox
+          --grep 'monitor rejects invalid block identity without replacing verified evidence|verification works with a manually supplied email when session storage is blocked'
+          --repeat-each=20 --max-failures=1
+      - name: Record bounded fixture failure context
+        if: always()
+        run: node scripts/decision-lab/print-firefox-diagnostics.mjs
       # No new artifact upload, cache reservation, hosted API or paid runner.
