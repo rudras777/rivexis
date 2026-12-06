@@ -22,3 +22,7 @@ Versions are never silently reinterpreted in saved reports. Before changing econ
 | manual-dilution |0.1.0|Conditional cap/circulation with explicit total/max/projected/unknown denominator; no prediction |Same dated receipt; independent references and supply boundaries|Inactive, no UI|
 
 Runtime pre-trade dispatch metadata is PRETRADE_MODELS. The existing createStateEvidence adapter remains manual-state-only; no new generic trusted-report or fingerprint contract is asserted for these kernels. Each new UI integration must use its own validated adapter and exact-head acceptance. Package remains private; no public SDK/API, IP license or publication is authorized.
+
+## Additive illustrative reverse-risk registry
+
+manual-loss-budget@0.1.0 and manual-collateral-target@0.1.0: REVERSE_RISK_20261206.md records methods, units,80independent Fraction cases,43boundary cases, limitations and rollback. VERIFIED LOCAL for stated closed forms only, no UI/deployment/active service or protocol adapter. Every result preserves PARTIAL constraint completeness and manual provenance. Neither model is accepted by the manual-state evidence adapter. Arbitrary/nonmonotone objectives and caller-claimed protocol modes are unsupported.
