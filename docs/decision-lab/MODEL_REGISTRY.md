@@ -11,3 +11,14 @@ Arithmetic conventions: [architecture](ARCHITECTURE.md). Inputs have canonical n
 Independent reference procedure: `python scripts/decision-lab/reference_foundation.py` prints64deterministic cases using only Python Fraction and independently stated accounting equations. The Node test compares exact numerator/denominator, not rounded UI values. Tests also retain hand-derived35.60spot-fee and no-profit-on-borrow fixtures. There is no target-code import in the Python reference. Protocol-exact golden vectors remain covered by the frozen existing suite, not by these generic manual equations.
 
 Versions are never silently reinterpreted in saved reports. Before changing economic semantics, add a new model version, preserve prior fixtures or state inability to reproduce, record risk review and rerun independent references and existing regressions. Later models require their own formulas, assumptions, units, data requirements, limitations, reference cases, license/dependency record and release gate. Standard public financial formulas are not asserted proprietary.
+
+## Additive manual pre-trade registry
+
+| Model | Version | Method and limits | Evidence | Activation |
+|---|---|---|---|---|
+| manual-spot |0.1.0|Single acquired batch; fixed/rate BASE/QUOTE fees; weighted illustrative partial basis; budget lot floor; no pre-existing tax lots/swap |PRETRADE_MODELS_20261206.md; boundary tests + independent Fraction reference |Inactive, no UI|
+| manual-linear |0.1.0|Linear long/short, explicit multiplier and signed funding amount; no universal liquidation price or venue margin |Same dated receipt; long/short mirror and analytic-root checks|Inactive, no UI|
+| manual-sizing |0.1.0|Three linear loss/exposure/capital constraints; lot floor + forward recheck; other constraints excluded |Same dated receipt;101fee monotonicity points and independent references|Inactive, no UI|
+| manual-dilution |0.1.0|Conditional cap/circulation with explicit total/max/projected/unknown denominator; no prediction |Same dated receipt; independent references and supply boundaries|Inactive, no UI|
+
+Runtime pre-trade dispatch metadata is PRETRADE_MODELS. The existing createStateEvidence adapter remains manual-state-only; no new generic trusted-report or fingerprint contract is asserted for these kernels. Each new UI integration must use its own validated adapter and exact-head acceptance. Package remains private; no public SDK/API, IP license or publication is authorized.

@@ -9,3 +9,17 @@ const invalid:StateRequest={...input,dataMode:'VERIFIED_OBSERVATION'};
 void invalid;
 // @ts-expect-error Actions cannot accept trading or wallet-signing operations.
 transition(state,{kind:'sign',fee:'0'});
+import {evaluateSpotRoundTrip,evaluateLinearScenario,evaluatePositionSizing,evaluateDilutionScenario,type SpotInput,type LinearInput,type SizingInput,type DilutionInput,type ManualModelResult} from '../index.mjs';
+declare const spot:SpotInput,linear:LinearInput,sizing:SizingInput,dilution:DilutionInput;
+const results:ManualModelResult[]=[evaluateSpotRoundTrip(spot),evaluateLinearScenario(linear),evaluatePositionSizing(sizing),evaluateDilutionScenario(dilution)];
+void results;
+// @ts-expect-error Quantity and quote budget are exclusive.
+evaluateSpotRoundTrip({...spot,quantity:'1',quoteBudget:'100'});
+// @ts-expect-error Fraction and absolute risk budget are exclusive.
+evaluatePositionSizing({...sizing,riskFraction:'0.01',riskAmount:'100'});
+// @ts-expect-error An inverse contract cannot be passed to a linear scenario.
+evaluateLinearScenario({...linear,side:'INVERSE'});
+// @ts-expect-error Financial prices must be decimal strings.
+evaluateLinearScenario({...linear,entryPrice:100});
+// @ts-expect-error Caller-claimed verified provenance is forbidden.
+evaluateDilutionScenario({...dilution,dataMode:'VERIFIED_OBSERVATION'});
