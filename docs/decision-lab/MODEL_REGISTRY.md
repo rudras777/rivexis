@@ -1,10 +1,10 @@
 # Initial model governance
 
-Owner: Rivexis implementation owner; independent external validator not appointed. Internal arithmetic checks are not an independent audit. No new model is currently production-active.
+Owner: Rivexis implementation owner; independent external validator not appointed. Internal arithmetic checks are not an independent audit. Manual-state and four bounded manual Pre-Trade calculators are production-active; see MANUAL_RELEASE_20261206.md and PRETRADE_RELEASE_20261206.md. Reverse models remain inactive.
 
 | Model | Version | Purpose / data | Method / units | Validation / exclusions | Release status |
 |---|---|---|---|---|---|
-| manual-state |0.1.0|Explicit manual balance-sheet state | Sum(quantity Ã— assumed base price)+cashâˆ’liabilities; base-currency exact rational amounts |30 local tests including64 independently generated Python Fraction vectors; fixed locks/fees/cash/debt constraints. No derivatives/FX/look-through/protocol eligibility | VERIFIED LOCAL for this bounded scope; typed contract and release gates pending final receipt |
+| manual-state |0.1.0|Explicit manual balance-sheet state | Sum(quantity Ã— assumed base price)+cashâˆ’liabilities; base-currency exact rational amounts |30 local tests including64 independently generated Python Fraction vectors; fixed locks/fees/cash/debt constraints. No derivatives/FX/look-through/protocol eligibility | ACTIVE bounded manual UI; MANUAL_RELEASE_20261206.md |
 
 Arithmetic conventions: [architecture](ARCHITECTURE.md). Inputs have canonical namespaced IDs and explicit base currency and UTC valuation time. Display rounding is18 places half-even, exact fractions retained. An undefined denominator raises a stable model error; missing or unsupported data is never zero. Asset and debt are independent; a collateral designation does not add value. An internal buy/borrow accounting primitive is not a complete pre-trade or multi-action product.
 
@@ -16,9 +16,13 @@ Versions are never silently reinterpreted in saved reports. Before changing econ
 
 | Model | Version | Method and limits | Evidence | Activation |
 |---|---|---|---|---|
-| manual-spot |0.1.0|Single acquired batch; fixed/rate BASE/QUOTE fees; weighted illustrative partial basis; budget lot floor; no pre-existing tax lots/swap |PRETRADE_MODELS_20261206.md; boundary tests + independent Fraction reference |Inactive, no UI|
-| manual-linear |0.1.0|Linear long/short, explicit multiplier and signed funding amount; no universal liquidation price or venue margin |Same dated receipt; long/short mirror and analytic-root checks|Inactive, no UI|
-| manual-sizing |0.1.0|Three linear loss/exposure/capital constraints; lot floor + forward recheck; other constraints excluded |Same dated receipt;101fee monotonicity points and independent references|Inactive, no UI|
-| manual-dilution |0.1.0|Conditional cap/circulation with explicit total/max/projected/unknown denominator; no prediction |Same dated receipt; independent references and supply boundaries|Inactive, no UI|
+| manual-spot |0.1.0|Single acquired batch; fixed/rate BASE/QUOTE fees; weighted illustrative partial basis; budget lot floor; no pre-existing tax lots/swap |PRETRADE_MODELS_20261206.md; boundary tests + independent Fraction reference |ACTIVE bounded manual UI; PRETRADE_RELEASE_20261206.md|
+| manual-linear |0.1.0|Linear long/short, explicit multiplier and signed funding amount; no universal liquidation price or venue margin |Same dated receipt; long/short mirror and analytic-root checks|ACTIVE bounded manual UI; PRETRADE_RELEASE_20261206.md|
+| manual-sizing |0.1.0|Three linear loss/exposure/capital constraints; lot floor + forward recheck; other constraints excluded |Same dated receipt;101fee monotonicity points and independent references|ACTIVE bounded manual UI; PRETRADE_RELEASE_20261206.md|
+| manual-dilution |0.1.0|Conditional cap/circulation with explicit total/max/projected/unknown denominator; no prediction |Same dated receipt; independent references and supply boundaries|ACTIVE bounded manual UI; PRETRADE_RELEASE_20261206.md|
 
-Runtime pre-trade dispatch metadata is PRETRADE_MODELS. The existing createStateEvidence adapter remains manual-state-only; no new generic trusted-report or fingerprint contract is asserted for these kernels. Each new UI integration must use its own validated adapter and exact-head acceptance. Package remains private; no public SDK/API, IP license or publication is authorized.
+Runtime pre-trade dispatch metadata is PRETRADE_MODELS. The existing createStateEvidence adapter remains manual-state-only; no new generic trusted-report or fingerprint contract is asserted for these kernels. The four-model createPretradeEvidence adapter is independently validated and released; it retains manual provenance and a reproducibility hash, not source attestation. Other integrations require their own exact-head acceptance. Package remains private; no public SDK/API, IP license or publication is authorized.
+
+## Additive illustrative reverse-risk registry
+
+manual-loss-budget@0.1.0 and manual-collateral-target@0.1.0: REVERSE_RISK_20261206.md records methods, units,80independent Fraction cases,43boundary cases, limitations and rollback. VERIFIED LOCAL for stated closed forms only, no UI/deployment/active service or protocol adapter. Every result preserves PARTIAL constraint completeness and manual provenance. Neither model is accepted by the manual-state evidence adapter. Arbitrary/nonmonotone objectives and caller-claimed protocol modes are unsupported.

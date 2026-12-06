@@ -23,3 +23,12 @@ evaluateLinearScenario({...linear,side:'INVERSE'});
 evaluateLinearScenario({...linear,entryPrice:100});
 // @ts-expect-error Caller-claimed verified provenance is forbidden.
 evaluateDilutionScenario({...dilution,dataMode:'VERIFIED_OBSERVATION'});
+import {solveLossBudget,solveCollateralTarget,type LossBudgetInput,type CollateralTargetInput,type ManualSolverResult} from '../index.mjs';
+declare const loss:LossBudgetInput,collateral:CollateralTargetInput;
+const solved:ManualSolverResult[]=[solveLossBudget(loss),solveCollateralTarget(collateral)];void solved;
+// @ts-expect-error Arbitrary nonmonotone objectives are not a supported solver.
+solveCollateralTarget({...collateral,objective:'NONMONOTONE'});
+// @ts-expect-error Missing available-capital evidence is explicit null, not optional.
+solveLossBudget({...loss,availableCapital:undefined});
+// @ts-expect-error Generic manual weighted collateral cannot impersonate an oracle observation.
+solveCollateralTarget({...collateral,dataMode:'VERIFIED_OBSERVATION'});
