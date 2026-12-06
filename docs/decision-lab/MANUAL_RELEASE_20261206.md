@@ -1,0 +1,17 @@
+# Manual balance-sheet release receipt — 6 December 2026
+
+Only the manual balance-sheet workflow is **VERIFIED PRODUCTION / ACTIVE**. Full mandate, seven consolidated modules, pre-trade/reverse kernels and other capabilities remain incomplete or inactive. Founder explicitly approved merging PR152/153 and deploying this bounded workflow; that approval excludes pre-trade/reverse, database, live monitoring, emails, wallet actions and spending.
+
+- Frozen original product: `39ccf14f7ba371debf7b8fd65687de93313479a9`.
+- Foundation PR152 tested `7b427d2d421f369fc32763686007e9e755d4e6b1`, merged `4c254f2041f17e2382587572b7d15c79ee840d26`.
+- UI PR153 original `19abc4b9167efce9a04914ee5d1ab2eac3d0601f`; baseline-updated exact tested head `b2847af477c84796181293bc2c8abd922c36b3f5`, unchanged source tree `a4cad5f4ee382090dcd226de4083c9080f4d48ce`.
+- Protected squash release `261012648314804397edb619e08881ab5a95a5de`.
+- Browser-observed Cloudflare version `8f78e1e0` Ready, existing Worker `rivexis-web`; build `b089330e-04ff-498f-a073-51219072e39a` explicitly linked to release2610126. Full terminal build status was not independently parsed; runtime deployment is directly verified below.
+
+At12:55–12:58UTC both public `/decision-lab` hosts exposed build261012648314804397edb619e08881ab5a95a5de. Canonical synthetic1000cash+2×2000asset−500debt produced4500equity. Recovery host at390px keyboard submit also produced4500; price1900and subsequent normal button recalculation produced4300. Inputs were synthetic and local; no customer fixture, auth mutation or user record was used. One initial mobile automated click did not submit; subsequent keyboard and ordinary button behavior were observed, not inferred. Browser full-page screenshots hit CDP capture timeouts; viewport images/DOM and the passing local responsive screenshot artifacts remain evidence. Do not describe failed captures as successful full-page screenshots.
+
+Exact candidate CI: six strict checks passed; both Worker bundle/default-root dry-run validations passed. Chromium370, Firefox370, WebKit370 existing browser cases;40additional stress cases per compatibility browser;13automated accessibility cases;33new DecisionLab cases,0skip/retry. Runs:47650557924(ci),47650557928(compatibility),47650557943(new workflow),47650557973(Worker). No external reviewer approval is claimed; submissions/threads/reactions were empty at inspection. Existing baseline source files were neither modified nor deleted.
+
+Route is directly accessible; existing navigation is untouched. No API/auth/database/notification/signing/live provider operation is added. Current free hosting was inspected before activation: Workers Free,1417/100000daily requests,6/3000monthly build minutes at that reading. Complete130artifact inventory read after checks:104705763unexpired bytes, below the current500MB free artifact allowance; no new upload/cache workflow introduced. No paid plan or additional service purchase. These are dated capacity readings, not reservations or future uptime promises.
+
+Rollback: protected revert PR153 additions while retaining foundation and original product, or use the existing known-good Worker deployment only through an authorized rollback action. Foundation version `b785d1e2` and original baseline version `98cfb3c4` were observed in deployment history. No schema/user-data rollback is necessary or authorized. Financial discrepancy disables only the affected new capability; do not change original kernels, auth, data, DNS or provider plans.
