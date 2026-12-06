@@ -49,7 +49,7 @@ export function ReverseWorkbench(){
  const [error,setError]=useState(''),[notice,setNotice]=useState(''),[exporting,setExporting]=useState(false);
  const revision=useRef(0),outcome=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{setFields(previous=>({...previous,asOf:utcNow()}));setReady(true);return()=>{revision.current++}},[]);
- useEffect(()=>{if(result){outcome.current?.focus({preventScroll:true});outcome.current?.scrollIntoView({block:'start',behavior:'auto'})}},[result]);
+ useEffect(()=>{if(result){outcome.current?.focus({preventScroll:true});outcome.current?.scrollIntoView({block:'start',behavior:'instant'})}},[result]);
  function invalidate(message='Inputs changed. Recalculate to see current results.'){
   revision.current++;setRequest(null);setResult(null);setError('');setNotice(message);
  }
