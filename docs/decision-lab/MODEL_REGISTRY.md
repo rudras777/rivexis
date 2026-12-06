@@ -30,3 +30,7 @@ manual-loss-budget@0.1.0 and manual-collateral-target@0.1.0: REVERSE_RISK_202612
 ## Additive manual strategy registry
 
 manual-sequence@0.1.0, manual-strategy-comparison@0.1.0 and manual-borrow-vs-sell@0.1.0: STRATEGY_COMPARISON_20261206.md records immutable primitive accounting, common-horizon manual terminal marks/interest/external flows and a narrow fixed-fee one-action break-even. VERIFIED LOCAL for32boundary tests+32independent vectors; no UI/deployment/activation or generic trusted-report adapter. Full phase7 remains PARTIAL. Current public manual-state workflow remains the sole activated V2.1 model; financial reference checks do not confer a financial audit or real-world execution feasibility.
+
+## Manual cash-goal planner
+
+manual-cash-goal-planning@0.1.0: CASH_GOAL_PLANNING_20261206.md. Exact fee gross-up/lot ceiling/shared-state forward verification for explicitly manual sale and base-currency loan candidates;32independent Fraction vectors. Inactive private library; PARTIAL constraints, no eligibility or transaction construction. Existing economic models unchanged.

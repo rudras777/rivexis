@@ -171,3 +171,7 @@ Phase5 remains PARTIAL: consolidated four-kernel manual UI and exact JSON eviden
 ## Current released scope — 6 December 2026
 
 Manual balance sheet and four manual Pre-Trade calculators are verified production/active; see MANUAL_RELEASE_20261206.md and PRETRADE_RELEASE_20261206.md. Phase5 remains PARTIAL with unsupported scope explicitly excluded. Reverse models remain inactive; this integration preserves every released Pre-Trade source file while restoring the separate manual reverse exports/tests. No reverse activation approval is present.
+
+## Cash-goal candidate construction — 6 December 2026
+
+Phase7.2 remains PARTIAL: local exact sale/loan constructors now reconcile a common usable-cash requirement with explicit fees, locks, lots and partial caps, using the shared immutable forward engine.191package/555combined cases and304regenerated Fraction vectors pass; no comparison UI, new runtime activation or transaction. See CASH_GOAL_PLANNING_20261206.md. New charge INR0.

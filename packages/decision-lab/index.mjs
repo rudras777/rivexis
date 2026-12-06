@@ -7,3 +7,4 @@ export * from './pretrade.mjs';
 export * from './reverse-risk.mjs';
 export * from './strategy-comparison.mjs';
 export * from './pretrade-evidence.mjs';
+export * from './cash-goal-planning.mjs';
