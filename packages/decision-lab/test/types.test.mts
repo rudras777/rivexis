@@ -54,3 +54,13 @@ planManualCashGoal({...planning,dataMode:'VERIFIED_OBSERVATION'});
 planManualCashGoal({...planning,saleFeeRate:0.01});
 // @ts-expect-error Unknown loan caps are explicitly null, not omitted.
 planManualCashGoal({...planning,borrowPrincipalCap:undefined});
+import {evaluateBorrowSellScenario,createBorrowSellEvidence,type BorrowSellScenarioInput,type BorrowSellScenarioResult} from '../index.mjs';
+declare const scenario:BorrowSellScenarioInput;
+const scenarioResult:BorrowSellScenarioResult=evaluateBorrowSellScenario(scenario);void scenarioResult;
+void createBorrowSellEvidence(scenario,{generatedAt:'2026-12-07T00:00:00Z'});
+// @ts-expect-error Caller cannot assert verified market provenance.
+evaluateBorrowSellScenario({...scenario,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Unknown minimum ending equity must remain explicit null.
+evaluateBorrowSellScenario({...scenario,minimumEndingEquity:undefined});
+// @ts-expect-error Prices must be exact financial decimal strings.
+evaluateBorrowSellScenario({...scenario,terminalPrices:[{assetId:'manual:token',price:1000}]});

@@ -34,3 +34,7 @@ manual-sequence@0.1.0, manual-strategy-comparison@0.1.0 and manual-borrow-vs-sel
 ## Manual cash-goal planner
 
 manual-cash-goal-planning@0.1.0: CASH_GOAL_PLANNING_20261206.md. Exact fee gross-up/lot ceiling/shared-state forward verification for explicitly manual sale and base-currency loan candidates;32independent Fraction vectors. Inactive private library; PARTIAL constraints, no eligibility or transaction construction. Existing economic models unchanged.
+
+## Consolidated manual comparison candidate
+
+manual-borrow-sell-scenario@0.1.0 combines the existing planner and comparison kernels without new formulas, hidden ranking or protocol claims. Strict canonical evidence adapter and isolated one-asset/no-existing-debt UI; no runtime activation approval. See COMPARISON_WORKFLOW_20261207.md. It is not accepted by the manual-state evidence adapter. Earlier sole-active statements are historical: manual balance sheet and Pre-Trade are now active; Reverse Risk has a separate authorized release in progress.
