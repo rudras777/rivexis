@@ -68,3 +68,7 @@ export type CollateralTargetInput=ManualModelInput&{modelId:'manual-collateral-t
 export interface ManualSolverResult {readonly schemaVersion:'1';readonly modelId:string;readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly status:'PARTIAL'|'COMPLETE';readonly feasibility:'FEASIBLE'|'INFEASIBLE'|'UNDERDETERMINED'|'NON_CONVERGED';readonly method:string;readonly iterations:0;readonly constraintCompleteness:'PARTIAL';readonly financialMetrics:Readonly<Record<string,ExactMetric>>;readonly excludedConstraints:readonly string[];readonly warnings:readonly string[];readonly provenance:Readonly<{providerRequests:0;verifiedObservation:false}>}
 export function solveLossBudget(input:LossBudgetInput):ManualSolverResult;
 export function solveCollateralTarget(input:CollateralTargetInput):ManualSolverResult;
+export type PretradeInput=SpotInput|LinearInput|SizingInput|DilutionInput;
+export function evaluatePretrade(input:PretradeInput):ManualModelResult;
+export function pretradeEconomicRequest(input:PretradeInput):string;
+export function createPretradeEvidence(input:PretradeInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ManualModelResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
