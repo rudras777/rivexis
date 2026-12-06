@@ -22,6 +22,7 @@ let csrfToken:string|null=null;
 export function setCsrfToken(token:string|null){csrfToken=token}
 const UNSAFE=new Set(["POST","PUT","PATCH","DELETE"]);
 const AUTH_CSRF_EXEMPT=new Set([
+ "/api/v1/auth/google/start",
  "/api/v1/auth/web/login",
  "/api/v1/auth/web/signup",
  "/api/v1/auth/email-verification/request",

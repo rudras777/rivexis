@@ -4,6 +4,20 @@ import {proxyEdgeApi} from './edge-api-proxy.ts';
 
 const origin='https://rivexis-web.rudrasingh0718.workers.dev';
 const realFetch=globalThis.fetch;
+test('Google callback preserves redirect, privacy headers and both cookie mutations',async()=>{
+ let calls=0;
+ globalThis.fetch=async(url,init)=>{
+  calls++;assert.equal(init.redirect,'manual');assert.equal(init.headers.get('x-rivexis-forwarded-origin'),origin);
+  assert.ok(String(url).includes('/api/v1/auth/google/callback?state=fixture&code=fixture'));
+  const headers=new Headers({'location':origin+'/workspace','cache-control':'no-store','referrer-policy':'no-referrer'});
+  headers.append('set-cookie','__Host-rvx_google=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
+  headers.append('set-cookie','rvx_session=fixture; Path=/; HttpOnly; Secure; SameSite=Lax');
+  return new Response(null,{status:303,headers});
+ };
+ const response=await proxyEdgeApi(new Request(origin+'/api/v1/auth/google/callback?state=fixture&code=fixture'),'/api/v1/auth/google/callback');
+ assert.equal(response.status,303);assert.equal(response.headers.get('location'),origin+'/workspace');assert.equal(response.headers.getSetCookie().length,2);
+ assert.equal(response.headers.get('referrer-policy'),'no-referrer');assert.equal(calls,1);
+});
 for(const partial of [false,true])test(`stalled ${partial?'partial':'empty'} body expires before upstream dispatch`,{timeout:1000},async t=>{
  t.mock.timers.enable({apis:['setTimeout']});
  const calls=harness();let cancelled=false;
