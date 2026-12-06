@@ -1,0 +1,54 @@
+{
+  "observedAt": "2026-12-06T14:30:48.998125+05:30",
+  "baseline": "39ccf14f7ba371debf7b8fd65687de93313479a9",
+  "baselineTree": "c57b4bdd4e44ace60575e295a0fd7a8c07f4b669",
+  "lockfileSha256": "ff2640797cc5c22ab6e35b669d12f6bf93cdbfa8bc263eb254dfe780b4b23712",
+  "runtime": {
+    "node": "v24.17.0",
+    "npm": "11.13.0",
+    "source": "actual --version output in V2.1 discovery"
+  },
+  "liveBrowser": {
+    "canonicalBuild": "39ccf14f7ba371debf7b8fd65687de93313479a9",
+    "originalWorkerBuild": "39ccf14f7ba371debf7b8fd65687de93313479a9",
+    "workerVersionDisplayed": "98cfb3c4",
+    "trafficPercent": 100,
+    "sourceObservation": "read-only Browser; current public markup and Cloudflare version table",
+    "currentApiSource": "same-day API47 release receipt; not freshly exported in V2.1",
+    "databaseMigrationRevision": "not freshly queried; no production DB work permitted/needed for local foundation"
+  },
+  "tests": {
+    "freshExistingFinancialAuth": {
+      "command": "npm run test:defi",
+      "pass": 364,
+      "fail": 0,
+      "skip": 0
+    },
+    "freshExistingApi": {
+      "command": "npm run test:api-edge",
+      "pass": 42,
+      "fail": 0,
+      "skip": 0
+    },
+    "sameDayAcceptedBrowserEvidence": {
+      "source": "prior PR151 acceptance at this exact deployed source tree",
+      "chromium": 370,
+      "firefox": 370,
+      "webkit": 370,
+      "freshV21Rerun": false
+    }
+  },
+  "rollback": {
+    "frontendSource": "39ccf14f7ba371debf7b8fd65687de93313479a9",
+    "workerDisplayed": "98cfb3c4",
+    "databaseRestore": "not required for local additions; historical recovery gaps remain",
+    "existingApiRollback": "preserve pre-existing protected bundle; not exported into public baseline"
+  },
+  "limitations": [
+    "No new authenticated wallet/API operation or user-data mutation",
+    "No fresh full-service restore",
+    "Owner MFA state not comprehensively reverified in V2.1",
+    "Live optional provider quota/rights not verified; integrations disabled"
+  ],
+  "evidenceAuthoringFailure": "First manifest writer could not invoke npm through Python on Windows; corrected to record independently observed version output, no product or test failure"
+}

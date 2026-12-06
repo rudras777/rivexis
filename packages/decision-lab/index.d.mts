@@ -1,0 +1,53 @@
+export class ModelError extends Error { readonly code:string; constructor(code:string,message:string); }
+export function requireValue(condition:unknown,code:string,message:string):asserts condition;
+export class Decimal {
+  readonly n:bigint; readonly d:bigint;
+  constructor(n:bigint,d?:bigint);
+  static parse(value:string):Decimal;
+  add(value:Decimal):Decimal; sub(value:Decimal):Decimal; mul(value:Decimal):Decimal; div(value:Decimal):Decimal;
+  cmp(value:Decimal):-1|0|1; neg():Decimal; abs():Decimal;
+  toJSON():{numerator:string;denominator:string};
+  toDecimal(places?:number,rounding?:'floor'|'ceil'|'toward-zero'|'half-even'):string;
+}
+export const ZERO:Decimal, ONE:Decimal;
+export function sum(values:Decimal[]):Decimal;
+export function nonnegative(value:string,label:string):Decimal;
+export function positive(value:string,label:string):Decimal;
+export function min(a:Decimal,b:Decimal):Decimal;
+export function max(a:Decimal,b:Decimal):Decimal;
+export const SCHEMA_VERSION:'1';
+export const STATUSES:readonly string[], DATA_MODES:readonly string[];
+export function record(value:unknown,allowed:string[],required?:string[]):asserts value is Record<string,unknown>;
+export function boundedList(value:unknown,maxSize:number,label:string):unknown[];
+export function currency(value:unknown):string;
+export function assetId(value:unknown):string;
+export function timestamp(value:unknown):string;
+export function deepFreeze<T>(value:T):Readonly<T>;
+export function canonicalSerialize(value:unknown):string;
+export type ExactMetric=Readonly<{value:string|null;exact:{numerator:string;denominator:string}|null;unit:string;method:string;status:'DEFINED'|'UNDEFINED';sourceClass:'DERIVED_CALCULATION'}>;
+export function exactMetric(value:Decimal|null,unit:string,method:string):ExactMetric;
+export interface ManualAssetInput {id:string;quantity:string;price:string;decimals:number;lockedQuantity?:string;collateralQuantity?:string}
+export interface ManualLiabilityInput {id:string;assetId:string;quantity:string;price:string}
+export interface ManualStateInput {schemaVersion:'1';baseCurrency:string;asOf:string;cash:string;restrictedCash?:string;assets:ManualAssetInput[];liabilities:ManualLiabilityInput[]}
+export type Asset=Readonly<{id:string;quantity:Decimal;price:Decimal;decimals:number;lockedQuantity:Decimal;collateralQuantity:Decimal}>;
+export type Liability=Readonly<{id:string;assetId:string;quantity:Decimal;price:Decimal}>;
+export type State=Readonly<{schemaVersion:'1';baseCurrency:string;asOf:string;cash:Decimal;restrictedCash:Decimal;assets:readonly Asset[];liabilities:readonly Liability[]}>;
+export function normalizeState(input:unknown):State;
+export function stateMetrics(state:State):Readonly<Record<'assetValue'|'cash'|'restrictedCash'|'availableCash'|'grossAssets'|'liabilities'|'equity',Decimal>>;
+export function stateInput(state:State):ManualStateInput;
+export interface StateSnapshot {readonly wireSchemaVersion:'1';readonly state:unknown}
+export function stateSnapshot(state:State):StateSnapshot;
+export function restoreStateSnapshot(snapshot:unknown):State;
+export type ManualAction={kind:'buy'|'sell';assetId:string;quantity:string;executionPrice:string;fee:string}|{kind:'borrow'|'repay';liabilityId:string;amount:string;fee:string};
+export interface CashFlow {readonly kind:ManualAction['kind'];readonly cashDelta:Decimal;readonly assetDelta:Decimal;readonly debtDelta:Decimal;readonly feePaid:Decimal;readonly baseCurrency:string;readonly dataMode:'MANUAL_HYPOTHETICAL'}
+export function transition(state:State,action:ManualAction):Readonly<{state:State;ledger:CashFlow}>;
+export interface StateRequest {schemaVersion:'1';modelId:'manual-state';modelVersion:'0.1.0';baseCurrency:string;dataMode:'MANUAL_HYPOTHETICAL';currentState:ManualStateInput;displayPreferences?:Record<string,unknown>}
+export interface StateResult {readonly schemaVersion:'1';readonly modelId:'manual-state';readonly modelVersion:'0.1.0';readonly status:'COMPLETE';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly beforeState:State;readonly afterState:State;readonly financialMetrics:Readonly<Record<string,ExactMetric>>;readonly warnings:readonly string[];readonly unsupportedFields:readonly string[];readonly limitations:readonly string[];readonly inputEvidence:Readonly<{sourceClass:'MANUAL_HYPOTHETICAL';asOf:string;baseCurrency:string}>;readonly provenance:Readonly<{providerRequests:0;verifiedObservation:false}>}
+export const MODEL_REGISTRY:Readonly<Record<string,Readonly<{version:string;schemaVersion:string;status:string;purpose:string;exclusions:readonly string[]}>>>;
+export function economicRequest(request:StateRequest):string;
+export function evaluateState(request:StateRequest):StateResult;
+export function fingerprintRequest(request:StateRequest,cryptoProvider?:Crypto):Promise<string>;
+export function createStateEvidence(request:StateRequest,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<StateResult&Readonly<{requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+export interface BudgetSnapshot {freeEntitlementVerified:boolean;commercialRightsVerified:boolean;periodId:string;measuredAt:number;resetAt:number;freeUnits:number;usedUnits:number;existingAppReserve:number;pending:Record<string,number>}
+export type BudgetResult=Readonly<{status:'DISABLED'|'SUSPENDED';reason:string}>|Readonly<{status:'WARN'|'RESERVED';reason:string;snapshot:BudgetSnapshot}>;
+export function reserveOptionalWork(snapshot:BudgetSnapshot|null,request:{id:string;units:number;now:number}):BudgetResult;
