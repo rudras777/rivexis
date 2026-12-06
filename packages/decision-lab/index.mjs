@@ -6,3 +6,4 @@ export * from './cost-gate.mjs';
 export * from './pretrade.mjs';
 export * from './reverse-risk.mjs';
 export * from './reverse-evidence.mjs';
+export * from './pretrade-evidence.mjs';

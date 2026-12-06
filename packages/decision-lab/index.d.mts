@@ -72,3 +72,7 @@ export type ReverseRiskInput=LossBudgetInput|CollateralTargetInput;
 export function evaluateReverseRisk(input:ReverseRiskInput):ManualSolverResult;
 export function reverseEconomicRequest(input:ReverseRiskInput):string;
 export function createReverseEvidence(input:ReverseRiskInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ManualSolverResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+export type PretradeInput=SpotInput|LinearInput|SizingInput|DilutionInput;
+export function evaluatePretrade(input:PretradeInput):ManualModelResult;
+export function pretradeEconomicRequest(input:PretradeInput):string;
+export function createPretradeEvidence(input:PretradeInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ManualModelResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
