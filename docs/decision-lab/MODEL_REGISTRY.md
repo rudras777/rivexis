@@ -34,3 +34,7 @@ manual-sequence@0.1.0, manual-strategy-comparison@0.1.0 and manual-borrow-vs-sel
 ## Manual cash-goal planner
 
 manual-cash-goal-planning@0.1.0: CASH_GOAL_PLANNING_20261206.md. Exact fee gross-up/lot ceiling/shared-state forward verification for explicitly manual sale and base-currency loan candidates;32independent Fraction vectors. Inactive private library; PARTIAL constraints, no eligibility or transaction construction. Existing economic models unchanged.
+
+## Current released manual scope
+
+Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
