@@ -52,6 +52,18 @@ test('financial equality failing the supplied minimum is not presented as a feas
  await example(page);await field(page,'terminalPrice').fill('1200');await page.getByRole('checkbox',{name:'Minimum ending equity not supplied',exact:true}).uncheck();await field(page,'minimumEndingEquity').fill('9500');await calculate(page);
  await expect(page.getByTestId('comparison-break-even')).toHaveText('1100.00');await expect(page.getByText(/At the financial break-even price, the supplied minimum ending equity is not met/)).toBeVisible();
 });
+test('unknown service status does not make financial form controls move during edits or affect public scrolling',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.route('**/health',route=>route.fulfill({status:503,json:{status:'unavailable'}}));await page.reload({waitUntil:'domcontentloaded'});
+ await expect(page.getByTestId('service-availability')).toContainText('Service status unknown');
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
+ await example(page);await calculate(page);await field(page,'terminalPrice').fill('1200');
+ const unknown=page.getByRole('checkbox',{name:'Minimum ending equity not supplied',exact:true});
+ await unknown.uncheck();await expect(unknown).not.toBeChecked();await field(page,'minimumEndingEquity').fill('9500');await calculate(page);
+ await expect(page.getByText(/At the financial break-even price, the supplied minimum ending equity is not met/)).toBeVisible();
+ await unknown.check();await expect(unknown).toBeChecked();await expect(field(page,'minimumEndingEquity')).toBeDisabled();
+ await page.getByRole('link',{name:'Rivexis home',exact:true}).click();await expect(page.getByRole('heading',{name:'Sell or borrow',exact:true})).toHaveCount(0);
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
+});
 for(const theme of ['dark','light'])for(const width of [320,1440])test(`${theme} ${width}px layout is responsive and accessible`,async({page},info)=>{
  await page.setViewportSize({width,height:900});await page.evaluate(value=>{document.documentElement.dataset.theme=value},theme);await example(page);await calculate(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  for(const control of await page.locator('fieldset input:not([type=checkbox]):visible').all()){const box=await control.boundingBox();expect(box!.width).toBeGreaterThan(100);expect(box!.height).toBeGreaterThanOrEqual(44)}
