@@ -77,6 +77,10 @@ export interface ComparisonRow {readonly id:string;readonly status:'COMPLETE'|'U
 export interface ComparisonResult {readonly schemaVersion:'1';readonly modelId:'manual-strategy-comparison';readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly status:'COMPLETE'|'PARTIAL';readonly beforeState:StateSnapshot;readonly selectedMetric:ComparisonInput['selectedMetric'];readonly candidates:readonly ComparisonRow[];readonly noActionComparisonAvailable:boolean;readonly constraintCompleteness:'PARTIAL';readonly excludedConstraints:readonly string[];readonly warnings:readonly string[];readonly provenance:Readonly<{providerRequests:0;verifiedObservation:false}>}
 export function compareManualSequences(input:ComparisonInput):ComparisonResult;
 export function compareBorrowVsSell(input:ComparisonInput,options:{sellCandidateId:string;borrowCandidateId:string}):Readonly<{schemaVersion:'1';modelId:'manual-borrow-vs-sell';modelVersion:'0.1.0';status:'PARTIAL';comparison:ComparisonResult;breakEvenAssetPrice:ExactMetric;terminalEquityDifference:ExactMetric;breakEvenConstraints?:Readonly<{equalTerminalEquity:true;suppliedMinimumEquityMet:boolean|null;constraintCompleteness:'PARTIAL'}>|null}>;
+export type ReverseRiskInput=LossBudgetInput|CollateralTargetInput;
+export function evaluateReverseRisk(input:ReverseRiskInput):ManualSolverResult;
+export function reverseEconomicRequest(input:ReverseRiskInput):string;
+export function createReverseEvidence(input:ReverseRiskInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ManualSolverResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
 export type PretradeInput=SpotInput|LinearInput|SizingInput|DilutionInput;
 export function evaluatePretrade(input:PretradeInput):ManualModelResult;
 export function pretradeEconomicRequest(input:PretradeInput):string;
