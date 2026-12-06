@@ -1,0 +1,32 @@
+name: decision-lab
+on:
+  pull_request:
+    paths:
+      - 'packages/decision-lab/**'
+      - 'apps/web/app/decision-lab/**'
+      - 'apps/web/components/decision-lab/**'
+      - 'scripts/decision-lab/**'
+      - '.github/workflows/decision-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: decision-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated-workflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: python scripts/decision-lab/verify_freeze.py
+      - run: node --test packages/decision-lab/test/*.test.mjs
+      - run: npm run build:web
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.config.mts
+      # No new artifact upload, cache reservation, hosted API or paid runner.
