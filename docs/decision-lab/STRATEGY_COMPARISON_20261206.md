@@ -15,3 +15,9 @@ Actual evidence:32boundary/invariant cases plus32independent Python Fraction com
 Remaining P07 gates: consolidated usable UI/report/export/evidence fingerprint, common full price paths/stress grids, protocol-exact health/forced-exit eligibility, supported additional action adapters and their independent references, quantity/quote construction, explicit leverage/risk caps for recursive strategies and conditional live evidence. Terminal-price scenarios are not historical paths or drawdown distributions. Zero terminal asset prices remain outside state schema1. Current helper returns PARTIAL scope/constraint completeness and makes no protocol/liquidity/tax assurance.
 
 Cost delta INR0: existing local tools and standard free public CI only; no new provider, DB, email, wallet, paid plan, cache or artifact-upload workflow. Rollback is a protected revert of these isolated modules/exports/tests/receipts. Current active manual-state workflow is preserved and must pass exact-head compatibility before any later merge or activation. Independent internal reference implementation is not an external financial audit or institutional certification.
+
+## Integration with current release
+
+Current model dependencydbb8fb7 incorporates the released manual Pre-Tradead5b695. Both comparison and Pre-Trade evidence exports/types/tests are retained; strategy-comparison.mjs, primitive accounting, pretrade.mjs and reverse-risk.mjs are unchanged. Existing active UI is preserved. Comparison and Reverse Risk remain inactive and unapproved. Expected integrated173package/537combined cases and272reference vectors require current checks, not an assumed pass; no comparison UI, deployment or public API is added.
+
+Actual integrated local173package and537combined cases passed,0fail/skip; all272independent Fraction vectors regenerate. Production Next build/typecheck passed. Exact-head remote acceptance remains pending; no UI integration or activation is claimed.
