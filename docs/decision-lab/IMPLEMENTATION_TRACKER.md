@@ -163,3 +163,7 @@ Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing produc
 ## Checkpoint
 
 P01 baseline capture is recorded in BASELINE_20261206.json; current source and both live hosts match accepted PR151. P02 existing security/provider gaps remain inspection-only. The new local foundation has 30 passing cases including 64 independent reference vectors, typed interfaces, lossless state restoration and a zero-baseline-change guard. Never interpret a prior release result as a fresh V2.1 test. Optional network work remains disabled until rights and measured free capacity are proven. GitHub Pro purchase is disallowed by the new INR0 mandate.
+
+## Pre-Trade local acceptance — 6 December 2026
+
+Phase5 remains PARTIAL: consolidated four-kernel manual UI and exact JSON evidence verified locally;95package/459combined financial cases and117three-engine browser cases passed. See PRETRADE_WORKFLOW_20261206.md for scope, missing capabilities and release gates. Separate manual balance-sheet release is active (MANUAL_RELEASE_20261206.md). New Pre-Trade activation is unapproved; reverse/comparison models are excluded from this UI slice. Original baseline files remain unchanged; new charge INR0.

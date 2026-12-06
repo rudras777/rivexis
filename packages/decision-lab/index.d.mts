@@ -63,3 +63,7 @@ export function evaluateSpotRoundTrip(input:SpotInput):ManualModelResult;
 export function evaluateLinearScenario(input:LinearInput):ManualModelResult;
 export function evaluatePositionSizing(input:SizingInput):ManualModelResult&Readonly<{feasibility:'FEASIBLE'|'INFEASIBLE';constraintCompleteness:'PARTIAL';iterations:0;optimality:string;bindingConstraints:readonly string[]}>;
 export function evaluateDilutionScenario(input:DilutionInput):ManualModelResult;
+export type PretradeInput=SpotInput|LinearInput|SizingInput|DilutionInput;
+export function evaluatePretrade(input:PretradeInput):ManualModelResult;
+export function pretradeEconomicRequest(input:PretradeInput):string;
+export function createPretradeEvidence(input:PretradeInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ManualModelResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
