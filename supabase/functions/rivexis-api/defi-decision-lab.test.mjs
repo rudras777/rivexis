@@ -16,3 +16,5 @@ import '../../../packages/decision-lab/test/cash-goal-reference.test.mjs';
 import '../../../packages/decision-lab/test/borrow-sell-workbench.test.mjs';
 import '../../../packages/decision-lab/test/portfolio-math.test.mjs';
 import '../../../packages/decision-lab/test/portfolio-reference.test.mjs';
+import '../../../packages/decision-lab/test/aligned-returns.test.mjs';
+import '../../../packages/decision-lab/test/alignment-reference.test.mjs';
