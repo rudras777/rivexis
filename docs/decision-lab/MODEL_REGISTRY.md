@@ -42,3 +42,7 @@ manual-borrow-sell-scenario@0.1.0 combines the existing planner and comparison k
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
+
+## Manual supplied-return alignment candidate - 7 December 2026
+
+manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel with explicit intersection/exact matching, dropped/gap coverage, exact common-sample covariance and canonical source-bound evidence. ALIGNED_RETURNS_20261207.md defines limits. PARTIAL/inactive: no CSV, actual portfolio performance, benchmark, source verification, annualization or live adapter. Earlier registry counts and sole-active statements are dated history; existing active manual state/Pre-Trade/Reverse Risk remain preserved.

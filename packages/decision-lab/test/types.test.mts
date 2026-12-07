@@ -79,3 +79,15 @@ sampleMoments([0.1]);
 portfolioRisk.componentVariance.push(sample.arithmeticMean);
 // @ts-expect-error Concentration cannot silently infer a normalization.
 exposureConcentration(['1']);
+
+import {evaluateAlignedReturns,createAlignedReturnEvidence,type AlignedReturnInput} from '../index.mjs';
+const panel:AlignedReturnInput={schemaVersion:'1',modelId:'manual-aligned-returns',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',returnBasis:'PRICE_ONLY',periodSeconds:86400,alignment:'COMMON_INTERVAL_INTERSECTION',series:[{assetId:'manual:token',quoteCurrency:'USD',source:{sourceClass:'SYNTHETIC_TEST',label:'Synthetic type fixture',asOf:'2026-01-02T00:00:00Z'},observations:[{startAt:'2026-01-01T00:00:00Z',endAt:'2026-01-02T00:00:00Z',value:'0.01'}]}]};
+const panelResult=evaluateAlignedReturns(panel);void createAlignedReturnEvidence(panel,{generatedAt:'2026-01-03T00:00:00Z'});
+// @ts-expect-error Source declarations do not grant verified-observation classification.
+evaluateAlignedReturns({...panel,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error A source label cannot impersonate validated protocol or provider evidence.
+const verifiedReturnSource:AlignedReturnInput['series'][number]['source']={sourceClass:'VERIFIED_OBSERVATION',label:'Not verified',asOf:'2026-01-02T00:00:00Z'};
+// @ts-expect-error Return results cannot be silently edited.
+panelResult.covarianceMatrix[0][0]=sample.arithmeticMean;
+// @ts-expect-error Forward-fill is not a supported alignment method.
+evaluateAlignedReturns({...panel,alignment:'FORWARD_FILL'});

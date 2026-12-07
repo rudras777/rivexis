@@ -190,3 +190,7 @@ Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are dep
 ## Portfolio numerical foundation - 7 December 2026
 
 Phase8 remains PARTIAL: local exact numerical primitives and32 independent synthetic vectors only; see PORTFOLIO_MATH_20261207.md. No UI, data ingestion, history, live adapter or activation. Comparison candidate remains separately ready/inactive pending production approval. Existing active manual routes remain preserved. Additional INR0.
+
+## Supplied-return alignment - 7 December 2026
+
+Phase8 remains PARTIAL: a strict manual fixed-period return panel now preserves interval identity, gaps, dropped-row coverage and source-bound exact statistics. See ALIGNED_RETURNS_20261207.md. No UI, CSV, real history, upload, actual performance or activation. Existing released routes unchanged; pending comparison production approval remains separate. Additional INR0.
