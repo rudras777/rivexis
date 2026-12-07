@@ -39,7 +39,7 @@ export function PretradeWorkbench(){
  const revision=useRef(0);
  const outcomeHeading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{setFields(previous=>({...previous,asOf:utcNow()}));setReady(true);return()=>{revision.current++}},[]);
- useEffect(()=>{if(result){outcomeHeading.current?.focus({preventScroll:true});outcomeHeading.current?.scrollIntoView({block:'start',behavior:'auto'})}},[result]);
+ useEffect(()=>{if(result){outcomeHeading.current?.focus({preventScroll:true});outcomeHeading.current?.scrollIntoView({block:'start',behavior:'instant'})}},[result]);
  function invalidate(message='Inputs changed. Recalculate to see current results.'){revision.current++;setResult(null);setRequest(null);setError('');setNotice(message)}
  function edit(key:string,value:string){invalidate();setFields(previous=>({...previous,[key]:value}))}
  function choice<T extends string>(key:string,values:readonly T[]):T{const value=fields[key];if(!values.includes(value as T))throw new Error(`Choose a valid ${label(key).toLowerCase()}.`);return value as T}

@@ -179,6 +179,10 @@ Manual balance sheet and four manual Pre-Trade calculators are verified producti
 
 Phase7.2 remains PARTIAL: local exact sale/loan constructors now reconcile a common usable-cash requirement with explicit fees, locks, lots and partial caps, using the shared immutable forward engine.191package/555combined cases and304regenerated Fraction vectors pass; no comparison UI, new runtime activation or transaction. See CASH_GOAL_PLANNING_20261206.md. New charge INR0.
 
+## Consolidated comparison candidate
+
+Phase7 remains PARTIAL. An isolated one-asset/no-existing-debt worksheet and canonical evidence adapter pass203package/567combined cases and45final focused three-engine browser cases locally. Prior full159-case suite passed; final minimum-equity warning was covered by the45-case rerun. Desktop/mobile visually inspected. Comparison is not deployed or activation-approved. See COMPARISON_WORKFLOW_20261207.md; original product remains frozen, INR0 additional expenditure.
+
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
