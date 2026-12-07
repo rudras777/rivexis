@@ -46,3 +46,11 @@ compareManualSequences({...comparison,selectedMetric:'BEST_BUY_SCORE'});
 simulateManualSequence(input.currentState,[{kind:'sign',fee:'0'}]);
 // @ts-expect-error Comparison inputs cannot impersonate verified/live observations.
 compareManualSequences({...comparison,dataMode:'VERIFIED_OBSERVATION'});
+import {planManualCashGoal,type CashGoalPlanningInput,type CashGoalPlan} from '../index.mjs';
+declare const planning:CashGoalPlanningInput;const planned:CashGoalPlan=planManualCashGoal(planning);void planned;
+// @ts-expect-error Manual cash planning cannot impersonate verified protocol evidence.
+planManualCashGoal({...planning,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Fees are exact decimal strings, not binary floating-point money.
+planManualCashGoal({...planning,saleFeeRate:0.01});
+// @ts-expect-error Unknown loan caps are explicitly null, not omitted.
+planManualCashGoal({...planning,borrowPrincipalCap:undefined});
