@@ -194,3 +194,7 @@ Phase8 remains PARTIAL: local exact numerical primitives and32 independent synth
 ## Supplied-return alignment - 7 December 2026
 
 Phase8 remains PARTIAL: a strict manual fixed-period return panel now preserves interval identity, gaps, dropped-row coverage and source-bound exact statistics. See ALIGNED_RETURNS_20261207.md. No UI, CSV, real history, upload, actual performance or activation. Existing released routes unchanged; pending comparison production approval remains separate. Additional INR0.
+
+## Local CSV text adapter - 7 December 2026
+
+Phase8 remains PARTIAL: a bounded pure return-CSV adapter adds strict parsing, explicit source/coverage metadata and disclosed formula-prefix escaping, with32independent CSV-format vectors. See RETURN_CSV_20261207.md. No file UI/upload/history verification/portfolio route or activation. Manual comparison is already deployed/active at94318fa; earlier pending-approval entries are historical and this development does not change that release. INR0 additional.
