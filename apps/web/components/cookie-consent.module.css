@@ -7,7 +7,7 @@
 .dialog :is(a,button,input):focus-visible,.settings button:focus-visible{outline:2px solid #d6eead;outline-offset:4px}
 .policies{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px}.policies a{font-size:12px;color:#bdd4b2;text-decoration:underline;text-underline-offset:4px}
 .preferences{border-top:1px solid #3c5047;margin:0 0 22px;padding-top:20px}.preferences>div{display:grid;grid-template-columns:1fr auto;gap:8px}.preferences strong{font-size:14px;font-weight:500;color:#e9eee9}.preferences span{font-size:12px;color:#bdc9c1}.preferences p{font-size:12px;margin:0 0 20px;grid-column:1/-1}.preferences label{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}.preferences small{display:block;margin-top:7px;font-size:12px;line-height:1.6}.preferences input{appearance:auto;width:22px;height:22px;flex-shrink:0;accent-color:#b8d99b}
-.settings{position:fixed;bottom:12px;right:16px;z-index:1000}.settings button{font:400 11px/1.4 var(--font-geist-sans),Arial,sans-serif;min-height:36px;padding:8px 12px;background:#101a17;color:#cbdacb;border:1px solid #526459;border-radius:9px;cursor:pointer}
+.settings{position:fixed;bottom:12px;right:16px;z-index:1000}.settings button{font:400 11px/1.4 var(--font-geist-sans),Arial,sans-serif;min-height:44px;padding:8px 12px;background:#101a17;color:#cbdacb;border:1px solid #526459;border-radius:9px;cursor:pointer}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .blurred{filter:blur(3px);pointer-events:none;user-select:none}
 .dialog:focus{outline:none!important}
