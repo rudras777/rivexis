@@ -91,3 +91,13 @@ const verifiedReturnSource:AlignedReturnInput['series'][number]['source']={sourc
 panelResult.covarianceMatrix[0][0]=sample.arithmeticMean;
 // @ts-expect-error Forward-fill is not a supported alignment method.
 evaluateAlignedReturns({...panel,alignment:'FORWARD_FILL'});
+
+import {parseReturnCsv,exportReturnCsv,type ReturnCsvOptions} from '../index.mjs';
+const csvOptions:ReturnCsvOptions={baseCurrency:'USD',returnBasis:'PRICE_ONLY',periodSeconds:86400,alignment:'COMMON_INTERVAL_INTERSECTION'};
+void parseReturnCsv;void csvOptions;const csvExport=exportReturnCsv(panel);
+// @ts-expect-error Raw file handles/paths are not decoded CSV text inputs.
+parseReturnCsv(new Uint8Array(),csvOptions);
+// @ts-expect-error CSV import cannot infer a period or alignment.
+parseReturnCsv('text',{baseCurrency:'USD',returnBasis:'PRICE_ONLY'});
+// @ts-expect-error Export reports are immutable.
+csvExport.exportReport.escapedCells.push({record:1,column:'sourceLabel',action:'PREFIXED_APOSTROPHE'});

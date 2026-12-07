@@ -117,3 +117,9 @@ export interface AlignedReturnResult {readonly schemaVersion:'1';readonly modelI
 export function evaluateAlignedReturns(input:AlignedReturnInput):AlignedReturnResult;
 export function alignedReturnEconomicRequest(input:AlignedReturnInput):string;
 export function createAlignedReturnEvidence(input:AlignedReturnInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<AlignedReturnResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+
+export type ReturnCsvOptions=Pick<AlignedReturnInput,'baseCurrency'|'returnBasis'|'periodSeconds'|'alignment'>;
+export interface ReturnCsvImportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';readonly recordCount:number;readonly assetCount:number;readonly utf8EncodedTextBytes:number;readonly hadLeadingBom:boolean;readonly lfRecordSeparators:number;readonly crlfRecordSeparators:number;readonly cleaning:readonly 'REMOVED_LEADING_BOM'[];readonly alignedRows:number;readonly coverage:AlignedReturnResult['coverage'];readonly gaps:AlignedReturnResult['gaps'];readonly dataUploaded:false;readonly verifiedObservation:false;readonly notice:string}
+export interface ReturnCsvExportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';readonly recordCount:number;readonly escapedCells:readonly Readonly<{record:number;column:string;action:'PREFIXED_APOSTROPHE'}>[];readonly financialValuesChanged:false;readonly sourceLabelsMayDiffer:boolean;readonly notice:string}
+export function parseReturnCsv(text:string,options:ReturnCsvOptions):Readonly<{request:AlignedReturnInput;importReport:ReturnCsvImportReport}>;
+export function exportReturnCsv(input:AlignedReturnInput):Readonly<{text:string;exportReport:ReturnCsvExportReport}>;
