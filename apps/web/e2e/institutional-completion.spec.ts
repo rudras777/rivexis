@@ -96,7 +96,17 @@ test('public and account pages retain the native cursor without a decorative ove
  await expect(page.locator('.heroFolioWrap')).toHaveCount(0);await expect(page.getByRole('slider')).toHaveCount(0);
  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toHaveCount(0);
  await page.getByRole('link',{name:'Log in',exact:true}).first().hover();await expect(page.locator('.precisionPointer')).toHaveCount(0);
- for(const route of ['/login','/workspace']){await page.goto(route,{waitUntil:'domcontentloaded'});await expect(page.locator('.precisionPointer')).toHaveCount(0);expect(await page.evaluate(()=>getComputedStyle(document.body).cursor)).not.toBe('none')}
+ for(const route of ['/login','/workspace']){
+  // Exercise each actual page: an authenticated /login redirects into /workspace.
+  const authenticated=route==='/workspace';
+  await page.route('**/api/v1/auth/session-status',r=>r.fulfill({status:200,json:{authenticated,email_verified:authenticated}}));
+  await page.goto(route,{waitUntil:'domcontentloaded'});
+  await expect(page).toHaveURL(new RegExp(`${route}$`));
+  if(authenticated)await expect(page.locator('.workspaceMain')).toBeVisible();
+  else await expect(page.getByRole('heading',{name:'Log in',exact:true})).toBeVisible();
+  await expect(page.locator('.precisionPointer')).toHaveCount(0);
+  expect(await page.evaluate(()=>getComputedStyle(document.body).cursor)).not.toBe('none');
+ }
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');expect(await page.evaluate(()=>getComputedStyle(document.body).cursor)).not.toBe('none');
 });
 
