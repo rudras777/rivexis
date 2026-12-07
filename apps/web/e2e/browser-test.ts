@@ -59,6 +59,10 @@ export const test=base.extend({page:async({page},use)=>{
   if(browserName!=='firefox'&&!local){await use(browser);return}
   const create=browser.newContext.bind(browser);
   browser.newContext=async options=>{
+    // SSR-only contexts need no persisted consent. Firefox can hang restoring
+    // origin storage with JavaScript disabled before the actual test begins.
+    // Keep explicit caller storageState and every SSR assertion authoritative.
+    if(options?.javaScriptEnabled===false&&options.storageState===undefined)options={...options,storageState:{cookies:[],origins:[]}};
     const context=await create(options);
     // Local functional fixtures never spend a real provider allowance. Dedicated
     // market page.route fixtures take precedence; real-public suites are excluded.
