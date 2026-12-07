@@ -101,3 +101,8 @@ parseReturnCsv(new Uint8Array(),csvOptions);
 parseReturnCsv('text',{baseCurrency:'USD',returnBasis:'PRICE_ONLY'});
 // @ts-expect-error Export reports are immutable.
 csvExport.exportReport.escapedCells.push({record:1,column:'sourceLabel',action:'PREFIXED_APOSTROPHE'});
+
+import {parseReturnCsvBytes,createReturnFileEvidence} from '../index.mjs';
+void createReturnFileEvidence;void parseReturnCsvBytes;
+// @ts-expect-error A filename is not supplied bytes and cannot trigger a file read.
+parseReturnCsvBytes('data.csv',csvOptions);

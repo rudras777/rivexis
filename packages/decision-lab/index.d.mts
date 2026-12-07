@@ -123,3 +123,9 @@ export interface ReturnCsvImportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';
 export interface ReturnCsvExportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';readonly recordCount:number;readonly escapedCells:readonly Readonly<{record:number;column:string;action:'PREFIXED_APOSTROPHE'}>[];readonly financialValuesChanged:false;readonly sourceLabelsMayDiffer:boolean;readonly notice:string}
 export function parseReturnCsv(text:string,options:ReturnCsvOptions):Readonly<{request:AlignedReturnInput;importReport:ReturnCsvImportReport}>;
 export function exportReturnCsv(input:AlignedReturnInput):Readonly<{text:string;exportReport:ReturnCsvExportReport}>;
+
+export interface ReturnFileImport {readonly request:AlignedReturnInput;readonly importReport:ReturnCsvImportReport&Readonly<{suppliedByteLength:number;encoding:'UTF-8_STRICT'}>}
+export interface ReturnFileEvidence extends ReturnFileImport {readonly reportSchemaVersion:'1';readonly product:string;readonly result:AlignedReturnResult;readonly byteFingerprint:string;readonly requestFingerprint:string;readonly generatedAt:string;readonly integrityNotice:string}
+export function parseReturnCsvBytes(input:Uint8Array,options:ReturnCsvOptions):ReturnFileImport;
+export function createReturnFileEvidence(input:Uint8Array,options:ReturnCsvOptions,config:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ReturnFileEvidence>;
+export const SYNTHETIC_RETURN_CSV:string;

@@ -198,3 +198,7 @@ Phase8 remains PARTIAL: a strict manual fixed-period return panel now preserves 
 ## Local CSV text adapter - 7 December 2026
 
 Phase8 remains PARTIAL: a bounded pure return-CSV adapter adds strict parsing, explicit source/coverage metadata and disclosed formula-prefix escaping, with32independent CSV-format vectors. See RETURN_CSV_20261207.md. No file UI/upload/history verification/portfolio route or activation. Manual comparison is already deployed/active at94318fa; earlier pending-approval entries are historical and this development does not change that release. INR0 additional.
+
+## Return-file research UI candidate - 7 December 2026
+
+Phase8 remains PARTIAL. New isolated /decision-lab/returns and strict UTF8 byte/evidence adapter implemented for local supplied CSV research; no upload, source verification, portfolio performance, annualization or activation.319package/type/AST checks pass; local canonical build blocked by extra-worktree dependency junction, browser/visual acceptance pending. RETURN_IMPORT_UI_20261207.md records scope/failures. Existing comparison94318fa remains active; no further approval is needed for that already completed release. New research release authorization is not yet requested. INR0.

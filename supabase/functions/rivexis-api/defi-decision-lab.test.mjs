@@ -20,3 +20,4 @@ import '../../../packages/decision-lab/test/aligned-returns.test.mjs';
 import '../../../packages/decision-lab/test/alignment-reference.test.mjs';
 import '../../../packages/decision-lab/test/return-csv.test.mjs';
 import '../../../packages/decision-lab/test/return-csv-reference.test.mjs';
+import '../../../packages/decision-lab/test/return-file.test.mjs';
