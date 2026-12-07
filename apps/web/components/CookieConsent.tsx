@@ -26,11 +26,11 @@ export function CookieConsent({children}:{children:ReactNode}){
  },[refresh]);
  useEffect(()=>{if(!decision)return;const id=setTimeout(refresh,Math.max(0,Math.min(2147483647,decision.expiresAt-Date.now())));return()=>clearTimeout(id)},[decision,refresh]);
  useEffect(()=>{
-  if(!open)return;
+  if(!open||!ready)return;
   lastFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const prior=document.body.style.overflow;document.body.style.overflow='hidden';dialog.current?.focus();
   return()=>{document.body.style.overflow=prior;if(lastFocus.current?.isConnected)lastFocus.current.focus()};
- },[open]);
+ },[open,ready]);
  const openSettings=()=>{setExternalMedia(decision?.externalMedia===true);setManaging(true);setEditing(true)};
  function save(media:boolean){
   const next=makeConsent({externalMedia:media});memory.current=next;
@@ -39,7 +39,7 @@ export function CookieConsent({children}:{children:ReactNode}){
  }
  return <ConsentContext.Provider value={{externalMedia:ready&&decision?.externalMedia===true,openSettings}}>
   <div inert={open} className={open?styles.blurred:undefined} data-consent-platform="" data-consent-ready={ready}>{children}</div>
-  {!open&&<div className={styles.settings}><button type="button" onClick={openSettings}>Cookie Settings</button><span role="status" className={styles.srOnly}>{notice}</span></div>}
+  {!open&&<div className={styles.settings}><button type="button" onClick={openSettings}>Cookie Settings</button><span aria-live="polite" className={styles.srOnly}>{notice}</span></div>}
   {open&&<div className={styles.overlay}>
    <div ref={dialog} className={styles.dialog} data-ready={ready} role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-description" tabIndex={-1} onKeyDown={event=>{
     if(event.key==='Escape'){event.preventDefault();event.stopPropagation()}
