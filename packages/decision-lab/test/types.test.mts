@@ -64,3 +64,18 @@ evaluateBorrowSellScenario({...scenario,dataMode:'VERIFIED_OBSERVATION'});
 evaluateBorrowSellScenario({...scenario,minimumEndingEquity:undefined});
 // @ts-expect-error Prices must be exact financial decimal strings.
 evaluateBorrowSellScenario({...scenario,terminalPrices:[{assetId:'manual:token',price:1000}]});
+
+// Portfolio primitives retain exact internal fractions and readonly inputs/results.
+import {sampleMoments,squareRootBracket,portfolioCovarianceRisk,historicalTailRisk,exposureConcentration} from '../index.mjs';
+const sample=sampleMoments(['1','2'] as const);
+const varianceRoot=squareRootBracket(sample.sampleVariance!);
+const portfolioRisk=portfolioCovarianceRisk(['1'] as const,[['0.04']] as const);
+const tail=historicalTailRisk(['0','1'] as const,'0.5',1);
+const concentration=exposureConcentration(['1'] as const,'NONNEGATIVE_SUM_ONE');
+void [varianceRoot,portfolioRisk,tail,concentration];
+// @ts-expect-error Binary numeric observations are not financial inputs.
+sampleMoments([0.1]);
+// @ts-expect-error Results are immutable.
+portfolioRisk.componentVariance.push(sample.arithmeticMean);
+// @ts-expect-error Concentration cannot silently infer a normalization.
+exposureConcentration(['1']);

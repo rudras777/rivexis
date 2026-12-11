@@ -186,3 +186,7 @@ Phase7 remains PARTIAL. An isolated one-asset/no-existing-debt worksheet and can
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
+
+## Portfolio numerical foundation - 7 December 2026
+
+Phase8 remains PARTIAL: local exact numerical primitives and32 independent synthetic vectors only; see PORTFOLIO_MATH_20261207.md. No UI, data ingestion, history, live adapter or activation. Comparison candidate remains separately ready/inactive pending production approval. Existing active manual routes remain preserved. Additional INR0.

@@ -14,3 +14,5 @@ import '../../../packages/decision-lab/test/pretrade-evidence.test.mjs';
 import '../../../packages/decision-lab/test/cash-goal-planning.test.mjs';
 import '../../../packages/decision-lab/test/cash-goal-reference.test.mjs';
 import '../../../packages/decision-lab/test/borrow-sell-workbench.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-math.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-reference.test.mjs';
