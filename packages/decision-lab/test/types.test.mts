@@ -126,3 +126,10 @@ evaluatePortfolioResearch({...researchInput,benchmarkAssetId:true});
 evaluatePortfolioResearch({...researchInput,weights:[{assetId:'manual:token',weight:1}]});
 // @ts-expect-error Research output cannot be silently mutated.
 researchResult.portfolioReturns.push(sample.arithmeticMean);
+
+import {createPortfolioEvidence} from '../index.mjs';
+const portfolioReport=await createPortfolioEvidence(portfolioInput,{generatedAt:'2026-01-02T00:00:00Z'});
+// @ts-expect-error Evidence owns an immutable request, including nested input arrays.
+if(portfolioReport.request.modelId==='manual-portfolio-impact')portfolioReport.request.currentState.assets.push({id:'manual:x',quantity:'1',price:'1',decimals:18});
+// @ts-expect-error Evidence cannot bind a filename instead of owned bytes.
+createPortfolioEvidence(researchInput,{generatedAt:'2026-01-03T00:00:00Z',returnFile:{bytes:'private.csv',options:csvOptions}});
