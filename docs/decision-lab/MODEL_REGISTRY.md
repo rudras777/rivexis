@@ -54,3 +54,8 @@ manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel
 
 ## Periodic research estimator candidate — 12 December2026
 manual-portfolio-research@0.1.0: explicitly hypothetical constant-weight/costless-rebalance aligned returns with cash, periodic Sharpe/Sortino, benchmark beta/alpha/tracking error/information ratio, covariance parity, positive-wealth drawdown, signed empirical tails and concentration. Eleven focused cases plus32 independent Fraction scenarios. No annualization, actual performance, UI or activation; PARTIAL/inactive. PORTFOLIO_RESEARCH_20261212.md defines methods, limits and worker requirement. INR0 additional paidservices.
+
+
+## Portfolio workflow and evidence candidate —12December2026
+
+The isolated `/decision-lab/portfolio` workflow integrates the two manual portfolio models through one cancellable bounded local module Worker. `createPortfolioEvidence` binds immutable normalized economics and optional verified-matching local file receipts; six adapter tests. JSON export is unencrypted, not source attestation or a signed report. The three-case compiled existing Worker acceptance and69 three-engine portfolio checks pass. Not deployed/active. PORTFOLIO_WORKFLOW_20261212.md records scope, failures, validation, source limits and protected rollback. Existing original routes/auth/protocol math remain unchanged.
