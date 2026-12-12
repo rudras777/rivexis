@@ -14,6 +14,7 @@ import {APPEARANCE_BOOTSTRAP} from "@/lib/appearance-bootstrap";
 import {GeistSans} from "geist/font/sans";
 import {Providers} from "@/components/Providers";
 import {ServiceAvailability} from "@/components/ServiceAvailability";
+import {CookieConsent} from "@/components/CookieConsent";
 
 // Keep the last working public hostname canonical until the new domain is live and enabled at build time.
 const configuredCanonical=process.env.NEXT_PUBLIC_RIVEXIS_PUBLIC_WEB_URL;
@@ -41,5 +42,5 @@ export const metadata:Metadata={
 
 export default function RootLayout({children}:{children:React.ReactNode}){
   const buildSha=process.env.NEXT_PUBLIC_RIVEXIS_BUILD_SHA||"local";
-  return <html lang="en" suppressHydrationWarning data-theme="dark" className={GeistSans.variable}><head><script dangerouslySetInnerHTML={{__html:APPEARANCE_BOOTSTRAP}}/><meta name="rivexis-build" content={buildSha}/></head><body><Providers><ServiceAvailability/>{children}</Providers></body></html>;
+  return <html lang="en" suppressHydrationWarning data-theme="dark" className={GeistSans.variable}><head><script dangerouslySetInnerHTML={{__html:APPEARANCE_BOOTSTRAP}}/><meta name="rivexis-build" content={buildSha}/></head><body><CookieConsent><Providers><ServiceAvailability/>{children}</Providers></CookieConsent></body></html>;
 }
