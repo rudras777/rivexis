@@ -15,3 +15,4 @@ export * from './aligned-returns.mjs';
 export * from './return-csv.mjs';
 export * from './return-file.mjs';
 export * from './return-example.mjs';
+export * from './portfolio-impact.mjs';
