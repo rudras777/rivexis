@@ -149,3 +149,12 @@ evaluateLpYield({...lpYieldInput,dataMode:'VERIFIED_OBSERVATION'});
 evaluateLpYield({...lpYieldInput,costs:[{id:'fee',amount:1}]});
 // @ts-expect-error No caller mutation of frozen reward evidence.
 lpYieldResult.reward.unlockedQuantity=lpYieldResult.reward.totalQuantity;
+import {evaluateRateYield,type RateYieldInput} from '../index.mjs';
+const rateYieldInput:RateYieldInput={schemaVersion:'1',modelId:'manual-rate-yield',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',horizonAt:'2027-01-01T00:00:00Z',principalValuation:'FLAT_BASE_CURRENCY',rewardDenomination:'BASE_CURRENCY',initialCapital:'1000',rate:{convention:'SIMPLE_ACT_365F',annualRate:'0.1',reinvestment:'NONE'},unlockedFraction:'1',costs:[]};
+const rateYieldResult=evaluateRateYield(rateYieldInput);
+// @ts-expect-error Nominal APR and effective APY are separate input contracts.
+evaluateRateYield({...rateYieldInput,rate:{convention:'SIMPLE_ACT_365F',annualRate:'0.1',annualYield:'0.1',reinvestment:'NONE'}});
+// @ts-expect-error Compounding cannot claim earnings remain unreinvested.
+evaluateRateYield({...rateYieldInput,rate:{convention:'EFFECTIVE_APY_WHOLE_YEARS',annualYield:'0.1',reinvestment:'NONE'}});
+// @ts-expect-error Rate evidence is deeply readonly.
+rateYieldResult.rates.reinvestment=false;
