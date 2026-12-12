@@ -64,3 +64,8 @@ manual-orderbook-exit@0.1.0 consumes bounded explicit descending depth with exac
 ## LP net-yield kernel evidence —12December2026
 
 manual-lp-yield@0.1.0: exact equal-value50/50 constant-product versus HOLD, rigorous root bounds, gross fees, separately marked unlocked rewards and uniquely identified known/unknown costs. Eight focused tests plus32 independent terminal-inventory Fraction scenarios, private readonly SDK types. PARTIAL/inactive; no UI, market data or completed rate/yield engine. LP_YIELD_20261212.md records methods, source, exclusions, INR0 incremental services and protected rollback.
+
+
+## Manual rate-yield evidence —12December2026
+
+manual-rate-yield@0.1.0: flat-base-principal same-currency simple ACT365F APR, nominal discrete complete periods, whole-ACT365F-year APY or explicit period products; explicit reinvestment/unlocks and uniquely identified known/unknown expenses. Twelve focused cases plus32 independent Fraction scenarios, strict private SDK types. PARTIAL/inactive, no UI, actual rate, token/debt valuation or complete yield capability. YIELD_RATES_20261212.md records methods, numeric/domain limits, INR0 and protected rollback.

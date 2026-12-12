@@ -227,3 +227,8 @@ Partial manual ModuleD building blocks only: supplied orderbook depth/VWAP/resid
 ## LP net-yield kernel evidence —12December2026
 
 Partial P10/ModuleG: manual50/50 LP/HOLD/net-value kernel implemented with exact root bounds, unlocked reward accounting and unknown-cost unavailability.358 package/722 combined financial checks including32 independent inventory-derived Fraction vectors pass on this branch. No UI/rate/APR/APY/debt/solver/journal activation. PR169 exit kernels and separate PR170 portfolio workflow are also development candidates, not deployed; production44e3d43 remains unchanged. Full mandate staysPARTIAL.
+
+
+## Manual rate-yield evidence —12December2026
+
+Partial P10/ModuleG rate engine now implemented: four exclusive explicit manual conventions, exact time/period arithmetic, gross/available/locked/net components, unknown-cost unavailability and signed losses.371 package/735 financial checks with32 new independent Fraction vectors pass on this branch. Fractional-year APY, token/debt price scenarios, variable-rate solvers, yield UI/journal remain incomplete. No provider, deployment, monitoring, email, wallet or added paid service. Full mandate remainsPARTIAL.
