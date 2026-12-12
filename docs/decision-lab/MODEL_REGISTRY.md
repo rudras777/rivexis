@@ -74,3 +74,8 @@ manual-rate-yield@0.1.0: flat-base-principal same-currency simple ACT365F APR, n
 ## Manual net-exit evidence —12December2026
 
 manual-exit-costs@0.1.0: conditional single-asset exit with explicit locks/depth/fill/reference, percentage and unique fixed fees, separate base debt payoff, cash shortfall and exact shared-state equity reconciliation. Eleven focused cases plus32 independent Fraction ledgers, strict SDK types. PARTIAL/inactive; no UI or executable quote/protocol validation. EXIT_COSTS_20261212.md records source/scope/units/precision/exclusions, INR0 and protected rollback.
+
+
+## Extended manual evidence —12December2026
+
+Extended evidence adapter: strict immutable dispatch over five new manual exit/yield models, normalized economic input identity, local SHA256, raw replay request/exact results and generation-time exclusion. Six focused tests/negative SDK contracts;389package/753financial checks pass on this branch. No signature/source attestation/result import/UI/activation. EXTENDED_EVIDENCE_20261212.md records limits, source/privacy, INR0 and rollback.

@@ -167,3 +167,9 @@ evaluateExitCosts({...exitCostsInput,venueFeeFraction:0});
 evaluateExitCosts({...exitCostsInput,debtUnit:'TOKEN'});
 // @ts-expect-error A hypothetical conditional state cannot be overwritten.
 if(exitCostsResult.conditionalState)exitCostsResult.conditionalState.cash=ONE;
+import {createExtendedEvidence,evaluateExtendedManual} from '../index.mjs';
+const extendedReport=await createExtendedEvidence(exitCostsInput,{generatedAt:'2026-01-02T00:00:00Z'});
+// @ts-expect-error Replay inputs are owned and immutable, including nested expense arrays.
+if(extendedReport.request.modelId==='manual-exit-costs')extendedReport.request.costs.push({id:'fake',amount:'1'});
+// @ts-expect-error Legacy live/portfolio models are outside this strict extended dispatcher.
+evaluateExtendedManual({...exitCostsInput,modelId:'manual-portfolio-impact'});
