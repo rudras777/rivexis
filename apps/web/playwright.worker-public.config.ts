@@ -1,4 +1,5 @@
 import base from './playwright.config';
+import {returningVisitorConsent} from './e2e/consent-state';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
@@ -13,7 +14,7 @@ export default {...base,
   workers:1,retries:0,
   outputDir:'test-results/worker-public',
   reporter:[['list'],['json',{outputFile:'test-results/worker-public-results.json'}]],
-  use:{...base.use,baseURL:'http://127.0.0.1:3016'},
+  use:{...base.use,baseURL:'http://127.0.0.1:3016',storageState:returningVisitorConsent('http://127.0.0.1:3016')},
   webServer:{
     command:'npm exec -- wrangler dev --config dist/server/wrangler.json --local --ip 127.0.0.1 --port 3016 --inspector-port 0 --var RIVEXIS_E2E_BLOCK_EXTERNAL_UPSTREAM:1 --show-interactive-dev-session=false --log-level error',
     cwd:fileURLToPath(new URL('.',import.meta.url)),
