@@ -46,3 +46,7 @@ Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are dep
 ## Manual supplied-return alignment candidate - 7 December 2026
 
 manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel with explicit intersection/exact matching, dropped/gap coverage, exact common-sample covariance and canonical source-bound evidence. ALIGNED_RETURNS_20261207.md defines limits. PARTIAL/inactive: no CSV, actual portfolio performance, benchmark, source verification, annualization or live adapter. Earlier registry counts and sole-active statements are dated history; existing active manual state/Pre-Trade/Reverse Risk remain preserved.
+
+## Manual portfolio-impact candidate — 12 December 2026
+
+`manual-portfolio-impact@0.1.0`: unchanged shared state/sequence accounting plus simultaneous same-token asset/debt shocks. Exact holdings, cash, liabilities, signed positive-equity weights, gross/net invested exposure and explicit two-sided turnover. Eight boundary/invariant cases and64 independent Fraction scenarios; private types. PARTIAL/inactive, no UI, benchmark, actual performance or protocol eligibility. Method, limits, cost and rollback: PORTFOLIO_IMPACT_20261212.md. Earlier sole-active/pending-comparison statements are historical: manual state, Pre-Trade, Reverse Risk and comparison are active; the separately authorized cookie release is active at44e3d43. This candidate does not alter those releases.

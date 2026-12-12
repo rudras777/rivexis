@@ -21,3 +21,6 @@ import '../../../packages/decision-lab/test/alignment-reference.test.mjs';
 import '../../../packages/decision-lab/test/return-csv.test.mjs';
 import '../../../packages/decision-lab/test/return-csv-reference.test.mjs';
 import '../../../packages/decision-lab/test/return-file.test.mjs';
+
+import '../../../packages/decision-lab/test/portfolio-impact.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-impact-reference.test.mjs';

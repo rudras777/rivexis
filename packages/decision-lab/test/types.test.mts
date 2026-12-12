@@ -106,3 +106,13 @@ import {parseReturnCsvBytes,createReturnFileEvidence} from '../index.mjs';
 void createReturnFileEvidence;void parseReturnCsvBytes;
 // @ts-expect-error A filename is not supplied bytes and cannot trigger a file read.
 parseReturnCsvBytes('data.csv',csvOptions);
+
+import {evaluatePortfolioImpact,type PortfolioImpactInput} from '../index.mjs';
+const portfolioInput:PortfolioImpactInput={schemaVersion:'1',modelId:'manual-portfolio-impact',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',currentState:{schemaVersion:'1',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',cash:'0',assets:[],liabilities:[]},actions:[],shocks:[]};
+const portfolioImpact=evaluatePortfolioImpact(portfolioInput);
+// @ts-expect-error No caller-selected verified observation.
+evaluatePortfolioImpact({...portfolioInput,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Economic shock fractions are exact strings.
+evaluatePortfolioImpact({...portfolioInput,shocks:[{assetId:'manual:token',fraction:0.1}]});
+// @ts-expect-error Results and weights cannot be mutated.
+portfolioImpact.proposed!.weights.push({});
