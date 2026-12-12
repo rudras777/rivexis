@@ -222,3 +222,8 @@ Return-file candidate local acceptance: full291three-engine cases PASS;40WebKit 
 ## Exit-liquidity implementation evidence —12December2026
 
 Partial manual ModuleD building blocks only: supplied orderbook depth/VWAP/residual and generic constant-product output/explicit fee/reserve invariant. Eight focused cases plus64 independent exact Fraction scenarios pass; SDK contracts fail closed. No production activation, UI, full exit costs, locked inventory, debt settlement, provider, transaction or new expense. Remaining ModuleD requirements stay open; see EXIT_LIQUIDITY_20261212.md.
+
+
+## LP net-yield kernel evidence —12December2026
+
+Partial P10/ModuleG: manual50/50 LP/HOLD/net-value kernel implemented with exact root bounds, unlocked reward accounting and unknown-cost unavailability.358 package/722 combined financial checks including32 independent inventory-derived Fraction vectors pass on this branch. No UI/rate/APR/APY/debt/solver/journal activation. PR169 exit kernels and separate PR170 portfolio workflow are also development candidates, not deployed; production44e3d43 remains unchanged. Full mandate staysPARTIAL.

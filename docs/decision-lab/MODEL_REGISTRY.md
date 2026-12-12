@@ -59,3 +59,8 @@ manual-portfolio-research@0.1.0: explicitly hypothetical constant-weight/costles
 ## Exit-liquidity kernel candidates —12December2026
 
 manual-orderbook-exit@0.1.0 consumes bounded explicit descending depth with exact partial fills/VWAP; manual-constant-product-exit@0.1.0 computes a generic continuous input-fee AMM with exact reserve reconciliation. Caller-time freshness is not source verification. Eight focused cases plus64 independent Fraction vectors and strict private types. PARTIAL/inactive, no UI, executable quote or full exit-cost analysis. EXIT_LIQUIDITY_20261212.md records equations, official-document research, source/precision limits, cost and protected rollback.
+
+
+## LP net-yield kernel evidence —12December2026
+
+manual-lp-yield@0.1.0: exact equal-value50/50 constant-product versus HOLD, rigorous root bounds, gross fees, separately marked unlocked rewards and uniquely identified known/unknown costs. Eight focused tests plus32 independent terminal-inventory Fraction scenarios, private readonly SDK types. PARTIAL/inactive; no UI, market data or completed rate/yield engine. LP_YIELD_20261212.md records methods, source, exclusions, INR0 incremental services and protected rollback.
