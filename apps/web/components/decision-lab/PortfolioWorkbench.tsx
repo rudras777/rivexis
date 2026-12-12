@@ -120,7 +120,7 @@ export function PortfolioWorkbench(){
  }
  function calculate(event:FormEvent<HTMLFormElement>){
   event.preventDefault();invalidate();
-  try{const request=mode==='ACCOUNTING'?impactRequest():researchRequest();const captured=revision.current;run('CALCULATE',{request},payload=>{const result=JSON.parse(payload) as WireResult;if(result.modelId!==request.modelId||!result.financialMetrics||typeof result.financialMetrics!=='object')throw new Error('Invalid worker result');setAnalysis({request,result});setNotice('Local calculation complete. Manual assumptions and exclusions remain visible.');requestAnimationFrame(()=>{if(revision.current===captured){resultHeading.current?.focus({preventScroll:true});resultHeading.current?.scrollIntoView({block:'nearest',behavior:'instant'});}});});}
+  try{const request=mode==='ACCOUNTING'?impactRequest():researchRequest();const submitter=(event.nativeEvent as SubmitEvent).submitter;run('CALCULATE',{request},payload=>{const result=JSON.parse(payload) as WireResult;if(result.modelId!==request.modelId||!result.financialMetrics||typeof result.financialMetrics!=='object')throw new Error('Invalid worker result');setAnalysis({request,result});setNotice('Local calculation complete. Manual assumptions and exclusions remain visible.');if(submitter&&document.activeElement===submitter)resultHeading.current?.focus({preventScroll:true});});}
   catch(cause){setError(cause instanceof Error?cause.message:'The local calculation is unavailable.');}
  }
  function exportEvidence(){
