@@ -133,3 +133,51 @@ const portfolioReport=await createPortfolioEvidence(portfolioInput,{generatedAt:
 if(portfolioReport.request.modelId==='manual-portfolio-impact')portfolioReport.request.currentState.assets.push({id:'manual:x',quantity:'1',price:'1',decimals:18});
 // @ts-expect-error Evidence cannot bind a filename instead of owned bytes.
 createPortfolioEvidence(researchInput,{generatedAt:'2026-01-03T00:00:00Z',returnFile:{bytes:'private.csv',options:csvOptions}});
+
+import {evaluateOrderbookExit,evaluateConstantProductExit,type OrderbookExitInput,type ConstantProductExitInput} from '../index.mjs';
+const exitContext={schemaVersion:'1',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',sourceLabel:'Manual test',sourceAsOf:'2026-01-01T00:00:00Z',maximumAgeSeconds:60} as const;
+const orderbookInput:OrderbookExitInput={...exitContext,modelId:'manual-orderbook-exit',assetId:'manual:a',requestedQuantity:'1',bids:[]};
+const orderbookResult=evaluateOrderbookExit(orderbookInput);
+// @ts-expect-error A hypothetical model cannot be classified live by the caller.
+evaluateOrderbookExit({...orderbookInput,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Fills are deeply readonly.
+orderbookResult.fills.push({});
+const poolInput:ConstantProductExitInput={...exitContext,modelId:'manual-constant-product-exit',inputAssetId:'manual:a',outputAssetId:'manual:b',reserveIn:'100',reserveOut:'100',inputQuantity:'1',feeFraction:'0'};
+const poolResult=evaluateConstantProductExit(poolInput);
+// @ts-expect-error Monetary inputs must remain explicit decimal strings.
+evaluateConstantProductExit({...poolInput,inputQuantity:1});
+// @ts-expect-error The returned reserve evidence cannot be overwritten.
+poolResult.reserves.after.input=poolResult.reserves.before.input;
+import {evaluateLpYield,type LpYieldInput} from '../index.mjs';
+const lpYieldInput:LpYieldInput={schemaVersion:'1',modelId:'manual-lp-yield',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',horizonAt:'2027-01-01T00:00:00Z',assetA:{assetId:'manual:a',quantity:'1',initialPrice:'100',terminalPrice:'100'},assetB:{assetId:'manual:b',quantity:'1',initialPrice:'100',terminalPrice:'100'},feeIncome:'0',reward:{assetId:'manual:c',quantity:'0',unlockedQuantity:'0',terminalPrice:'1'},costs:[{id:'known_unknown',amount:null}]};
+const lpYieldResult=evaluateLpYield(lpYieldInput);
+// @ts-expect-error Hypothetical pool accounting cannot be recast as verified data.
+evaluateLpYield({...lpYieldInput,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Costs preserve decimal strings and explicit unknowns, never Numbers.
+evaluateLpYield({...lpYieldInput,costs:[{id:'fee',amount:1}]});
+// @ts-expect-error No caller mutation of frozen reward evidence.
+lpYieldResult.reward.unlockedQuantity=lpYieldResult.reward.totalQuantity;
+import {evaluateRateYield,type RateYieldInput} from '../index.mjs';
+const rateYieldInput:RateYieldInput={schemaVersion:'1',modelId:'manual-rate-yield',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',horizonAt:'2027-01-01T00:00:00Z',principalValuation:'FLAT_BASE_CURRENCY',rewardDenomination:'BASE_CURRENCY',initialCapital:'1000',rate:{convention:'SIMPLE_ACT_365F',annualRate:'0.1',reinvestment:'NONE'},unlockedFraction:'1',costs:[]};
+const rateYieldResult=evaluateRateYield(rateYieldInput);
+// @ts-expect-error Nominal APR and effective APY are separate input contracts.
+evaluateRateYield({...rateYieldInput,rate:{convention:'SIMPLE_ACT_365F',annualRate:'0.1',annualYield:'0.1',reinvestment:'NONE'}});
+// @ts-expect-error Compounding cannot claim earnings remain unreinvested.
+evaluateRateYield({...rateYieldInput,rate:{convention:'EFFECTIVE_APY_WHOLE_YEARS',annualYield:'0.1',reinvestment:'NONE'}});
+// @ts-expect-error Rate evidence is deeply readonly.
+rateYieldResult.rates.reinvestment=false;
+import {evaluateExitCosts,type ExitCostsInput} from '../index.mjs';
+const exitCostsInput:ExitCostsInput={schemaVersion:'1',modelId:'manual-exit-costs',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',assetId:'manual:a',quantityDecimals:18,heldQuantity:'1',lockedQuantity:'0',requestedQuantity:'1',referencePrice:'100',assumedFillPrice:'100',visibleLiquidityQuantity:null,availableCash:'0',venueFeeFraction:null,costs:[],debtUnit:'BASE_CURRENCY',debtOutstanding:'0',debtSettlement:null};
+const exitCostsResult=evaluateExitCosts(exitCostsInput);
+// @ts-expect-error An explicitly unknown cost or decimal string cannot be a Number.
+evaluateExitCosts({...exitCostsInput,venueFeeFraction:0});
+// @ts-expect-error This model does not settle token-denominated debt.
+evaluateExitCosts({...exitCostsInput,debtUnit:'TOKEN'});
+// @ts-expect-error A hypothetical conditional state cannot be overwritten.
+if(exitCostsResult.conditionalState)exitCostsResult.conditionalState.cash=ONE;
+import {createExtendedEvidence,evaluateExtendedManual} from '../index.mjs';
+const extendedReport=await createExtendedEvidence(exitCostsInput,{generatedAt:'2026-01-02T00:00:00Z'});
+// @ts-expect-error Replay inputs are owned and immutable, including nested expense arrays.
+if(extendedReport.request.modelId==='manual-exit-costs')extendedReport.request.costs.push({id:'fake',amount:'1'});
+// @ts-expect-error Legacy live/portfolio models are outside this strict extended dispatcher.
+evaluateExtendedManual({...exitCostsInput,modelId:'manual-portfolio-impact'});

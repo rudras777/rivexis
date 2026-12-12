@@ -29,3 +29,13 @@ import '../../../packages/decision-lab/test/portfolio-research.test.mjs';
 import '../../../packages/decision-lab/test/portfolio-research-reference.test.mjs';
 
 import '../../../packages/decision-lab/test/portfolio-evidence.test.mjs';
+
+import '../../../packages/decision-lab/test/exit-liquidity.test.mjs';
+import '../../../packages/decision-lab/test/exit-liquidity-reference.test.mjs';
+import '../../../packages/decision-lab/test/lp-yield.test.mjs';
+import '../../../packages/decision-lab/test/lp-yield-reference.test.mjs';
+import '../../../packages/decision-lab/test/yield-rates.test.mjs';
+import '../../../packages/decision-lab/test/yield-rates-reference.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs-reference.test.mjs';
+import '../../../packages/decision-lab/test/extended-evidence.test.mjs';

@@ -18,3 +18,9 @@ export * from './return-example.mjs';
 export * from './portfolio-impact.mjs';
 export * from './portfolio-research.mjs';
 export * from './portfolio-evidence.mjs';
+
+export * from './exit-liquidity.mjs';
+export * from './lp-yield.mjs';
+export * from './yield-rates.mjs';
+export * from './exit-costs.mjs';
+export * from './extended-evidence.mjs';

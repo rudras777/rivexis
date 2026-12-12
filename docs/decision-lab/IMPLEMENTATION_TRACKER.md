@@ -217,3 +217,28 @@ Return-file candidate local acceptance: full291three-engine cases PASS;40WebKit 
 12 December2026: additive manual holdings/action/stress model implemented and328package tests passed;64 independent new Fraction vectors. Full Phase08 remains PARTIAL; benchmark, portfolio UI, allocation, hedge and look-through remain outstanding. No new live API/provider/database/monitor/email/wallet or paid-service activation. Existing cookie release44e3d43 remains active and preserved.
 
 12 December2026 — Periodic research estimator implemented privately: aligned constant-weight/cash means, sample covariance parity, periodic ratios/benchmark, gap-aware wealth/drawdown and empirical tails; no actual-performance claim. P08 still PARTIAL, UI/worker/activation outstanding; no original product/provider/account changes or spending.
+
+
+## Exit-liquidity implementation evidence —12December2026
+
+Partial manual ModuleD building blocks only: supplied orderbook depth/VWAP/residual and generic constant-product output/explicit fee/reserve invariant. Eight focused cases plus64 independent exact Fraction scenarios pass; SDK contracts fail closed. No production activation, UI, full exit costs, locked inventory, debt settlement, provider, transaction or new expense. Remaining ModuleD requirements stay open; see EXIT_LIQUIDITY_20261212.md.
+
+
+## LP net-yield kernel evidence —12December2026
+
+Partial P10/ModuleG: manual50/50 LP/HOLD/net-value kernel implemented with exact root bounds, unlocked reward accounting and unknown-cost unavailability.358 package/722 combined financial checks including32 independent inventory-derived Fraction vectors pass on this branch. No UI/rate/APR/APY/debt/solver/journal activation. PR169 exit kernels and separate PR170 portfolio workflow are also development candidates, not deployed; production44e3d43 remains unchanged. Full mandate staysPARTIAL.
+
+
+## Manual rate-yield evidence —12December2026
+
+Partial P10/ModuleG rate engine now implemented: four exclusive explicit manual conventions, exact time/period arithmetic, gross/available/locked/net components, unknown-cost unavailability and signed losses.371 package/735 financial checks with32 new independent Fraction vectors pass on this branch. Fractional-year APY, token/debt price scenarios, variable-rate solvers, yield UI/journal remain incomplete. No provider, deployment, monitoring, email, wallet or added paid service. Full mandate remainsPARTIAL.
+
+
+## Manual net-exit evidence —12December2026
+
+Partial ModuleD now includes manual net-exit cost/principal/funding/residual accounting with exact shared state/snapshot reconciliation.383 package/747 financial checks including32 new independent Fraction ledgers pass. No existing financial kernel change or application state application. Exit UI, protocol snapshots/unwind, journal/import/export remain incomplete; source model only, no deployment/spending/provider/email/wallet action.
+
+
+## Extended manual evidence —12December2026
+
+Partial P10/P11 building block: immutable replay/evidence adapter over the five new manual exit/yield models, distinct from portfolio evidence. Six focused tests,389package/753finance checks pass. Fingerprint binds inputs, not source/result attestation. Worker-backed Exit/Yield UI, validated import, opt-in device journal/revisions, outcome review and invalidation remain incomplete. No provider/storage/DB/monitor/email/wallet/deployment or new expense.
