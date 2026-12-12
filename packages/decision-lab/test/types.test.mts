@@ -140,3 +140,12 @@ const poolResult=evaluateConstantProductExit(poolInput);
 evaluateConstantProductExit({...poolInput,inputQuantity:1});
 // @ts-expect-error The returned reserve evidence cannot be overwritten.
 poolResult.reserves.after.input=poolResult.reserves.before.input;
+import {evaluateLpYield,type LpYieldInput} from '../index.mjs';
+const lpYieldInput:LpYieldInput={schemaVersion:'1',modelId:'manual-lp-yield',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',horizonAt:'2027-01-01T00:00:00Z',assetA:{assetId:'manual:a',quantity:'1',initialPrice:'100',terminalPrice:'100'},assetB:{assetId:'manual:b',quantity:'1',initialPrice:'100',terminalPrice:'100'},feeIncome:'0',reward:{assetId:'manual:c',quantity:'0',unlockedQuantity:'0',terminalPrice:'1'},costs:[{id:'known_unknown',amount:null}]};
+const lpYieldResult=evaluateLpYield(lpYieldInput);
+// @ts-expect-error Hypothetical pool accounting cannot be recast as verified data.
+evaluateLpYield({...lpYieldInput,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Costs preserve decimal strings and explicit unknowns, never Numbers.
+evaluateLpYield({...lpYieldInput,costs:[{id:'fee',amount:1}]});
+// @ts-expect-error No caller mutation of frozen reward evidence.
+lpYieldResult.reward.unlockedQuantity=lpYieldResult.reward.totalQuantity;
