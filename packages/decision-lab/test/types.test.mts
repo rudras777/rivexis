@@ -126,3 +126,17 @@ evaluatePortfolioResearch({...researchInput,benchmarkAssetId:true});
 evaluatePortfolioResearch({...researchInput,weights:[{assetId:'manual:token',weight:1}]});
 // @ts-expect-error Research output cannot be silently mutated.
 researchResult.portfolioReturns.push(sample.arithmeticMean);
+import {evaluateOrderbookExit,evaluateConstantProductExit,type OrderbookExitInput,type ConstantProductExitInput} from '../index.mjs';
+const exitContext={schemaVersion:'1',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',sourceLabel:'Manual test',sourceAsOf:'2026-01-01T00:00:00Z',maximumAgeSeconds:60} as const;
+const orderbookInput:OrderbookExitInput={...exitContext,modelId:'manual-orderbook-exit',assetId:'manual:a',requestedQuantity:'1',bids:[]};
+const orderbookResult=evaluateOrderbookExit(orderbookInput);
+// @ts-expect-error A hypothetical model cannot be classified live by the caller.
+evaluateOrderbookExit({...orderbookInput,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error Fills are deeply readonly.
+orderbookResult.fills.push({});
+const poolInput:ConstantProductExitInput={...exitContext,modelId:'manual-constant-product-exit',inputAssetId:'manual:a',outputAssetId:'manual:b',reserveIn:'100',reserveOut:'100',inputQuantity:'1',feeFraction:'0'};
+const poolResult=evaluateConstantProductExit(poolInput);
+// @ts-expect-error Monetary inputs must remain explicit decimal strings.
+evaluateConstantProductExit({...poolInput,inputQuantity:1});
+// @ts-expect-error The returned reserve evidence cannot be overwritten.
+poolResult.reserves.after.input=poolResult.reserves.before.input;
