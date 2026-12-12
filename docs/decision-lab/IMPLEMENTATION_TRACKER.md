@@ -232,3 +232,8 @@ Partial P10/ModuleG: manual50/50 LP/HOLD/net-value kernel implemented with exact
 ## Manual rate-yield evidence —12December2026
 
 Partial P10/ModuleG rate engine now implemented: four exclusive explicit manual conventions, exact time/period arithmetic, gross/available/locked/net components, unknown-cost unavailability and signed losses.371 package/735 financial checks with32 new independent Fraction vectors pass on this branch. Fractional-year APY, token/debt price scenarios, variable-rate solvers, yield UI/journal remain incomplete. No provider, deployment, monitoring, email, wallet or added paid service. Full mandate remainsPARTIAL.
+
+
+## Manual net-exit evidence —12December2026
+
+Partial ModuleD now includes manual net-exit cost/principal/funding/residual accounting with exact shared state/snapshot reconciliation.383 package/747 financial checks including32 new independent Fraction ledgers pass. No existing financial kernel change or application state application. Exit UI, protocol snapshots/unwind, journal/import/export remain incomplete; source model only, no deployment/spending/provider/email/wallet action.
