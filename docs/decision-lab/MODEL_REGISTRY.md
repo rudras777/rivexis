@@ -69,3 +69,8 @@ manual-lp-yield@0.1.0: exact equal-value50/50 constant-product versus HOLD, rigo
 ## Manual rate-yield evidence —12December2026
 
 manual-rate-yield@0.1.0: flat-base-principal same-currency simple ACT365F APR, nominal discrete complete periods, whole-ACT365F-year APY or explicit period products; explicit reinvestment/unlocks and uniquely identified known/unknown expenses. Twelve focused cases plus32 independent Fraction scenarios, strict private SDK types. PARTIAL/inactive, no UI, actual rate, token/debt valuation or complete yield capability. YIELD_RATES_20261212.md records methods, numeric/domain limits, INR0 and protected rollback.
+
+
+## Manual net-exit evidence —12December2026
+
+manual-exit-costs@0.1.0: conditional single-asset exit with explicit locks/depth/fill/reference, percentage and unique fixed fees, separate base debt payoff, cash shortfall and exact shared-state equity reconciliation. Eleven focused cases plus32 independent Fraction ledgers, strict SDK types. PARTIAL/inactive; no UI or executable quote/protocol validation. EXIT_COSTS_20261212.md records source/scope/units/precision/exclusions, INR0 and protected rollback.

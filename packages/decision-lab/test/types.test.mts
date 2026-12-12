@@ -158,3 +158,12 @@ evaluateRateYield({...rateYieldInput,rate:{convention:'SIMPLE_ACT_365F',annualRa
 evaluateRateYield({...rateYieldInput,rate:{convention:'EFFECTIVE_APY_WHOLE_YEARS',annualYield:'0.1',reinvestment:'NONE'}});
 // @ts-expect-error Rate evidence is deeply readonly.
 rateYieldResult.rates.reinvestment=false;
+import {evaluateExitCosts,type ExitCostsInput} from '../index.mjs';
+const exitCostsInput:ExitCostsInput={schemaVersion:'1',modelId:'manual-exit-costs',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-01T00:00:00Z',assetId:'manual:a',quantityDecimals:18,heldQuantity:'1',lockedQuantity:'0',requestedQuantity:'1',referencePrice:'100',assumedFillPrice:'100',visibleLiquidityQuantity:null,availableCash:'0',venueFeeFraction:null,costs:[],debtUnit:'BASE_CURRENCY',debtOutstanding:'0',debtSettlement:null};
+const exitCostsResult=evaluateExitCosts(exitCostsInput);
+// @ts-expect-error An explicitly unknown cost or decimal string cannot be a Number.
+evaluateExitCosts({...exitCostsInput,venueFeeFraction:0});
+// @ts-expect-error This model does not settle token-denominated debt.
+evaluateExitCosts({...exitCostsInput,debtUnit:'TOKEN'});
+// @ts-expect-error A hypothetical conditional state cannot be overwritten.
+if(exitCostsResult.conditionalState)exitCostsResult.conditionalState.cash=ONE;

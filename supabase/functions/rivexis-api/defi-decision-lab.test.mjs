@@ -33,3 +33,5 @@ import '../../../packages/decision-lab/test/lp-yield.test.mjs';
 import '../../../packages/decision-lab/test/lp-yield-reference.test.mjs';
 import '../../../packages/decision-lab/test/yield-rates.test.mjs';
 import '../../../packages/decision-lab/test/yield-rates-reference.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs-reference.test.mjs';
