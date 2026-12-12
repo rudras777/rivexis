@@ -12,3 +12,5 @@
 .resultGrid>*{min-width:0}.metricTable td{overflow-wrap:anywhere}.metricTable th small{display:block;white-space:normal;overflow-wrap:anywhere}.results details{min-width:0}.resultGrid h3{font-weight:500;font-size:17px}.workerStatus{min-height:24px}.note{max-width:800px}
 @media(max-width:900px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.inputs,.resultGrid{grid-template-columns:1fr}.mode{gap:20px}.row{padding-block:20px}.results{margin-top:32px}.tableWrap table{min-width:400px}}
+
+.workbench label,.detailsCopy{overflow-wrap:anywhere}.detailsCopy,.context,.workbench caption{font-size:14px;line-height:1.7;color:var(--secondary)}
