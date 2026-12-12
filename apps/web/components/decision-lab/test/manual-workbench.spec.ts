@@ -62,11 +62,19 @@ test('export preserves exact fractions, manual provenance and reproducibility fi
 test('editing during asynchronous evidence generation cancels the stale download',async({page})=>{
  await page.evaluate(()=>{
   const digest=crypto.subtle.digest.bind(crypto.subtle);
-  crypto.subtle.digest=async(...args:Parameters<SubtleCrypto['digest']>)=>{await new Promise(resolve=>setTimeout(resolve,400));return digest(...args)};
+  const gate={started:false,finished:false,release:()=>{}};
+  const pending=new Promise<void>(resolve=>{gate.release=resolve});
+  Object.defineProperty(window,'__rivexisEvidenceGate',{value:gate});
+  crypto.subtle.digest=async(...args:Parameters<SubtleCrypto['digest']>)=>{gate.started=true;await pending;try{return await digest(...args)}finally{gate.finished=true}};
  });
  await fill(page);await page.getByRole('button',{name:'Calculate balance sheet'}).click();
  let downloads=0;page.on('download',()=>downloads++);
- await page.getByRole('button',{name:'Export JSON evidence'}).click();await input(page,'cash').fill('1001');
+ await page.getByRole('button',{name:'Export JSON evidence'}).click();
+ await expect.poll(()=>page.evaluate(()=>(window as unknown as {__rivexisEvidenceGate:{started:boolean}}).__rivexisEvidenceGate.started)).toBe(true);
+ await input(page,'cash').fill('1001');await expect(input(page,'cash')).toHaveValue('1001');
+ await expect(page.getByRole('status',{name:'Modeled net equity'})).toHaveCount(0);
+ await page.evaluate(()=>(window as unknown as {__rivexisEvidenceGate:{release:()=>void}}).__rivexisEvidenceGate.release());
+ await expect.poll(()=>page.evaluate(()=>(window as unknown as {__rivexisEvidenceGate:{finished:boolean}}).__rivexisEvidenceGate.finished)).toBe(true);
  await page.waitForTimeout(600);expect(downloads).toBe(0);
  await expect(page.getByRole('status',{name:'Modeled net equity'})).toHaveCount(0);
 });
