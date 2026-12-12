@@ -7,7 +7,9 @@ if(!['localhost','127.0.0.1','[::1]'].includes(target.hostname))throw new Error(
 
 export default defineConfig({...base,timeout:90_000,retries:0,failOnFlakyTests:true,
   projects:[
-    {name:'firefox',use:{...devices['Desktop Firefox']}},
+    // Keep the complete Firefox gate but avoid competing driver/browser lifecycles.
+    // No retries, assertion changes or production behavior changes.
+    {name:'firefox',workers:1,use:{...devices['Desktop Firefox']}},
     {name:'webkit',use:{...devices['Desktop Safari']}},
   ],
   reporter:[['list'],['json',{outputFile:'test-results/compatibility-results.json'}]],
