@@ -24,3 +24,6 @@ import '../../../packages/decision-lab/test/return-file.test.mjs';
 
 import '../../../packages/decision-lab/test/portfolio-impact.test.mjs';
 import '../../../packages/decision-lab/test/portfolio-impact-reference.test.mjs';
+
+import '../../../packages/decision-lab/test/portfolio-research.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-research-reference.test.mjs';

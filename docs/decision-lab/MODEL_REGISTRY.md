@@ -50,3 +50,7 @@ manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel
 ## Manual portfolio-impact candidate — 12 December 2026
 
 `manual-portfolio-impact@0.1.0`: unchanged shared state/sequence accounting plus simultaneous same-token asset/debt shocks. Exact holdings, cash, liabilities, signed positive-equity weights, gross/net invested exposure and explicit two-sided turnover. Eight boundary/invariant cases and64 independent Fraction scenarios; private types. PARTIAL/inactive, no UI, benchmark, actual performance or protocol eligibility. Method, limits, cost and rollback: PORTFOLIO_IMPACT_20261212.md. Earlier sole-active/pending-comparison statements are historical: manual state, Pre-Trade, Reverse Risk and comparison are active; the separately authorized cookie release is active at44e3d43. This candidate does not alter those releases.
+
+
+## Periodic research estimator candidate — 12 December2026
+manual-portfolio-research@0.1.0: explicitly hypothetical constant-weight/costless-rebalance aligned returns with cash, periodic Sharpe/Sortino, benchmark beta/alpha/tracking error/information ratio, covariance parity, positive-wealth drawdown, signed empirical tails and concentration. Eleven focused cases plus32 independent Fraction scenarios. No annualization, actual performance, UI or activation; PARTIAL/inactive. PORTFOLIO_RESEARCH_20261212.md defines methods, limits and worker requirement. INR0 additional paidservices.

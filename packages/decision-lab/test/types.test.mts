@@ -116,3 +116,13 @@ evaluatePortfolioImpact({...portfolioInput,dataMode:'VERIFIED_OBSERVATION'});
 evaluatePortfolioImpact({...portfolioInput,shocks:[{assetId:'manual:token',fraction:0.1}]});
 // @ts-expect-error Results and weights cannot be mutated.
 portfolioImpact.proposed!.weights.push({});
+
+import {evaluatePortfolioResearch,type PortfolioResearchInput} from '../index.mjs';
+const researchInput:PortfolioResearchInput={schemaVersion:'1',modelId:'manual-portfolio-research',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',asOf:'2026-01-03T00:00:00Z',panel,weights:[{assetId:'manual:token',weight:'1'}],cashWeight:'0',cashReturn:'0',riskFreeReturn:'0',minimumAcceptableReturn:'0',benchmarkAssetId:null,confidence:'0.8',minimumTailObservations:1};
+const researchResult=evaluatePortfolioResearch(researchInput);
+// @ts-expect-error Benchmarks are supplied identities, never a binary selection flag.
+evaluatePortfolioResearch({...researchInput,benchmarkAssetId:true});
+// @ts-expect-error Economic allocation weights use exact strings.
+evaluatePortfolioResearch({...researchInput,weights:[{assetId:'manual:token',weight:1}]});
+// @ts-expect-error Research output cannot be silently mutated.
+researchResult.portfolioReturns.push(sample.arithmeticMean);
