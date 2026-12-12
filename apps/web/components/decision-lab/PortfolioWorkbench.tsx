@@ -129,7 +129,7 @@ export function PortfolioWorkbench(){
  }
  function clear(){invalidate('Cleared. No page data is saved.',true);setBaseCurrency('USD');setAlignment('COMMON_INTERVAL_INTERSECTION');setAsOf('');setCash('');setRestrictedCash('');setAssets([newAsset(rowKey.current++)]);setDebts([]);setActionKind('NONE');setActionAsset('');setActionDebt('');setActionQuantity('');setActionPrice('');setActionFee('');setFile(null);setFileKey(key=>key+1);setPeriod('');setBasis('');setWeights([]);setCashWeight('');setCashReturn('');setRiskFree('');setMar('');setBenchmark('');setConfidence('');setMinimumTail('');}
  const result=analysis?.result;
- return <main className={styles.page}>
+ return <main className={`${styles.page} ${portfolio.workbench}`}>
   <header className={styles.header}><Brand/><nav aria-label="Decision Lab navigation"><Link prefetch={false} href="/decision-lab">Decision Lab</Link><Link prefetch={false} href="/decision-lab/returns">Return CSV</Link></nav></header>
   <section className={styles.intro}><p className={styles.eyebrow}>RIVEXIS — Risk, Value, Execution, Analysis</p><h1>Portfolio Decision Impact</h1><p>Compare manual holdings and stress, or research explicitly supplied returns.</p></section>
   <div className={portfolio.mode} role="group" aria-label="Portfolio workflow"><button type="button" aria-pressed={mode==='ACCOUNTING'} onClick={()=>{invalidate();setMode('ACCOUNTING')}}>Holdings and stress</button><button type="button" aria-pressed={mode==='RESEARCH'} onClick={()=>{invalidate();setMode('RESEARCH')}}>Supplied-return research</button></div>

@@ -1,3 +1,4 @@
+.workbench h2{font-size:21px;font-weight:500;letter-spacing:-.02em}
 .mode{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 32px;border-bottom:1px solid var(--border)}
 .mode button{background:none;border:0;border-bottom:2px solid transparent;color:var(--secondary);padding:12px 0;min-height:48px;font:inherit}
 .mode button[aria-pressed=true]{color:var(--text);border-color:var(--brand)}
