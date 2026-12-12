@@ -186,3 +186,23 @@ Phase7 remains PARTIAL. An isolated one-asset/no-existing-debt worksheet and can
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
+
+## Portfolio numerical foundation - 7 December 2026
+
+Phase8 remains PARTIAL: local exact numerical primitives and32 independent synthetic vectors only; see PORTFOLIO_MATH_20261207.md. No UI, data ingestion, history, live adapter or activation. Comparison candidate remains separately ready/inactive pending production approval. Existing active manual routes remain preserved. Additional INR0.
+
+## Supplied-return alignment - 7 December 2026
+
+Phase8 remains PARTIAL: a strict manual fixed-period return panel now preserves interval identity, gaps, dropped-row coverage and source-bound exact statistics. See ALIGNED_RETURNS_20261207.md. No UI, CSV, real history, upload, actual performance or activation. Existing released routes unchanged; pending comparison production approval remains separate. Additional INR0.
+
+## Local CSV text adapter - 7 December 2026
+
+Phase8 remains PARTIAL: a bounded pure return-CSV adapter adds strict parsing, explicit source/coverage metadata and disclosed formula-prefix escaping, with32independent CSV-format vectors. See RETURN_CSV_20261207.md. No file UI/upload/history verification/portfolio route or activation. Manual comparison is already deployed/active at94318fa; earlier pending-approval entries are historical and this development does not change that release. INR0 additional.
+
+## Return-file research UI candidate - 7 December 2026
+
+Phase8 remains PARTIAL. New isolated /decision-lab/returns and strict UTF8 byte/evidence adapter implemented for local supplied CSV research; no upload, source verification, portfolio performance, annualization or activation.319package/type/AST checks pass; local canonical build blocked by extra-worktree dependency junction, browser/visual acceptance pending. RETURN_IMPORT_UI_20261207.md records scope/failures. Existing comparison94318fa remains active; no further approval is needed for that already completed release. New research release authorization is not yet requested. INR0.
+
+Return-file UI update: canonical primary-checkout build/type/AST PASS; new319package tests PASS and60focused three-engine cases PASS. Prior56/1WindowsWebKit offline fresh-file read failure preserved, with both reader APIs/native-path diagnostics. Selection now snapshots local bytes once; offline calculation/no upload/storage and explicit read-unavailable states remain asserted. Full291browser/local and corrected-head CI pending; no production activation, INR0.
+
+Return-file candidate local acceptance: full291three-engine cases PASS;40WebKit edit/offline repetitions PASS with added positive-result/focus/edit-delivery assertions, all invalidation checks retained.319package/683combined financial cases PASS. Initial remotea9 isolated286/2 failures retained (offline I/O and unconfirmed edit-invalidation). Corrected source pending new-head CI/visual QA; no activation approval, INR0.

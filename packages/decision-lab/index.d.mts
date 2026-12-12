@@ -94,3 +94,38 @@ export interface BorrowSellScenarioResult {readonly schemaVersion:'1';readonly m
 export function evaluateBorrowSellScenario(input:BorrowSellScenarioInput):BorrowSellScenarioResult;
 export function borrowSellEconomicRequest(input:BorrowSellScenarioInput):string;
 export function createBorrowSellEvidence(input:BorrowSellScenarioInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<BorrowSellScenarioResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+
+/** Internal numerical primitives, not an imported-data or verified performance model. */
+export type ExactObservation=string|Decimal;
+export interface ExactInterval {readonly lower:Decimal;readonly upper:Decimal;readonly exact:boolean}
+export interface RootInterval extends ExactInterval {readonly decimalPlaces:number;readonly positiveBelowPrecision:boolean;readonly method:string}
+export function sampleMoments(input:readonly ExactObservation[]):Readonly<{n:number;arithmeticMean:Decimal;sampleVariance:Decimal|null;method:string}>;
+export function sampleCovariance(left:readonly ExactObservation[],right:readonly ExactObservation[]):Readonly<{n:number;covariance:Decimal|null;leftVariance:Decimal|null;rightVariance:Decimal|null;correlationSquared:Decimal|null;correlationSign:-1|0|1|null;method:string}>;
+export function squareRootBracket(input:ExactObservation,decimalPlaces?:number):RootInterval;
+export function compoundSimpleReturns(input:readonly ExactObservation[]):Readonly<{n:number;growthFactor:Decimal;cumulativeReturn:Decimal;positiveWealthPath:boolean;method:string}>;
+export function maximumDrawdown(input:readonly ExactObservation[]):Readonly<{n:number;drawdowns:readonly Decimal[];maximumDrawdown:Decimal;lossMagnitude:Decimal;peakIndex:number;troughIndex:number;recoveryIndex:number|null;method:string}>;
+export function historicalTailRisk(input:readonly ExactObservation[],confidence:ExactObservation,minimumTailObservations:number):Readonly<{n:number;confidence:Decimal;effectiveTailObservations:Decimal;minimumTailObservations:number;status:'DEFINED'|'INSUFFICIENT_SAMPLE';valueAtRisk:Decimal|null;expectedShortfall:Decimal|null;method:string}>;
+export function validateCovarianceMatrix(input:readonly (readonly ExactObservation[])[]):Readonly<{matrix:readonly (readonly Decimal[])[];rank:number;positiveSemidefinite:true;tolerance:Decimal;method:string}>;
+export function portfolioCovarianceRisk(weights:readonly ExactObservation[],covariance:readonly (readonly ExactObservation[])[]):Readonly<{n:number;variance:Decimal;volatility:RootInterval;componentVariance:readonly Decimal[];percentageRiskContribution:readonly (Decimal|null)[];marginalVolatilityContribution:readonly (ExactInterval|null)[];componentVolatilityContribution:readonly (ExactInterval|null)[];netExposure:Decimal;grossExposure:Decimal;matrixRank:number;method:string}>;
+export function exposureConcentration(weights:readonly ExactObservation[],normalization:'NONNEGATIVE_SUM_ONE'|'ABSOLUTE_GROSS'):Readonly<{normalization:'NONNEGATIVE_SUM_ONE'|'ABSOLUTE_GROSS';herfindahl:Decimal|null;effectiveCount:Decimal|null;method:string}>;
+
+export interface SuppliedReturnSource {readonly sourceClass:'SYNTHETIC_TEST'|'USER_SUPPLIED_UNVERIFIED';readonly label:string;readonly asOf:string}
+export interface ReturnInterval {readonly startAt:string;readonly endAt:string}
+export interface DatedSimpleReturn extends ReturnInterval {readonly value:string}
+export interface AlignedReturnInput {readonly schemaVersion:'1';readonly modelId:'manual-aligned-returns';readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly baseCurrency:string;readonly returnBasis:'PRICE_ONLY'|'TOTAL_RETURN_SUPPLIED';readonly periodSeconds:number;readonly alignment:'COMMON_INTERVAL_INTERSECTION'|'EXACT_INTERVAL_MATCH';readonly series:readonly Readonly<{assetId:string;quoteCurrency:string;source:SuppliedReturnSource;observations:readonly DatedSimpleReturn[]}>[]}
+export interface AlignedReturnResult {readonly schemaVersion:'1';readonly modelId:'manual-aligned-returns';readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly status:'PARTIAL'|'UNAVAILABLE';readonly baseCurrency:string;readonly returnBasis:AlignedReturnInput['returnBasis'];readonly periodSeconds:number;readonly alignment:AlignedReturnInput['alignment'];readonly n:number;readonly intervals:readonly ReturnInterval[];readonly dateRange:ReturnInterval|null;readonly gaps:readonly ReturnInterval[];readonly coverage:readonly Readonly<{assetId:string;inputRows:number;alignedRows:number;droppedIntervals:readonly ReturnInterval[];inputGaps:readonly ReturnInterval[]}>[];readonly series:readonly Readonly<{assetId:string;source:SuppliedReturnSource;values:readonly Decimal[];arithmeticMean:Decimal|null;sampleVariance:Decimal|null;growthFactor:Decimal|null;cumulativeReturn:Decimal|null;positiveWealthPath:boolean|null}>[];readonly covarianceMatrix:readonly (readonly (Decimal|null)[])[];readonly correlationSquaredMatrix:readonly (readonly (Decimal|null)[])[];readonly correlationSignMatrix:readonly (readonly (-1|0|1|null)[])[];readonly warnings:readonly string[];readonly method:string;readonly provenance:Readonly<{providerRequests:0;verifiedObservation:false}>}
+export function evaluateAlignedReturns(input:AlignedReturnInput):AlignedReturnResult;
+export function alignedReturnEconomicRequest(input:AlignedReturnInput):string;
+export function createAlignedReturnEvidence(input:AlignedReturnInput,options:{generatedAt:string;cryptoProvider?:Crypto}):Promise<AlignedReturnResult&Readonly<{evidenceSchemaVersion:'1';requestFingerprint:string;generatedAt:string;integrityNotice:string}>>;
+
+export type ReturnCsvOptions=Pick<AlignedReturnInput,'baseCurrency'|'returnBasis'|'periodSeconds'|'alignment'>;
+export interface ReturnCsvImportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';readonly recordCount:number;readonly assetCount:number;readonly utf8EncodedTextBytes:number;readonly hadLeadingBom:boolean;readonly lfRecordSeparators:number;readonly crlfRecordSeparators:number;readonly cleaning:readonly 'REMOVED_LEADING_BOM'[];readonly alignedRows:number;readonly coverage:AlignedReturnResult['coverage'];readonly gaps:AlignedReturnResult['gaps'];readonly dataUploaded:false;readonly verifiedObservation:false;readonly notice:string}
+export interface ReturnCsvExportReport {readonly format:'RIVEXIS_RETURN_CSV_V1';readonly recordCount:number;readonly escapedCells:readonly Readonly<{record:number;column:string;action:'PREFIXED_APOSTROPHE'}>[];readonly financialValuesChanged:false;readonly sourceLabelsMayDiffer:boolean;readonly notice:string}
+export function parseReturnCsv(text:string,options:ReturnCsvOptions):Readonly<{request:AlignedReturnInput;importReport:ReturnCsvImportReport}>;
+export function exportReturnCsv(input:AlignedReturnInput):Readonly<{text:string;exportReport:ReturnCsvExportReport}>;
+
+export interface ReturnFileImport {readonly request:AlignedReturnInput;readonly importReport:ReturnCsvImportReport&Readonly<{suppliedByteLength:number;encoding:'UTF-8_STRICT'}>}
+export interface ReturnFileEvidence extends ReturnFileImport {readonly reportSchemaVersion:'1';readonly product:string;readonly result:AlignedReturnResult;readonly byteFingerprint:string;readonly requestFingerprint:string;readonly generatedAt:string;readonly integrityNotice:string}
+export function parseReturnCsvBytes(input:Uint8Array,options:ReturnCsvOptions):ReturnFileImport;
+export function createReturnFileEvidence(input:Uint8Array,options:ReturnCsvOptions,config:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ReturnFileEvidence>;
+export const SYNTHETIC_RETURN_CSV:string;

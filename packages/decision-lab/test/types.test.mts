@@ -64,3 +64,45 @@ evaluateBorrowSellScenario({...scenario,dataMode:'VERIFIED_OBSERVATION'});
 evaluateBorrowSellScenario({...scenario,minimumEndingEquity:undefined});
 // @ts-expect-error Prices must be exact financial decimal strings.
 evaluateBorrowSellScenario({...scenario,terminalPrices:[{assetId:'manual:token',price:1000}]});
+
+// Portfolio primitives retain exact internal fractions and readonly inputs/results.
+import {sampleMoments,squareRootBracket,portfolioCovarianceRisk,historicalTailRisk,exposureConcentration} from '../index.mjs';
+const sample=sampleMoments(['1','2'] as const);
+const varianceRoot=squareRootBracket(sample.sampleVariance!);
+const portfolioRisk=portfolioCovarianceRisk(['1'] as const,[['0.04']] as const);
+const tail=historicalTailRisk(['0','1'] as const,'0.5',1);
+const concentration=exposureConcentration(['1'] as const,'NONNEGATIVE_SUM_ONE');
+void [varianceRoot,portfolioRisk,tail,concentration];
+// @ts-expect-error Binary numeric observations are not financial inputs.
+sampleMoments([0.1]);
+// @ts-expect-error Results are immutable.
+portfolioRisk.componentVariance.push(sample.arithmeticMean);
+// @ts-expect-error Concentration cannot silently infer a normalization.
+exposureConcentration(['1']);
+
+import {evaluateAlignedReturns,createAlignedReturnEvidence,type AlignedReturnInput} from '../index.mjs';
+const panel:AlignedReturnInput={schemaVersion:'1',modelId:'manual-aligned-returns',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:'USD',returnBasis:'PRICE_ONLY',periodSeconds:86400,alignment:'COMMON_INTERVAL_INTERSECTION',series:[{assetId:'manual:token',quoteCurrency:'USD',source:{sourceClass:'SYNTHETIC_TEST',label:'Synthetic type fixture',asOf:'2026-01-02T00:00:00Z'},observations:[{startAt:'2026-01-01T00:00:00Z',endAt:'2026-01-02T00:00:00Z',value:'0.01'}]}]};
+const panelResult=evaluateAlignedReturns(panel);void createAlignedReturnEvidence(panel,{generatedAt:'2026-01-03T00:00:00Z'});
+// @ts-expect-error Source declarations do not grant verified-observation classification.
+evaluateAlignedReturns({...panel,dataMode:'VERIFIED_OBSERVATION'});
+// @ts-expect-error A source label cannot impersonate validated protocol or provider evidence.
+const verifiedReturnSource:AlignedReturnInput['series'][number]['source']={sourceClass:'VERIFIED_OBSERVATION',label:'Not verified',asOf:'2026-01-02T00:00:00Z'};
+// @ts-expect-error Return results cannot be silently edited.
+panelResult.covarianceMatrix[0][0]=sample.arithmeticMean;
+// @ts-expect-error Forward-fill is not a supported alignment method.
+evaluateAlignedReturns({...panel,alignment:'FORWARD_FILL'});
+
+import {parseReturnCsv,exportReturnCsv,type ReturnCsvOptions} from '../index.mjs';
+const csvOptions:ReturnCsvOptions={baseCurrency:'USD',returnBasis:'PRICE_ONLY',periodSeconds:86400,alignment:'COMMON_INTERVAL_INTERSECTION'};
+void parseReturnCsv;void csvOptions;const csvExport=exportReturnCsv(panel);
+// @ts-expect-error Raw file handles/paths are not decoded CSV text inputs.
+parseReturnCsv(new Uint8Array(),csvOptions);
+// @ts-expect-error CSV import cannot infer a period or alignment.
+parseReturnCsv('text',{baseCurrency:'USD',returnBasis:'PRICE_ONLY'});
+// @ts-expect-error Export reports are immutable.
+csvExport.exportReport.escapedCells.push({record:1,column:'sourceLabel',action:'PREFIXED_APOSTROPHE'});
+
+import {parseReturnCsvBytes,createReturnFileEvidence} from '../index.mjs';
+void createReturnFileEvidence;void parseReturnCsvBytes;
+// @ts-expect-error A filename is not supplied bytes and cannot trigger a file read.
+parseReturnCsvBytes('data.csv',csvOptions);

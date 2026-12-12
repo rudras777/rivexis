@@ -10,3 +10,8 @@ export * from './reverse-evidence.mjs';
 export * from './pretrade-evidence.mjs';
 export * from './cash-goal-planning.mjs';
 export * from './borrow-sell-workbench.mjs';
+export * from './portfolio-math.mjs';
+export * from './aligned-returns.mjs';
+export * from './return-csv.mjs';
+export * from './return-file.mjs';
+export * from './return-example.mjs';
