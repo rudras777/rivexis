@@ -217,3 +217,8 @@ Return-file candidate local acceptance: full291three-engine cases PASS;40WebKit 
 12 December2026: additive manual holdings/action/stress model implemented and328package tests passed;64 independent new Fraction vectors. Full Phase08 remains PARTIAL; benchmark, portfolio UI, allocation, hedge and look-through remain outstanding. No new live API/provider/database/monitor/email/wallet or paid-service activation. Existing cookie release44e3d43 remains active and preserved.
 
 12 December2026 — Periodic research estimator implemented privately: aligned constant-weight/cash means, sample covariance parity, periodic ratios/benchmark, gap-aware wealth/drawdown and empirical tails; no actual-performance claim. P08 still PARTIAL, UI/worker/activation outstanding; no original product/provider/account changes or spending.
+
+
+## Exit-liquidity implementation evidence —12December2026
+
+Partial manual ModuleD building blocks only: supplied orderbook depth/VWAP/residual and generic constant-product output/explicit fee/reserve invariant. Eight focused cases plus64 independent exact Fraction scenarios pass; SDK contracts fail closed. No production activation, UI, full exit costs, locked inventory, debt settlement, provider, transaction or new expense. Remaining ModuleD requirements stay open; see EXIT_LIQUIDITY_20261212.md.

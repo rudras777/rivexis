@@ -54,3 +54,8 @@ manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel
 
 ## Periodic research estimator candidate — 12 December2026
 manual-portfolio-research@0.1.0: explicitly hypothetical constant-weight/costless-rebalance aligned returns with cash, periodic Sharpe/Sortino, benchmark beta/alpha/tracking error/information ratio, covariance parity, positive-wealth drawdown, signed empirical tails and concentration. Eleven focused cases plus32 independent Fraction scenarios. No annualization, actual performance, UI or activation; PARTIAL/inactive. PORTFOLIO_RESEARCH_20261212.md defines methods, limits and worker requirement. INR0 additional paidservices.
+
+
+## Exit-liquidity kernel candidates —12December2026
+
+manual-orderbook-exit@0.1.0 consumes bounded explicit descending depth with exact partial fills/VWAP; manual-constant-product-exit@0.1.0 computes a generic continuous input-fee AMM with exact reserve reconciliation. Caller-time freshness is not source verification. Eight focused cases plus64 independent Fraction vectors and strict private types. PARTIAL/inactive, no UI, executable quote or full exit-cost analysis. EXIT_LIQUIDITY_20261212.md records equations, official-document research, source/precision limits, cost and protected rollback.
