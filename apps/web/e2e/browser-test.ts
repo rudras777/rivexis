@@ -47,11 +47,11 @@ function guardFirefoxPage(page:Page){
 
 // Isolated Playwright-owned test contexts only; no production code, browser binary,
 // application error handler, clock, wallet or authentication state is modified.
-export const test=base.extend({page:async({page},use)=>{
+export const test=base.extend({page:async({page,browserName},use)=>{
   // Storage-denial regressions cannot restore a persisted preference. Make an
   // explicit visible decision before exercising the original product scenario.
   const goto=page.goto.bind(page);
-  page.goto=async(url,options)=>{const response=await goto(url,options);if(options?.waitUntil==='commit')return response;await expect(page.locator('[data-consent-platform]')).toHaveAttribute('data-consent-ready','true');const accept=page.getByRole('button',{name:'Accept All Cookies',exact:true});if(await accept.isVisible())await accept.click();return response};
+  page.goto=async(url,options)=>{const navigation=browserName==='firefox'&&!options?.waitUntil?{...options,waitUntil:'domcontentloaded' as const}:options;const response=await goto(url,navigation);if(options?.waitUntil==='commit')return response;await expect(page.locator('[data-consent-platform]')).toHaveAttribute('data-consent-ready','true');const accept=page.getByRole('button',{name:'Accept All Cookies',exact:true});if(await accept.isVisible())await accept.click();return response};
   try{await use(page)}finally{page.goto=goto}
 },browser:[async({browser,browserName},use,workerInfo)=>{
   const hostname=new URL(workerInfo.project.use.baseURL??'http://127.0.0.1:3000').hostname;
