@@ -2,6 +2,12 @@
 
 Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing product is frozen. Additional expenditure ceiling: **INR 0**. No date-based release schedule.
 
+## Current status — 12 December2026
+
+Full mandate remains **PARTIAL**. Production main44e3d434b473309ebc495d15dba79dbb658d6b7f preserves the separately authorized cookie release and previously activated manual balance-sheet, Pre-Trade, Reverse Risk and bounded Borrow-vs-Sell comparison. Historical sole-active/pending-approval statements below are dated history. Return research PR165(a64942f), portfolio accounting PR167(07db483) and research model PR168(347c0a3) are development candidates, not deployed; all nine applicable latest-per-name remote gates passed on these exact heads on12December. Conditional public checks were skipped and are not counted as passes. A separate unchanged legacy homepage/demo mouse-navigation failure was reproduced5pass/1fail/14notrun and retained; no original app/test change or assertion waiver is authorized/applied.
+
+The new portfolio workflow and bound JSON evidence adapter are local candidates, not active; PORTFOLIO_WORKFLOW_20261212.md records worker, data and rollback limits. Journal, exit/yield UI and advanced models remain incomplete. New periodic research uses: constant target weights with hypothetical costless rebalance, explicit cash/risk-free/MAR, same-period benchmark and signed tail conventions. No annualization, actual performance, live adapter, paid service, database, sync, continuous monitoring, email or wallet activation. Model counts/references belong to dated PR/receipt evidence, not a claim of full capability completion.
+
 ## Baseline and evidence
 
 - Source baseline: `39ccf14f7ba371debf7b8fd65687de93313479a9` (released PR151). Local branch `feature/decision-lab-foundation-20261206`.
@@ -47,11 +53,11 @@ Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing produc
 | 7.1 Define objective, horizon, baseline state, desired cash/return/risk constraints, candidate action sequences and scenarios | P0 | P06 and per-feature gates | PARTIAL | STRATEGY_COMPARISON_20261206.md; immutable primitive sequences, common-horizon/no-action comparison and strict loan-vs-sale algebra;32boundary tests+32independent vectors; no UI/live adapter | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
 | 7.2 Borrow vs sell | P0 | P06 and per-feature gates | PARTIAL | STRATEGY_COMPARISON_20261206.md; immutable primitive sequences, common-horizon/no-action comparison and strict loan-vs-sale algebra;32boundary tests+32independent vectors; no UI/live adapter | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
 | 7.3 Multi-action simulation | P0 | P06 and per-feature gates | PARTIAL | STRATEGY_COMPARISON_20261206.md; immutable primitive sequences, common-horizon/no-action comparison and strict loan-vs-sale algebra;32boundary tests+32independent vectors; no UI/live adapter | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
-| 8.1 Manual portfolio and data ingestion | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
-| 8.2 Return conventions | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
-| 8.3 Statistical risk | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
-| 8.4 Risk-adjusted performance | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
-| 8.5 Tail risk | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.1 Manual portfolio and data ingestion | P1 | P07 and per-feature gates | PARTIAL | Portfolio primitives/alignment/CSV/import candidate PR162–165; portfolio-impact private accounting and64 independent vectors, PORTFOLIO_IMPACT_20261212.md; no active portfolio UI | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.2 Return conventions | P1 | P07 and per-feature gates | PARTIAL | Private periodic research estimator and32 independent Fraction vectors; PORTFOLIO_RESEARCH_20261212.md; no UI/activation/annualization | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.3 Statistical risk | P1 | P07 and per-feature gates | PARTIAL | Private periodic research estimator and32 independent Fraction vectors; PORTFOLIO_RESEARCH_20261212.md; no UI/activation/annualization | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.4 Risk-adjusted performance | P1 | P07 and per-feature gates | PARTIAL | Private periodic research estimator and32 independent Fraction vectors; PORTFOLIO_RESEARCH_20261212.md; no UI/activation/annualization | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
+| 8.5 Tail risk | P1 | P07 and per-feature gates | PARTIAL | Private periodic research estimator and32 independent Fraction vectors; PORTFOLIO_RESEARCH_20261212.md; no UI/activation/annualization | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
 | 8.6 Historical and Monte Carlo simulations | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
 | 8.7 Capital Allocation Optimizer | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
 | 8.8 Hedging | P1 | P07 and per-feature gates | NOT STARTED | Pending current evidence | Additions only; no old remediation; no activation until release gates | 0 local / external unverified |
@@ -103,20 +109,20 @@ Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing produc
 
 | ID | Module | Capability | Status / scope |
 |---|---|---|---|
-| CAP-01 | A | Decision Comparison | NOT STARTED |
-| CAP-02 | B | Reverse Risk Solver | NOT STARTED |
-| CAP-03 | C | Pre-Trade Financial Analysis | NOT STARTED |
+| CAP-01 | A | Decision Comparison | PARTIAL — bounded manual comparison active; COMPARISON_RELEASE_20261207.md; full multi-action UI/verified adapters incomplete |
+| CAP-02 | B | Reverse Risk Solver | PARTIAL — bounded illustrative manual solvers active; REVERSE_RELEASE_20261206.md; protocol-exact reverse integration incomplete |
+| CAP-03 | C | Pre-Trade Financial Analysis | PARTIAL — four manual Pre-Trade calculators active; PRETRADE_RELEASE_20261206.md; venue/live integrations inactive |
 | CAP-04 | D | Exit Feasibility | NOT STARTED |
-| CAP-05 | E | Portfolio Decision Impact | NOT STARTED |
+| CAP-05 | E | Portfolio Decision Impact | PARTIAL — PR165 return-file UI candidate; PR167 holdings/action/stress model and new periodic research estimator private; no portfolio activation |
 | CAP-06 | F | Decision Invalidation | NOT STARTED |
 | CAP-07 | G | True Net Yield | NOT STARTED |
 | CAP-08 | E | Capital Allocation | NOT STARTED |
-| CAP-09 | A | Borrow vs Sell | NOT STARTED |
-| CAP-10 | A | Multi-Action Strategy | NOT STARTED |
+| CAP-09 | A | Borrow vs Sell | PARTIAL — bounded manual equal-cash sale/loan comparison active; current common-horizon assumptions and exclusions disclosed |
+| CAP-10 | A | Multi-Action Strategy | PARTIAL — immutable buy/sell/base-debt sequences private; broader action types and consolidated sequence UI incomplete |
 | CAP-11 | E/A | Historical Crisis Replay | NOT STARTED |
 | CAP-12 | E | Hedging | NOT STARTED |
 | CAP-13 | E | Hidden Exposure | NOT STARTED |
-| CAP-14 | C | Token Dilution | NOT STARTED |
+| CAP-14 | C | Token Dilution | PARTIAL — bounded manual circulating-supply/cap calculator active; no verified future schedules or valuation forecast |
 | CAP-15 | F | Decision Journal and Verification | NOT STARTED |
 | OLD-01 | Existing frozen product | landing/brand/domain/navigation/SEO | Baseline pending; no changes allowed |
 | OLD-02 | Existing frozen product | signup/login/recovery/session/logout | Baseline pending; no changes allowed |
@@ -186,3 +192,53 @@ Phase7 remains PARTIAL. An isolated one-asset/no-existing-debt worksheet and can
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
+
+## Portfolio numerical foundation - 7 December 2026
+
+Phase8 remains PARTIAL: local exact numerical primitives and32 independent synthetic vectors only; see PORTFOLIO_MATH_20261207.md. No UI, data ingestion, history, live adapter or activation. Comparison candidate remains separately ready/inactive pending production approval. Existing active manual routes remain preserved. Additional INR0.
+
+## Supplied-return alignment - 7 December 2026
+
+Phase8 remains PARTIAL: a strict manual fixed-period return panel now preserves interval identity, gaps, dropped-row coverage and source-bound exact statistics. See ALIGNED_RETURNS_20261207.md. No UI, CSV, real history, upload, actual performance or activation. Existing released routes unchanged; pending comparison production approval remains separate. Additional INR0.
+
+## Local CSV text adapter - 7 December 2026
+
+Phase8 remains PARTIAL: a bounded pure return-CSV adapter adds strict parsing, explicit source/coverage metadata and disclosed formula-prefix escaping, with32independent CSV-format vectors. See RETURN_CSV_20261207.md. No file UI/upload/history verification/portfolio route or activation. Manual comparison is already deployed/active at94318fa; earlier pending-approval entries are historical and this development does not change that release. INR0 additional.
+
+## Return-file research UI candidate - 7 December 2026
+
+Phase8 remains PARTIAL. New isolated /decision-lab/returns and strict UTF8 byte/evidence adapter implemented for local supplied CSV research; no upload, source verification, portfolio performance, annualization or activation.319package/type/AST checks pass; local canonical build blocked by extra-worktree dependency junction, browser/visual acceptance pending. RETURN_IMPORT_UI_20261207.md records scope/failures. Existing comparison94318fa remains active; no further approval is needed for that already completed release. New research release authorization is not yet requested. INR0.
+
+Return-file UI update: canonical primary-checkout build/type/AST PASS; new319package tests PASS and60focused three-engine cases PASS. Prior56/1WindowsWebKit offline fresh-file read failure preserved, with both reader APIs/native-path diagnostics. Selection now snapshots local bytes once; offline calculation/no upload/storage and explicit read-unavailable states remain asserted. Full291browser/local and corrected-head CI pending; no production activation, INR0.
+
+Return-file candidate local acceptance: full291three-engine cases PASS;40WebKit edit/offline repetitions PASS with added positive-result/focus/edit-delivery assertions, all invalidation checks retained.319package/683combined financial cases PASS. Initial remotea9 isolated286/2 failures retained (offline I/O and unconfirmed edit-invalidation). Corrected source pending new-head CI/visual QA; no activation approval, INR0.
+
+
+12 December2026: additive manual holdings/action/stress model implemented and328package tests passed;64 independent new Fraction vectors. Full Phase08 remains PARTIAL; benchmark, portfolio UI, allocation, hedge and look-through remain outstanding. No new live API/provider/database/monitor/email/wallet or paid-service activation. Existing cookie release44e3d43 remains active and preserved.
+
+12 December2026 — Periodic research estimator implemented privately: aligned constant-weight/cash means, sample covariance parity, periodic ratios/benchmark, gap-aware wealth/drawdown and empirical tails; no actual-performance claim. P08 still PARTIAL, UI/worker/activation outstanding; no original product/provider/account changes or spending.
+
+
+## Exit-liquidity implementation evidence —12December2026
+
+Partial manual ModuleD building blocks only: supplied orderbook depth/VWAP/residual and generic constant-product output/explicit fee/reserve invariant. Eight focused cases plus64 independent exact Fraction scenarios pass; SDK contracts fail closed. No production activation, UI, full exit costs, locked inventory, debt settlement, provider, transaction or new expense. Remaining ModuleD requirements stay open; see EXIT_LIQUIDITY_20261212.md.
+
+
+## LP net-yield kernel evidence —12December2026
+
+Partial P10/ModuleG: manual50/50 LP/HOLD/net-value kernel implemented with exact root bounds, unlocked reward accounting and unknown-cost unavailability.358 package/722 combined financial checks including32 independent inventory-derived Fraction vectors pass on this branch. No UI/rate/APR/APY/debt/solver/journal activation. PR169 exit kernels and separate PR170 portfolio workflow are also development candidates, not deployed; production44e3d43 remains unchanged. Full mandate staysPARTIAL.
+
+
+## Manual rate-yield evidence —12December2026
+
+Partial P10/ModuleG rate engine now implemented: four exclusive explicit manual conventions, exact time/period arithmetic, gross/available/locked/net components, unknown-cost unavailability and signed losses.371 package/735 financial checks with32 new independent Fraction vectors pass on this branch. Fractional-year APY, token/debt price scenarios, variable-rate solvers, yield UI/journal remain incomplete. No provider, deployment, monitoring, email, wallet or added paid service. Full mandate remainsPARTIAL.
+
+
+## Manual net-exit evidence —12December2026
+
+Partial ModuleD now includes manual net-exit cost/principal/funding/residual accounting with exact shared state/snapshot reconciliation.383 package/747 financial checks including32 new independent Fraction ledgers pass. No existing financial kernel change or application state application. Exit UI, protocol snapshots/unwind, journal/import/export remain incomplete; source model only, no deployment/spending/provider/email/wallet action.
+
+
+## Extended manual evidence —12December2026
+
+Partial P10/P11 building block: immutable replay/evidence adapter over the five new manual exit/yield models, distinct from portfolio evidence. Six focused tests,389package/753finance checks pass. Fingerprint binds inputs, not source/result attestation. Worker-backed Exit/Yield UI, validated import, opt-in device journal/revisions, outcome review and invalidation remain incomplete. No provider/storage/DB/monitor/email/wallet/deployment or new expense.

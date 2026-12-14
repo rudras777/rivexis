@@ -1,0 +1,5 @@
+assetId,quoteCurrency,startAt,endAt,value,sourceClass,sourceLabel,sourceAsOf
+manual:sample-a,USD,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z,0.01,SYNTHETIC_TEST,Synthetic example only,2026-01-04T00:00:00Z
+manual:sample-b,USD,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z,-0.02,SYNTHETIC_TEST,Synthetic example only,2026-01-04T00:00:00Z
+manual:sample-a,USD,2026-01-02T00:00:00Z,2026-01-03T00:00:00Z,-0.01,SYNTHETIC_TEST,Synthetic example only,2026-01-04T00:00:00Z
+manual:sample-b,USD,2026-01-02T00:00:00Z,2026-01-03T00:00:00Z,0.03,SYNTHETIC_TEST,Synthetic example only,2026-01-04T00:00:00Z

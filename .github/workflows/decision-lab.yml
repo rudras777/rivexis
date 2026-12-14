@@ -29,6 +29,12 @@ jobs:
       - run: npm run build:web
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.config.mts
+      - name: Build existing Worker format with the bounded portfolio client worker
+        run: npm --workspace @rivexis/web run build:vinext
+      - name: Verify real portfolio calculation and export through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.portfolio-worker.config.mts
+      - name: Verify manual Yield and Exit through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.extended-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-

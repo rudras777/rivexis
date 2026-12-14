@@ -14,3 +14,28 @@ import '../../../packages/decision-lab/test/pretrade-evidence.test.mjs';
 import '../../../packages/decision-lab/test/cash-goal-planning.test.mjs';
 import '../../../packages/decision-lab/test/cash-goal-reference.test.mjs';
 import '../../../packages/decision-lab/test/borrow-sell-workbench.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-math.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-reference.test.mjs';
+import '../../../packages/decision-lab/test/aligned-returns.test.mjs';
+import '../../../packages/decision-lab/test/alignment-reference.test.mjs';
+import '../../../packages/decision-lab/test/return-csv.test.mjs';
+import '../../../packages/decision-lab/test/return-csv-reference.test.mjs';
+import '../../../packages/decision-lab/test/return-file.test.mjs';
+
+import '../../../packages/decision-lab/test/portfolio-impact.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-impact-reference.test.mjs';
+
+import '../../../packages/decision-lab/test/portfolio-research.test.mjs';
+import '../../../packages/decision-lab/test/portfolio-research-reference.test.mjs';
+
+import '../../../packages/decision-lab/test/portfolio-evidence.test.mjs';
+
+import '../../../packages/decision-lab/test/exit-liquidity.test.mjs';
+import '../../../packages/decision-lab/test/exit-liquidity-reference.test.mjs';
+import '../../../packages/decision-lab/test/lp-yield.test.mjs';
+import '../../../packages/decision-lab/test/lp-yield-reference.test.mjs';
+import '../../../packages/decision-lab/test/yield-rates.test.mjs';
+import '../../../packages/decision-lab/test/yield-rates-reference.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs.test.mjs';
+import '../../../packages/decision-lab/test/exit-costs-reference.test.mjs';
+import '../../../packages/decision-lab/test/extended-evidence.test.mjs';

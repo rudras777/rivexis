@@ -42,3 +42,48 @@ manual-borrow-sell-scenario@0.1.0 combines the existing planner and comparison k
 ## Current released manual scope
 
 Manual balance sheet, four Pre-Trade calculators and manual Reverse Risk are deployed/active. REVERSE_RELEASE_20261206.md records18f37ed/Worker4b5f3615 and exact acceptance. Comparison remains inactive/unapproved; this model-only integration preserves released UI/evidence and passes177package/541combined cases,272independent Fraction vectors. Earlier no-UI/sole-active statements are historical. Full mandate remains PARTIAL; original baseline unchanged; additional INR0.
+
+## Manual supplied-return alignment candidate - 7 December 2026
+
+manual-aligned-returns@0.1.0: strict fixed-interval supplied simple-return panel with explicit intersection/exact matching, dropped/gap coverage, exact common-sample covariance and canonical source-bound evidence. ALIGNED_RETURNS_20261207.md defines limits. PARTIAL/inactive: no CSV, actual portfolio performance, benchmark, source verification, annualization or live adapter. Earlier registry counts and sole-active statements are dated history; existing active manual state/Pre-Trade/Reverse Risk remain preserved.
+
+## Manual portfolio-impact candidate — 12 December 2026
+
+`manual-portfolio-impact@0.1.0`: unchanged shared state/sequence accounting plus simultaneous same-token asset/debt shocks. Exact holdings, cash, liabilities, signed positive-equity weights, gross/net invested exposure and explicit two-sided turnover. Eight boundary/invariant cases and64 independent Fraction scenarios; private types. PARTIAL/inactive, no UI, benchmark, actual performance or protocol eligibility. Method, limits, cost and rollback: PORTFOLIO_IMPACT_20261212.md. Earlier sole-active/pending-comparison statements are historical: manual state, Pre-Trade, Reverse Risk and comparison are active; the separately authorized cookie release is active at44e3d43. This candidate does not alter those releases.
+
+
+## Periodic research estimator candidate — 12 December2026
+manual-portfolio-research@0.1.0: explicitly hypothetical constant-weight/costless-rebalance aligned returns with cash, periodic Sharpe/Sortino, benchmark beta/alpha/tracking error/information ratio, covariance parity, positive-wealth drawdown, signed empirical tails and concentration. Eleven focused cases plus32 independent Fraction scenarios. No annualization, actual performance, UI or activation; PARTIAL/inactive. PORTFOLIO_RESEARCH_20261212.md defines methods, limits and worker requirement. INR0 additional paidservices.
+
+
+## Portfolio workflow and evidence candidate —12December2026
+
+The isolated `/decision-lab/portfolio` workflow integrates the two manual portfolio models through one cancellable bounded local module Worker. `createPortfolioEvidence` binds immutable normalized economics and optional verified-matching local file receipts; six adapter tests. JSON export is unencrypted, not source attestation or a signed report. The three-case compiled existing Worker acceptance and69 three-engine portfolio checks pass. Not deployed/active. PORTFOLIO_WORKFLOW_20261212.md records scope, failures, validation, source limits and protected rollback. Existing original routes/auth/protocol math remain unchanged.
+
+## Exit-liquidity kernel candidates —12December2026
+
+manual-orderbook-exit@0.1.0 consumes bounded explicit descending depth with exact partial fills/VWAP; manual-constant-product-exit@0.1.0 computes a generic continuous input-fee AMM with exact reserve reconciliation. Caller-time freshness is not source verification. Eight focused cases plus64 independent Fraction vectors and strict private types. PARTIAL/inactive, no UI, executable quote or full exit-cost analysis. EXIT_LIQUIDITY_20261212.md records equations, official-document research, source/precision limits, cost and protected rollback.
+
+
+## LP net-yield kernel evidence —12December2026
+
+manual-lp-yield@0.1.0: exact equal-value50/50 constant-product versus HOLD, rigorous root bounds, gross fees, separately marked unlocked rewards and uniquely identified known/unknown costs. Eight focused tests plus32 independent terminal-inventory Fraction scenarios, private readonly SDK types. PARTIAL/inactive; no UI, market data or completed rate/yield engine. LP_YIELD_20261212.md records methods, source, exclusions, INR0 incremental services and protected rollback.
+
+
+## Manual rate-yield evidence —12December2026
+
+manual-rate-yield@0.1.0: flat-base-principal same-currency simple ACT365F APR, nominal discrete complete periods, whole-ACT365F-year APY or explicit period products; explicit reinvestment/unlocks and uniquely identified known/unknown expenses. Twelve focused cases plus32 independent Fraction scenarios, strict private SDK types. PARTIAL/inactive, no UI, actual rate, token/debt valuation or complete yield capability. YIELD_RATES_20261212.md records methods, numeric/domain limits, INR0 and protected rollback.
+
+
+## Manual net-exit evidence —12December2026
+
+manual-exit-costs@0.1.0: conditional single-asset exit with explicit locks/depth/fill/reference, percentage and unique fixed fees, separate base debt payoff, cash shortfall and exact shared-state equity reconciliation. Eleven focused cases plus32 independent Fraction ledgers, strict SDK types. PARTIAL/inactive; no UI or executable quote/protocol validation. EXIT_COSTS_20261212.md records source/scope/units/precision/exclusions, INR0 and protected rollback.
+
+
+## Extended manual evidence —12December2026
+
+Extended evidence adapter: strict immutable dispatch over five new manual exit/yield models, normalized economic input identity, local SHA256, raw replay request/exact results and generation-time exclusion. Six focused tests/negative SDK contracts;389package/753financial checks pass on this branch. No signature/source attestation/result import/UI/activation. EXTENDED_EVIDENCE_20261212.md records limits, source/privacy, INR0 and rollback.
+
+## Manual Yield and Exit interface candidates —15December2026
+
+The five models above now have local UI candidates at `/decision-lab/yield` and `/decision-lab/exit`, using one bounded worker per screen and the unchanged strict evidence adapter. Prior12December “no UI” entries are historical kernel receipts. Concise copy, explicit missing inputs, conditional/infeasible/stale results and exact local exports are documented in [the interface guide](MANUAL_YIELD_EXIT_UI_20261215.md). These routes remain unreleased; manual-rate yield remains flat-principal/same-currency, and LP remains equal-value50/50. Live rates, executable quotes, actual protocol withdrawals, leveraged yield and full-module completion are not activated or claimed. Additional expenditure₹0.
