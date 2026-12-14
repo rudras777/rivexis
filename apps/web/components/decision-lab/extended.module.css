@@ -1,0 +1,5 @@
+.workbench label:has(input[type=checkbox]){font-size:14px}
+.workbench textarea{width:100%;min-width:0;max-width:100%;resize:vertical;border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;background:var(--inset);color:var(--text);font:inherit;line-height:1.6}
+.workbench :is(p,td,th){overflow-wrap:anywhere}
+.workbench td{width:55%}.workbench th{width:45%}
+@media(max-width:700px){main.workbench{padding-bottom:96px}}

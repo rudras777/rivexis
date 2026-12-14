@@ -83,3 +83,7 @@ manual-exit-costs@0.1.0: conditional single-asset exit with explicit locks/depth
 ## Extended manual evidence —12December2026
 
 Extended evidence adapter: strict immutable dispatch over five new manual exit/yield models, normalized economic input identity, local SHA256, raw replay request/exact results and generation-time exclusion. Six focused tests/negative SDK contracts;389package/753financial checks pass on this branch. No signature/source attestation/result import/UI/activation. EXTENDED_EVIDENCE_20261212.md records limits, source/privacy, INR0 and rollback.
+
+## Manual Yield and Exit interface candidates —15December2026
+
+The five models above now have local UI candidates at `/decision-lab/yield` and `/decision-lab/exit`, using one bounded worker per screen and the unchanged strict evidence adapter. Prior12December “no UI” entries are historical kernel receipts. Concise copy, explicit missing inputs, conditional/infeasible/stale results and exact local exports are documented in [the interface guide](MANUAL_YIELD_EXIT_UI_20261215.md). These routes remain unreleased; manual-rate yield remains flat-principal/same-currency, and LP remains equal-value50/50. Live rates, executable quotes, actual protocol withdrawals, leveraged yield and full-module completion are not activated or claimed. Additional expenditure₹0.

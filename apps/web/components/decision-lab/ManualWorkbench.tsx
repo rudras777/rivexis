@@ -42,6 +42,7 @@ export function ManualWorkbench(){
  return <main className={styles.page}>
   <header className={styles.header}><Brand/><nav aria-label="Decision Lab navigation"><Link prefetch={false} href="/decision-lab/pre-trade">Pre-Trade</Link><Link prefetch={false} href="/decision-lab/reverse-risk">Reverse Risk</Link><Link prefetch={false} href="/decision-lab/compare">Compare</Link><Link prefetch={false} href="/decision-lab/portfolio">Portfolio Impact</Link><Link prefetch={false} href="/">Public site</Link><Link prefetch={false} href="/workspace">Existing workspace</Link></nav></header>
   <section className={styles.intro}><p className={styles.eyebrow}>RIVEXIS — Risk, Value, Execution, Analysis</p><h1>Decision Lab</h1><p>What are you evaluating?</p><h2>Portfolio Decision Impact</h2><p>Manual balance-sheet accounting. Calculate assets, debt and equity from your own assumptions.</p></section>
+  <nav className={styles.moduleLinks} aria-label="Additional manual analyses"><Link prefetch={false} href="/decision-lab/yield">Yield analysis</Link><Link prefetch={false} href="/decision-lab/exit">Exit analysis</Link></nav>
   <div className={styles.layout}>
    <section aria-labelledby="assumptions-title"><h2 id="assumptions-title">Your assumptions</h2><p className={styles.caption}>Hypothetical inputs · no market feed · no login required</p>
     <form onSubmit={calculate} className={styles.form} method="post">

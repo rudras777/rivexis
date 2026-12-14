@@ -33,6 +33,8 @@ jobs:
         run: npm --workspace @rivexis/web run build:vinext
       - name: Verify real portfolio calculation and export through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.portfolio-worker.config.mts
+      - name: Verify manual Yield and Exit through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.extended-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-
