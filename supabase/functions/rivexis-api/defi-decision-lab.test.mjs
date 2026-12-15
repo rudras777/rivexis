@@ -42,3 +42,4 @@ import '../../../packages/decision-lab/test/extended-evidence.test.mjs';
 import '../../../packages/decision-lab/test/local-journal.test.mjs';
 import '../../../packages/decision-lab/test/thesis-review.test.mjs';
 import '../../../packages/decision-lab/test/thesis-review-reference.test.mjs';
+import '../../../packages/decision-lab/test/review-evidence.test.mjs';

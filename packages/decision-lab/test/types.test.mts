@@ -181,3 +181,13 @@ const extendedReport=await createExtendedEvidence(exitCostsInput,{generatedAt:'2
 if(extendedReport.request.modelId==='manual-exit-costs')extendedReport.request.costs.push({id:'fake',amount:'1'});
 // @ts-expect-error Legacy live/portfolio models are outside this strict extended dispatcher.
 evaluateExtendedManual({...exitCostsInput,modelId:'manual-portfolio-impact'});
+import {createReviewEvidence,importReviewEvidence,type ManualOutcomeInput} from '../index.mjs';
+declare const manualOutcome:ManualOutcomeInput;
+const reviewEvidence=await createReviewEvidence(manualOutcome,{generatedAt:'2026-01-02T00:00:00Z'});
+const reopenedReview=await importReviewEvidence(JSON.stringify(reviewEvidence));
+// @ts-expect-error Replayed financial evidence cannot be relabeled as verified.
+reopenedReview.result.provenance.verifiedObservation=true;
+// @ts-expect-error Generation time is explicit and required.
+createReviewEvidence(manualOutcome,{});
+// @ts-expect-error Existing Yield/Exit models are not part of the new review format.
+createReviewEvidence(exitCostsInput,{generatedAt:'2026-01-02T00:00:00Z'});

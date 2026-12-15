@@ -200,3 +200,12 @@ export type ActualOutcomeMetric=Omit<ManualOutcomeMetric,'source'>&Readonly<{sou
 export interface ManualOutcomeInput {readonly schemaVersion:'1';readonly modelId:'manual-outcome-comparison';readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly asOf:string;readonly modeled:ModeledOutcomeMetric;readonly actual:ActualOutcomeMetric;readonly percentageConvention:'ABS_MODELED_NONZERO'|'NONE'}
 export interface ManualOutcomeResult {readonly schemaVersion:'1';readonly modelId:'manual-outcome-comparison';readonly modelVersion:'0.1.0';readonly dataMode:'MANUAL_HYPOTHETICAL';readonly status:'PARTIAL'|'UNAVAILABLE'|'UNSUPPORTED';readonly comparisonStatus:'COMPARABLE'|'UNKNOWN'|'UNSUPPORTED';readonly reason:string;readonly asOf:string;readonly modeled:ModeledOutcomeMetric;readonly actual:ActualOutcomeMetric;readonly percentageConvention:ManualOutcomeInput['percentageConvention'];readonly percentageStatus:'NOT_COMPARABLE'|'DISABLED'|'ZERO_MODELED'|'DEFINED';readonly financialMetrics:Readonly<{difference:ExactMetric;percentageError:ExactMetric}>;readonly attribution:'NOT_ESTABLISHED';readonly provenance:Readonly<{providerRequests:0;verifiedObservation:false;actualSourceClass:ManualReviewSource['sourceClass']}>;readonly method:string}
 export function evaluateManualOutcome(input:ManualOutcomeInput):ManualOutcomeResult;
+export type ManualReviewInput=ManualThesisInput|ManualOutcomeInput;
+export type ManualReviewResult=ManualThesisResult|ManualOutcomeResult;
+export const REVIEW_EVIDENCE_LIMITS:Readonly<{maxUtf8Bytes:200000}>;
+export const MANUAL_REVIEW_MODELS:readonly Readonly<{modelId:ManualReviewInput['modelId'];modelVersion:'0.1.0';dataMode:'MANUAL_HYPOTHETICAL'}>[];
+export interface ReviewEvidence {readonly format:'RIVEXIS_MANUAL_REVIEW_REPORT_V1';readonly reportSchemaVersion:'1';readonly product:string;readonly request:ManualReviewInput;readonly result:ManualReviewResult;readonly normalizedRequest:Readonly<Record<string,unknown>>;readonly requestFingerprint:string;readonly generatedAt:string;readonly integrityNotice:string}
+export function evaluateManualReview(input:ManualReviewInput):Readonly<{request:ManualReviewInput;result:ManualReviewResult}>;
+export function normalizedReviewRequest(input:ManualReviewInput):string;
+export function createReviewEvidence(input:ManualReviewInput,config:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ReviewEvidence>;
+export function importReviewEvidence(text:string,config?:{cryptoProvider?:Crypto}):Promise<ReviewEvidence>;
