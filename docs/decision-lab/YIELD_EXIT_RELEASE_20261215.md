@@ -1,0 +1,11 @@
+# Manual Yield and Exit release — 15 December 2026 IST
+
+Owner-authorized protected PR175 squash: `b2345320102594dd45cc805158cc840ccfa18ed2`. Approved source `38e9220d0458f68050bcd071a77e5b5d0051ead9` and production share exact tree `593bc06791cb0c1892083b6271abbc6cb8f48ea9`. Dated unreleased entries describe candidate history and are superseded by this receipt.
+
+Existing Cloudflare Git build `72a7cb1a-a45e-4340-9f48-b6b3bcc18a34` is Ready: version prefix `32fe6c55`, 100% traffic, 65 seconds. All ten latest post-merge checks passed. No duplicate manual deployment or paid service. Fresh preflight verified Workers Free $0 and usage533/100000 daily requests,14/3000 monthly build minutes. These are dated observations, not reserved future capacity. Additional expenditure ₹0.
+
+Actual Browser acceptance identified the full production commit on primary and default hosts. Rate450 net/10450 ending and exit7750 conditional cash matched. Primary book5filled/1unfilled/497gross/99.4VWAP and301-second stale state at300-second maximum, pool90.661089, portfolio100000→73000 and synthetic CSV goldens matched. LP edits removed obsolete results. Reject Non-Essential Cookies unlocked default-host Yield. Mobile320px viewport/305px document had no overflow or export/Cookie Settings overlap. Actual live screenshots were emitted in Browser; saved isolated PNGs are not live screenshots. Export produced a genuine download event, but no Browser download path was available, so downloaded bytes were not independently verified live.
+
+Existing authenticated Browser profile redirected login to workspace. No new signin, private record, email or wallet action. CSV/portfolio prerequisites are included by content in this single squash; old stacked PRs must not be merged again independently. Basic manual workflows are active; full V2.1 remains partial. Actual withdrawal validation, live quotes/rates, journal, durable monitoring, emails and backend changes are not activated by this release.
+
+Rollback: prior commit `44e3d434b473309ebc495d15dba79dbb658d6b7f`, Worker prefix `d2ab10a3`, build `21e7fb80-176e-431c-880d-e673f45f6677`. Protected frontend revert or specifically authorized existing-version rollback; no database restore. Detailed local receipts and dated failure history remain in outputs/decision-lab-v21.
