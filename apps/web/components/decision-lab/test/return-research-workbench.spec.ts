@@ -58,3 +58,21 @@ for(const theme of ['dark','light'])for(const width of [320,1440])test(`return r
 test('unavailable browser file access stays unavailable without fake data',async({page})=>{
  await page.evaluate(()=>{File.prototype.arrayBuffer=()=>Promise.reject(new DOMException('Fixture read unavailable','NotReadableError'))});await conventions(page);await choose(page,SYNTHETIC_RETURN_CSV);await expect(page.locator('form [role=alert]')).toContainText('browser could not read this local file');await expect(page.getByRole('button',{name:'Export JSON evidence'})).toHaveCount(0);await expect(asset(page,'manual:sample-a')).toHaveCount(0);
 });
+
+test('compact mobile research preserves readable assumptions and clear cookie access after export',async({page})=>{
+ await page.setViewportSize({width:305,height:900});
+ await expect(page.getByText(/Exported data are private and unencrypted/)).not.toBeVisible();
+ await page.getByText('Assumptions and data',{exact:true}).click();
+ await expect(page.getByText(/Exported data are private and unencrypted/)).toBeVisible();
+ expect(await page.getByText(/Declare the actual fixed interval/).evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+ await page.getByText('Assumptions and data',{exact:true}).click();
+ await example(page);await analyze(page);
+ await page.getByRole('heading',{name:'Common-period estimates',exact:true}).press('Control+End');
+ const button=page.getByRole('button',{name:'Export JSON evidence'}),settings=page.getByRole('button',{name:'Cookie Settings',exact:true});
+ await button.scrollIntoViewIfNeeded();
+ const a=await button.boundingBox(),b=await settings.boundingBox();expect(a).not.toBeNull();expect(b).not.toBeNull();
+ const overlap=Math.max(0,Math.min(a!.x+a!.width,b!.x+b!.width)-Math.max(a!.x,b!.x))*Math.max(0,Math.min(a!.y+a!.height,b!.y+b!.height)-Math.max(a!.y,b!.y));expect(overlap).toBe(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await settings.click();await expect(page.getByRole('dialog')).toBeVisible();
+ await page.getByRole('button',{name:'Reject Non-Essential Cookies',exact:true}).click();await expect(button).toBeVisible();
+});

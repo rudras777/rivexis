@@ -1,5 +1,7 @@
 # Decision Lab V2.1 implementation tracker
 
+Current 15 December status: [PR175 production release](YIELD_EXIT_RELEASE_20261215.md) is active and Browser-verified at b234532. Older pending entries below are historical. Bounded manual Yield/Exit and CSV/portfolio prerequisites are included; full V2.1 remains partial. [Local journal core](LOCAL_JOURNAL_CORE_20261215.md) is locally verified development only, without UI/storage/activation. Additional expenditure ₹0.
+
 Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing product is frozen. Additional expenditure ceiling: **INR 0**. No date-based release schedule.
 
 ## Current status — 12 December2026

@@ -39,3 +39,4 @@ import '../../../packages/decision-lab/test/yield-rates-reference.test.mjs';
 import '../../../packages/decision-lab/test/exit-costs.test.mjs';
 import '../../../packages/decision-lab/test/exit-costs-reference.test.mjs';
 import '../../../packages/decision-lab/test/extended-evidence.test.mjs';
+import '../../../packages/decision-lab/test/local-journal.test.mjs';
