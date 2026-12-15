@@ -24,3 +24,4 @@ export * from './lp-yield.mjs';
 export * from './yield-rates.mjs';
 export * from './exit-costs.mjs';
 export * from './extended-evidence.mjs';
+export * from './local-journal.mjs';

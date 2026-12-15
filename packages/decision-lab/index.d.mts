@@ -177,3 +177,13 @@ export function evaluateExtendedManual(input:ExtendedManualInput):Readonly<{requ
 export function extendedEconomicRequest(input:ExtendedManualInput):string;
 export interface ExtendedEvidence {readonly format:'RIVEXIS_MANUAL_EXTENDED_REPORT_V1';readonly reportSchemaVersion:'1';readonly product:'RIVEXIS — Risk, Value, Execution, Analysis';readonly request:ImmutableManual<ExtendedManualInput>;readonly result:ExtendedManualResult;readonly economicRequest:Readonly<Record<string,unknown>>;readonly requestFingerprint:string;readonly generatedAt:string;readonly integrityNotice:string}
 export function createExtendedEvidence(input:ExtendedManualInput,config:{generatedAt:string;cryptoProvider?:Crypto}):Promise<ExtendedEvidence>;
+export const JOURNAL_LIMITS:Readonly<{maxUtf8Bytes:200000;maxRevisions:20}>;
+export type JournalJson<T>=T extends Decimal?Readonly<{numerator:string;denominator:string}>:T extends readonly (infer Item)[]?readonly JournalJson<Item>[]:T extends object?{readonly[Key in keyof T]:JournalJson<T[Key]>}:T;
+export type JournalReport=JournalJson<ExtendedEvidence>;
+export interface LocalJournalRevision {readonly decisionId:string;readonly revision:number;readonly recordedAt:string;readonly label:string;readonly report:JournalReport}
+export interface LocalJournal {readonly format:'RIVEXIS_LOCAL_JOURNAL_V1';readonly schemaVersion:'1';readonly revisions:readonly LocalJournalRevision[]}
+export function emptyLocalJournal():LocalJournal;
+export function importExtendedReport(text:string,config?:{cryptoProvider?:Crypto}):Promise<JournalReport>;
+export function importLocalJournal(text:string,config?:{cryptoProvider?:Crypto}):Promise<LocalJournal>;
+export function appendLocalRevision(input:LocalJournal,config:{decisionId:string;label:string;recordedAt:string;expectedRevision:number;reportText:string;cryptoProvider?:Crypto}):Promise<LocalJournal>;
+export function exportLocalJournal(input:LocalJournal,config?:{cryptoProvider?:Crypto}):Promise<string>;
