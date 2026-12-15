@@ -40,3 +40,5 @@ import '../../../packages/decision-lab/test/exit-costs.test.mjs';
 import '../../../packages/decision-lab/test/exit-costs-reference.test.mjs';
 import '../../../packages/decision-lab/test/extended-evidence.test.mjs';
 import '../../../packages/decision-lab/test/local-journal.test.mjs';
+import '../../../packages/decision-lab/test/thesis-review.test.mjs';
+import '../../../packages/decision-lab/test/thesis-review-reference.test.mjs';

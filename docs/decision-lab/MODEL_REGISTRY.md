@@ -1,5 +1,7 @@
 # Initial model governance
 
+15 December addition: manual-thesis-invalidation@0.1.0 and manual-outcome-comparison@0.1.0 are private, locally verified building blocks only. Exact scalar thresholds, bounded immutable replay/event keys and comparable manual outcome differences; no independently verified actuals, journal/UI integration, notification or activation. See [methods and validation](THESIS_REVIEW_MODELS_20261215.md). Earlier dated status entries remain historical.
+
 Owner: Rivexis implementation owner; independent external validator not appointed. Internal arithmetic checks are not an independent audit. Manual-state and four bounded manual Pre-Trade calculators are production-active; see MANUAL_RELEASE_20261206.md and PRETRADE_RELEASE_20261206.md. Reverse models remain inactive.
 
 | Model | Version | Purpose / data | Method / units | Validation / exclusions | Release status |

@@ -4,6 +4,8 @@ Current 15 December status: [PR175 production release](YIELD_EXIT_RELEASE_202612
 
 [File journal UI](FILE_JOURNAL_UI_20261215.md) adds an isolated manual import/revision/download/reopen candidate over PR176. It has no automatic/account persistence, outcome verification, monitoring or activation. Its current validation and preserved initial offline-read failure are documented separately; the core's earlier no-UI statement describes that earlier slice.
 
+15 December follow-up: PR177/0ed105a now passed all9 applicable protected checks, including639 isolated browser cases and7 compiled journal checks; conditional public skipped, not passed. Production release remains unauthorized. [Manual thesis/outcome primitives](THESIS_REVIEW_MODELS_20261215.md) passed424 package/788 financial tests privately; UI/evidence/journal integration and actual-source verification remain pending. Full P11 remains partial; no scheduled service or new spending.
+
 Identity: **RIVEXIS â€” Risk, Value, Execution, Analysis**. Existing product is frozen. Additional expenditure ceiling: **INR 0**. No date-based release schedule.
 
 ## Current status — 12 December2026
