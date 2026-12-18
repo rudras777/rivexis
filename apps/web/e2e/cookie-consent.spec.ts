@@ -6,7 +6,7 @@ test.use({storageState:{cookies:[],origins:[]}});
 const title='Your privacy. Your choice.';
 
 test('first eligible visit waits three seconds, with optional scripts blocked throughout',async({page})=>{
- await page.clock.install();const optional:string[]=[];page.on('request',r=>{if(/tradingview|doubleclick|google-analytics|googletagmanager/.test(r.url()))optional.push(r.url())});
+ await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));const optional:string[]=[];page.on('request',r=>{if(/tradingview|doubleclick|google-analytics|googletagmanager/.test(r.url()))optional.push(r.url())});
  await page.goto('/');await expect(page.locator('[data-consent-platform]')).toHaveAttribute('data-consent-ready','true');await expect(page.getByRole('dialog')).toHaveCount(0);
  await page.clock.runFor(2500);await expect(page.getByRole('dialog')).toHaveCount(0);await page.clock.runFor(600);await expect(page.getByRole('dialog')).toBeVisible();expect(optional).toEqual([]);
 });

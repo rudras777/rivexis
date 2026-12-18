@@ -2,9 +2,10 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdir} from 'node:fs/promises';
 test.beforeEach(async({page})=>{await page.route('**/health',r=>r.fulfill({json:{status:'ready'}}));await page.route('**/api/v1/auth/session-status',r=>r.fulfill({json:{authenticated:false,email_verified:false}}));});
-test('frontier and sensitivity controls use deterministic examples without optional requests',async({page})=>{
- const external:string[]=[],errors:string[]=[];page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:3108'))external.push(r.url())});page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
+test('frontier and sensitivity controls use deterministic examples without optional requests',async({page,baseURL})=>{
+ const external:string[]=[],errors:string[]=[];page.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL!).origin)external.push(r.url())});page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
  const frontier=page.getByRole('figure',{name:'Illustrative capital versus health factor frontier'});await expect(frontier.getByRole('img')).toHaveAttribute('aria-label',/Repay debt modeled/);await frontier.getByRole('button',{name:'Add collateral',exact:true}).click();await expect(frontier.getByRole('img')).toHaveAttribute('aria-label',/Add collateral modeled/);await expect(frontier).toContainText('1.466');await expect(frontier).toContainText('Supply 1 WETH');await frontier.getByRole('button',{name:'Repay debt',exact:true}).click();await expect(frontier).toContainText('Repay 2,100 USDC');await expect(frontier).toContainText('1.509');
+ const groupedBars=frontier.locator('svg rect[data-series]');await expect(groupedBars).toHaveCount(10);for(const end of await groupedBars.evaluateAll(bars=>bars.map(bar=>Number(bar.getAttribute('y'))+Number(bar.getAttribute('height')))))expect(end).toBeCloseTo(220,6);
  const slider=page.getByRole('slider',{name:'Collateral price decrease'});await slider.focus();await slider.press('End');await expect(page.getByRole('img',{name:/Collateral-only shock -30 percent/})).toBeVisible();await slider.press('Home');await expect(page.getByRole('img',{name:/Collateral-only shock 0 percent/})).toBeVisible();
  await expect(page.getByRole('table',{name:'Illustrative defensive alternatives'})).toContainText('1.466');expect(errors).toEqual([]);expect(external).toEqual([]);
 });

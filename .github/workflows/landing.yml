@@ -32,3 +32,11 @@ jobs:
       - run: npm run build:web
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.landing.config.mts
+      - name: Build the existing Worker and anonymous public documents
+        run: npm --workspace @rivexis/web run build:vinext
+        env:
+          NEXT_PUBLIC_RIVEXIS_BUILD_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Verify the landing through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.landing-worker.config.mts
+        env:
+          RIVEXIS_EXPECTED_BUILD_SHA: ${{ github.event.pull_request.head.sha }}
