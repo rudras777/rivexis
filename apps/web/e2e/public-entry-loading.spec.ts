@@ -15,8 +15,8 @@ for(const destination of ['login','signup'])test(`public landing defers auth-rou
  // need not become globally idle for this specific negative-request assertion.
  await page.waitForTimeout(1000);
  expect(premature,'Do not fetch authentication routes before user intent').toEqual([]);
- const hero=page.locator('.folioHero');
- await hero.getByRole('link',{name:destination==='login'?'Log in':/^Create account/}).click();
+ const hero=page.locator('.folioNav');
+ await hero.getByRole('link',{name:destination==='login'?'Log in':'Sign up'}).click();
  // The default workspace destination intentionally omits a redundant next query.
  await expect(page).toHaveURL(new RegExp(`/${destination}$`));
  await expect(page.getByLabel('Email',{exact:true})).toBeVisible();

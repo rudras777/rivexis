@@ -1,3 +1,4 @@
+import {CONSENT_KEY,makeConsent} from '../lib/cookie-consent.mjs';
 import {openWorkspaceSwitcher,test,expect,type Page,type Route} from './browser-test';
 import {sampleSnapshot} from '../../../supabase/functions/rivexis-api/defi-sample.mjs';
 import {DEFAULT_PREFERENCES} from '../../../supabase/functions/rivexis-api/account-preferences.mjs';
@@ -6,6 +7,7 @@ const wallet='0x'+'1'.repeat(40),other='0x'+'2'.repeat(40),instant=new Date('202
 const monitor=(page:Page)=>page.locator('section.instrumentPanel').filter({has:page.getByRole('heading',{name:'Check for changes, with limits.',exact:true})});
 function snapshot(changes:Record<string,unknown>={}){return {...sampleSnapshot(instant.getTime()),sample:false,wallet,coverage:'aave',blockNumber:'28000200',blockHash:'0x'+'1'.repeat(64),...changes}}
 async function setup(page:Page){
+ await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:CONSENT_KEY,value:JSON.stringify(makeConsent({externalMedia:true},instant.getTime()))});
  await page.clock.install({time:instant});
  await page.route('**/health',r=>r.fulfill({json:{status:'ready'}}));
  await page.route('**/api/v1/auth/session-status',r=>r.fulfill({json:{authenticated:true,email_verified:true}}));

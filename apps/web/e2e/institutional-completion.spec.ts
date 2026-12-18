@@ -32,25 +32,22 @@ test('liquidation illustration matches independent example arithmetic and aligns
  await setup(page);
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:1000});await page.goto('/',{waitUntil:'domcontentloaded'});
-  const figure=page.locator('.thresholdPlate');
+  const figure=page.getByRole('figure',{name:'Illustrative collateral sensitivity'});
   // Independent reference: 10*3000*.8/18000; after shock, 10*2400*.8/18000.
-  await expect(figure.locator('.thresholdHeadline strong')).toHaveText(['1.333','1.066']);
-  await expect(figure.locator('figcaption')).toContainText('Hypothetical inputs');
-  await expect(figure).toContainText('Hypothetical inputs; no live oracle or execution evidence');
-  await expect(figure.locator('.healthAxisRange span')).toHaveText(['0.800','1.500']);
-  const positions=await figure.locator('.healthAxisTrack').evaluate(track=>{
-   const box=track.getBoundingClientRect();
-   return ['Boundary','Baseline','Scenario'].map(name=>{
-    const mark=track.querySelector('.healthAxis'+name)!,label=mark.querySelector('span')!;
-    const m=mark.getBoundingClientRect(),l=label.getBoundingClientRect();
-    return {name,fraction:(m.x-box.x)/box.width,labelCenterError:Math.abs((l.x+l.width/2)-(m.x+m.width/2)),labelLeft:l.x,labelRight:l.right};
-   });
+  await expect(figure.getByRole('img')).toHaveAttribute('aria-label',/health factor 1.333 to 1.066/);
+  await expect(figure.locator('figcaption')).toContainText('Illustrative scenario');
+  const positions=await figure.locator('svg').evaluate(svg=>{
+   const bars=Array.from(svg.querySelectorAll('rect'));
+   return bars.map(bar=>({top:Number(bar.getAttribute('y')),height:Number(bar.getAttribute('height')),x:Number(bar.getAttribute('x')),width:Number(bar.getAttribute('width'))}));
   });
-  for(const [index,expected] of [2/7,16/21,8/21].entries()){
-   expect(positions[index].fraction).toBeCloseTo(expected,3);
-   expect(positions[index].labelCenterError).toBeLessThan(1);
-   expect(positions[index].labelLeft).toBeGreaterThanOrEqual(0);expect(positions[index].labelRight).toBeLessThanOrEqual(width);
+  expect(positions).toHaveLength(7);
+  for(const [index,bar] of positions.entries()){
+   const expectedHf=(10*3000*(1-index*.05)*.8)/18000;
+   expect(bar.top).toBeCloseTo(210-expectedHf/1.5*170,3);
+   expect(bar.top+bar.height).toBeCloseTo(210,6);
+   expect(bar.x).toBeGreaterThanOrEqual(0);expect(bar.x+bar.width).toBeLessThanOrEqual(520);
   }
+  const boundary=await figure.locator('svg>line').getAttribute('y1');expect(Number(boundary)).toBeCloseTo(210-170/1.5,6);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
@@ -93,8 +90,8 @@ test('unverified identities receive a usable verification route before workspace
 });
 test('public and account pages retain the native cursor without a decorative overlay',async({page})=>{
  await setup(page);await page.setViewportSize({width:1440,height:1000});await page.goto('/',{waitUntil:'domcontentloaded'});
- await expect(page.locator('.heroFolioWrap')).toHaveCount(0);await expect(page.getByRole('slider')).toHaveCount(0);
- await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toHaveCount(0);
+ await expect(page.locator('.heroFolioWrap')).toHaveCount(0);await expect(page.getByRole('slider',{name:'Collateral price decrease'})).toHaveCount(1);
+ await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.getByRole('figure',{name:'Illustrative capital versus health factor frontier'})).toBeVisible();await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.blockchainBackground,.blockchainCube,.blockchainLines')).toHaveCount(0);await expect(page.locator('.precisionPointer')).toHaveCount(0);
  await page.getByRole('link',{name:'Log in',exact:true}).first().hover();await expect(page.locator('.precisionPointer')).toHaveCount(0);
  for(const route of ['/login','/workspace']){
   // Exercise each actual page: an authenticated /login redirects into /workspace.
