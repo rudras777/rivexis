@@ -1,5 +1,26 @@
 # Decision Lab V2.1 implementation tracker
 
+## Current release reconciliation —19 December2026
+
+Production frontend is PR180/`1bff2d6f9d66046f390bd96f774a0592359ed4e4`, Worker`dbf26552`; this includes prior PR175 manual Yield/Exit/CSV/portfolio and PR177 file-journal releases. The older pending/no-UI statements below are dated history, not today's deployment status. Actual acceptance and rollback are recorded in the append-only implementation checkpoint. The full mandate remains **PARTIAL**. RIVEXIS — Risk, Value, Execution, Analysis. Additional expenditure INR0.
+
+| Capability | Current verified scope / remaining gate |
+|---|---|
+| CAP-01/09 Comparison / Borrow vs Sell | Production manual equal-cash/common-horizon comparison; richer alternatives and verified source adapters remain partial |
+| CAP-02 Reverse Risk | Production manual solvers with forward checks; protocol-exact integration remains partial |
+| CAP-03/14 Pre-Trade / Dilution | Production bounded manual spot/linear/sizing/dilution; verified venue/supply adapters inactive |
+| CAP-04 Exit | Production manual supplied-book, constant-product and net-cost models; executable liquidity/protocol redemption unverified |
+| CAP-05 Portfolio Impact | Production manual holdings/actions/stress and supplied-return research; no live portfolio/history inference |
+| CAP-06 Invalidation | PR178 manual model development only; UI, immutable review history and activation pending |
+| CAP-07 Yield | Production bounded manual rate/compounding and50/50 pool-versus-hold; live rates and advanced protocol models inactive |
+| CAP-08 Allocation | Portfolio metrics are present; validated allocation optimizer/workflow remains pending |
+| CAP-10 Multi-Action | Bounded immutable accounting/sequence primitives exist; consolidated broader strategy workflow remains partial |
+| CAP-11 Crisis Replay | Supplied-return import exists; dedicated historical-price crisis replay remains pending |
+| CAP-12/13 Hedge / Look-through | Dedicated signed hedge and dependency-exposure workflows remain pending |
+| CAP-15 Journal / Verification | Production file journal for supported Yield/Exit reports; PR179 manual review replay evidence is development-only, outcome UI and broader journal integration pending |
+
+Current authorized refinement: [feature search and continuous landing flow](FEATURE_SEARCH_FLOW_20261219.md), final checks pending. Search does not advertise unreleased models. Next independent P0 work is the manual review/invalidation interface over PR178/179, with separate evidence history and no automatic account storage, scheduler or delivery. Account-backed persistence, additional live providers and durable notifications require their own validated rights/capacity/security and specific activation authorization; they do not block independent local work. External audit/legal/commercial assurance is not claimed.
+
 Current 15 December status: [PR175 production release](YIELD_EXIT_RELEASE_20261215.md) is active and Browser-verified at b234532. Older pending entries below are historical. Bounded manual Yield/Exit and CSV/portfolio prerequisites are included; full V2.1 remains partial. [Local journal core](LOCAL_JOURNAL_CORE_20261215.md) is locally verified development only, without UI/storage/activation. Additional expenditure ₹0.
 
 [File journal UI](FILE_JOURNAL_UI_20261215.md) adds an isolated manual import/revision/download/reopen candidate over PR176. It has no automatic/account persistence, outcome verification, monitoring or activation. Its current validation and preserved initial offline-read failure are documented separately; the core's earlier no-UI statement describes that earlier slice.

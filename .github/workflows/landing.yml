@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'apps/web/components/landing/**'
+      - 'apps/web/components/feature-search/**'
+      - 'apps/web/components/PublicNav.tsx'
+      - 'apps/web/components/AppShell.tsx'
+      - 'apps/web/e2e/feature-search.spec.ts'
       - 'apps/web/components/Home.tsx'
       - 'apps/web/components/CookieConsent.tsx'
       - 'apps/web/components/cookie-consent.module.css'
@@ -28,7 +32,7 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: python scripts/decision-lab/verify_freeze.py
-      - run: node --test apps/web/lib/landing-example.test.mjs
+      - run: node --test apps/web/lib/landing-example.test.mjs apps/web/components/feature-search/feature-index.test.mjs
       - run: npm run build:web
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
       - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.landing.config.mts
