@@ -1,0 +1,15 @@
+.trigger,.close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-height:44px;padding:10px;border:0;border-radius:12px;background:transparent;color:var(--secondary);cursor:pointer}
+.trigger:hover,.close:hover{color:var(--text);background:var(--elevated)}.trigger:disabled{opacity:.55;cursor:default}
+.trigger svg,.close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.dialog{box-sizing:border-box;width:min(580px,calc(100% - 32px));max-width:none;max-height:80svh;margin:clamp(32px,10svh,96px) auto auto;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);font:400 16px/1.5 var(--font-geist-sans),Arial,sans-serif;box-shadow:0 24px 80px #0004;overflow:auto;overscroll-behavior:contain}
+.dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+.searchRow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center;padding:0 4px 12px}
+.dialog input.input[type=search]{box-sizing:border-box;width:100%;min-width:0;min-height:52px;margin:0;padding:12px;border:0;border-radius:8px;background:transparent;color:var(--text);font:400 18px/1.5 var(--font-geist-sans),Arial,sans-serif;box-shadow:none}
+.input::placeholder{color:var(--secondary)}.results{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dialog .results a{box-sizing:border-box;display:flex;align-items:center;min-height:48px;padding:12px 16px;border-radius:10px;color:var(--text);text-decoration:none;font-size:16px;font-weight:400;line-height:1.5}
+.dialog .results a:hover{background:var(--elevated)}.trigger:focus-visible,.dialog :is(a,button,input):focus-visible{outline:2px solid var(--soft);outline-offset:2px}.empty{padding:16px;margin:0;color:var(--secondary);font-size:16px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){:global(.folioNav):has(.trigger){grid-template-columns:minmax(0,1fr) 44px auto;column-gap:8px}:global(.folioNav):has(.trigger) :global(.mobileNav){grid-column:3}:global(.folioNav) .trigger{grid-column:2;grid-row:1}.dialog{padding:12px;margin-top:24px;max-height:calc(100svh - 48px)}}
+@media(max-width:380px){:global(.workspaceHeaderBar):has(.trigger){height:auto;min-height:64px;flex-wrap:wrap;padding-block:8px}:global(.workspaceHeaderBar):has(.trigger) :global(.workspaceHeaderActions){margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){.dialog[open]{animation:appear .12s ease-out}@keyframes appear{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}}
+:global([data-motion=reduce]) .dialog{animation:none}

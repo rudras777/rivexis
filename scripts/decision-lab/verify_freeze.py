@@ -5,10 +5,10 @@ import sys
 BASELINE = "39ccf14f7ba371debf7b8fd65687de93313479a9"
 allowed = ("packages/decision-lab/", "docs/decision-lab/", "scripts/decision-lab/",
            "apps/web/app/decision-lab/", "apps/web/components/decision-lab/",
-           "apps/web/components/landing/")
+           "apps/web/components/landing/", "apps/web/components/feature-search/")
 registration = ("supabase/functions/rivexis-api/defi-decision-lab.test.mjs",
                 ".github/workflows/decision-lab.yml", ".github/workflows/landing.yml",
-                "apps/web/e2e/landing-decision.spec.ts", "apps/web/lib/landing-example.mjs",
+                "apps/web/e2e/landing-decision.spec.ts", "apps/web/e2e/feature-search.spec.ts", "apps/web/lib/landing-example.mjs",
                 "apps/web/lib/landing-example.d.mts", "apps/web/lib/landing-example.test.mjs")
 # Owner explicitly approved this single test-only exception on 7 December 2026.
 # Pin the entire reviewed blob; this is not permission for other existing edits.
@@ -25,6 +25,10 @@ approved_landing = {'apps/web/app/page.tsx': '4cd10eb20c93d277ac5462130cbc5938b4
 # Exact landing regression fixtures: replacement charts/header selectors and accepted
 # consent dated to each financial test clock; financial assertions remain intact.
 approved_landing.update({'apps/web/e2e/blockchain-background.spec.ts': '0ad4c0b9d130f8dc308b222080e56137f93bd9d3', 'apps/web/e2e/bounded-monitor-lifecycle.spec.ts': '135316a492e594aa773f97d44152b0862ccca3f8', 'apps/web/e2e/institutional-completion.spec.ts': 'fda144c985b3f83bff94422d86530d96d7fcc384', 'apps/web/e2e/overview-evidence.spec.ts': 'cd4a343d88c62ef415f0ecb501523b8b1503b8bd', 'apps/web/e2e/public-entry-loading.spec.ts': '5527e9a3a560b520cd2bec3a2df67b726a67ba5f', 'apps/web/e2e/workspace-connectivity.spec.ts': '386cdd0516589b72f974468541cd8e4bdf82fcda'})
+
+# Owner19December requested public and signed-in feature search. Header registration
+# only; exact reviewed blobs. No authentication/session/API or finance changes.
+approved_landing.update({'apps/web/components/PublicNav.tsx': 'ba7bc499f11bbad9a41ccf63862824f5325e5ebe', 'apps/web/components/AppShell.tsx': 'c60a4e70b315d28b9b2e2a85a82ac7027e666d05'})
 
 changes = subprocess.check_output(["git", "diff", "--name-status", BASELINE], text=True).splitlines()
 errors = []
