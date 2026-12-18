@@ -15,7 +15,7 @@ test('public mobile navigation dismisses predictably and identifies the current 
   await expect(menu).toHaveJSProperty('open',false);
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page.getByRole('heading',{name:'Understand your exposure.',exact:true}).click();
+  await page.getByRole('heading',{name:'From action to consequence.',exact:true}).click();
   await expect(menu).toHaveJSProperty('open',false);
   await trigger.click();
   await menu.getByRole('link',{name:'Methodology',exact:true}).click();
@@ -29,6 +29,7 @@ test('public skip navigation moves keyboard focus to the page content',async({pa
   await setup(page);
   for(const route of ['/','/platform']){
     await page.goto(route);
+    await expect(page.locator('[data-consent-platform]')).toHaveAttribute('data-consent-ready','true');
     await page.keyboard.press('Tab');
     const skip=page.getByRole('link',{name:'Skip to content',exact:true});
     await expect(skip).toBeFocused();
@@ -37,41 +38,20 @@ test('public skip navigation moves keyboard focus to the page content',async({pa
     await expect(page.locator('#main-content')).toBeFocused();
   }
 });
-test('landing model evidence and grouped resources remain legible across fourteen viewport and theme combinations',async({page})=>{
-  test.setTimeout(90000);await setup(page);await page.emulateMedia({reducedMotion:'reduce'});
-  const legacyArtwork:string[]=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/diagrams/'))legacyArtwork.push(r.url())});
-  for(const theme of ['dark','light'])for(const width of [320,390,768,1024,1440,1920,2560]){
-    await page.setViewportSize({width,height:1000});await page.addInitScript(t=>localStorage.setItem('rivexis_theme',t),theme);await page.goto('/',{waitUntil:'domcontentloaded'});
-    await expect(page.locator('.featureDiagram')).toHaveCount(0);expect(legacyArtwork).toEqual([]);
-    // Read geometry together in one layout frame; retain every clearance and style assertion.
-    const figures=await page.locator('.productVisual').evaluateAll(elements=>{
-      const rect=(element:Element)=>{const {x,y,width,height}=element.getBoundingClientRect();return{x,y,width,height}};
-      const style=(element:Element)=>{const s=getComputedStyle(element);return{background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow}};
-      return elements.map(figure=>({frame:rect(figure),canvas:rect(figure.querySelector('.visualCanvas')!),caption:rect(figure.querySelector('figcaption')!),style:style(figure),last:figure.lastElementChild?.tagName,cards:Array.from(figure.querySelectorAll('.compositionCard'),card=>({box:rect(card),style:style(card),className:card.className}))}));
-    });
-    for(const {frame,canvas,caption,style,last,cards} of figures){
-      for(const card of cards){
-        expect(card.style).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none'});
-        expect(card.box.x).toBeGreaterThanOrEqual(frame.x);expect(card.box.x+card.box.width).toBeLessThanOrEqual(frame.x+frame.width);
-        expect(card.box.y+card.box.height,`${theme} ${width}px ${card.className} caption clearance`).toBeLessThanOrEqual(canvas.y+canvas.height-32);
-      }
-      expect({...style,last}).toEqual({background:'rgba(0, 0, 0, 0)',border:'0px',shadow:'none',last:'FIGCAPTION'});
-      expect(caption.y+.5,'caption follows canvas within half a CSS pixel of fractional-coordinate rounding').toBeGreaterThanOrEqual(canvas.y+canvas.height);
-    }
-    const footer=page.getByRole('contentinfo');await expect(footer.getByRole('heading')).toHaveText(['Resources','Company','Trust']);await expect(footer.locator('a[href*="linkedin"]')).toHaveCount(0);await expect(footer.locator('a[href*="github.com"]')).toHaveCount(0);expect(await footer.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(theme==='dark'?'rgb(5, 5, 5)':'rgba(0, 0, 0, 0)');
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${theme} ${width}`).toBe(true);
-    for(const selector of ['.showcaseLayout','.gasLayout','.defenseLayout']){
-      const layout=page.locator(selector),frame=await layout.boundingBox(),copy=await layout.locator(':scope>div').first().boundingBox(),art=await layout.locator(':scope>.productVisual').boundingBox();
-      if(width>=1200){
-        expect(frame!.width,`${selector} uses desktop width`).toBeGreaterThan(width*.88);expect(frame!.x).toBeLessThanOrEqual(width*.05);
-        const [left,right]=selector==='.gasLayout'?[art!,copy!]:[copy!,art!];
-        expect(left.x+left.width,`${selector} alternates without overlap`).toBeLessThan(right.x);expect(right.x+right.width).toBeGreaterThan(width*.94);
-      }else expect(copy!.y+copy!.height,`${selector} retains copy-first mobile order`).toBeLessThanOrEqual(art!.y+.5);
-    }
-    await expect(page.locator('.thresholdHeadline strong')).toHaveText(['1.333','1.066']);await expect(page.locator('.comparisonColumns strong')).toHaveText(['1.333','1.509']);
-    if(theme==='dark'&&[390,1440].includes(width))for(const [index,figure] of (await page.locator('.productVisual').all()).entries())await figure.screenshot({path:test.info().outputPath(`portrait-${width}-${index}.png`)});
-  }
+test('landing analysis, footer and routes remain legible across fourteen viewport and theme combinations',async({page})=>{
+ test.setTimeout(90000);await setup(page);await page.emulateMedia({reducedMotion:'reduce'});
+ for(const theme of ['dark','light'])for(const width of [320,390,768,1024,1440,1920,2560]){
+  await page.setViewportSize({width,height:1000});await page.addInitScript(t=>localStorage.setItem('rivexis_theme',t),theme);await page.goto('/',{waitUntil:'domcontentloaded'});
+  await expect(page.getByRole('heading',{level:1})).toContainText('Understand the decision');
+  await expect(page.locator('.ethereumOrbitArt,.featureDiagram,canvas')).toHaveCount(0);
+  const figures=await page.locator('main figure').evaluateAll(elements=>elements.map(el=>({x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth})));
+  expect(figures.length).toBe(4);
+  for(const f of figures){expect(f.x).toBeGreaterThanOrEqual(0);expect(f.right).toBeLessThanOrEqual(width);expect(f.width).toBeGreaterThan(200);expect(f.background).toBe('rgba(0, 0, 0, 0)');expect(f.border).toBe('0px');}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${theme} ${width}`).toBe(true);
+  const footer=page.getByRole('contentinfo');await expect(footer.getByRole('heading')).toHaveText(['Platform','Research','Legal & privacy']);await expect(footer.getByRole('button',{name:'Cookie Preferences',exact:true})).toBeAttached();
+ }
 });
+
 test('landing footer resources resolve without motion controls and preserve device preferences',async({page,request})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});const footer=page.getByRole('contentinfo');
   for(const href of ['/methodology','/docs','/about','/security','/demo']){await expect(footer.locator(`a[href="${href}"]`)).toHaveCount(1);expect((await request.get(href)).ok()).toBe(true);}
@@ -85,7 +65,7 @@ async function setup(page:Page,member=false){
 }
 test('guest feature entries preserve their destination and direct protected URLs withhold analysis',async({page})=>{
   await setup(page);await page.goto('/',{waitUntil:'domcontentloaded'});
-  await expect(page.getByRole('heading',{level:1})).toHaveText('See beyond the market.Understand the risk.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Understand the decisionbefore you committhe capital.');
   await expect(page.locator('.folioNav').getByRole('link',{name:'Log in',exact:true})).toBeVisible();
   await expect(page.locator('.folioNav').getByRole('link',{name:'Sign up',exact:false})).toBeVisible();
   await page.getByRole('link',{name:'Open GasGuard',exact:false}).click();
@@ -100,8 +80,8 @@ test('interactive educational analysis also requires a verified free account',as
   await expect(page.getByRole('heading',{name:'Session ended'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Explore a hypothetical sample',exact:true})).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Log in again',exact:true})).toHaveAttribute('href','/login?next=%2Fdemo');
-  await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('slider')).toHaveCount(0);
-  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toBeVisible();
+  await page.goto('/',{waitUntil:'domcontentloaded'});await expect(page.getByRole('slider',{name:'Collateral price decrease'})).toHaveCount(1);
+  await expect(page.locator('.signatureRiskField,.riskAtlas,canvas')).toHaveCount(0);await expect(page.locator('.blockchainBackground')).toHaveCount(0);await expect(page.locator('.ethereumOrbitArt img')).toHaveCount(0);
 });
 test('returning-user login opens the allowlisted feature without exposing credentials',async({page})=>{
   await setup(page);await page.route('**/api/v1/auth/web/login',async r=>{await setup(page,true);return r.fulfill({status:200,json:{csrf_token:'ENTRY_TEST_CSRF'}})});
@@ -138,7 +118,7 @@ test('demo context is isolated and confirmed logout clears financial memory befo
   await page.route('**/api/v1/auth/web/login',async r=>{await setup(page,true);return r.fulfill({status:200,json:{csrf_token:'ENTRY_TEST_CSRF'}})});
   await page.goto('/app',{waitUntil:'domcontentloaded'});await page.getByLabel('Public Ethereum address').fill('0x6164eb38bADD2d7A8ab87CD9939ddAcfbB007f18');await page.getByRole('button',{name:'Inspect wallet',exact:true}).click();
   await expect(page.getByText('$30,000.00',{exact:true})).toBeVisible();
-  await page.getByRole('link',{name:'Rivexis home',exact:true}).click();await page.getByRole('link',{name:'Explore an educational demo',exact:false}).click();await expect(page).toHaveURL(/\/demo$/);await expect(page.getByRole('button',{name:'Explore a hypothetical sample'})).toBeVisible();
+  await page.getByRole('link',{name:'Rivexis home',exact:true}).click();await page.getByRole('link',{name:'Explore educational demo',exact:false}).click();await expect(page).toHaveURL(/\/demo$/);await expect(page.getByRole('button',{name:'Explore a hypothetical sample'})).toBeVisible();
   await expect(page.getByText('$30,000.00',{exact:true})).toHaveCount(0);
   await page.getByRole('link',{name:'Rivexis home',exact:true}).click();await page.locator('.folioNav').getByRole('link',{name:'Open dashboard',exact:false}).click();
   await expect(page.getByText('$30,000.00',{exact:true})).toBeVisible();

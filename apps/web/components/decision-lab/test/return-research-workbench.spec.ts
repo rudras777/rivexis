@@ -68,7 +68,7 @@ test('compact mobile research preserves readable assumptions and clear cookie ac
  await page.getByText('Assumptions and data',{exact:true}).click();
  await example(page);await analyze(page);
  await page.getByRole('heading',{name:'Common-period estimates',exact:true}).press('Control+End');
- const button=page.getByRole('button',{name:'Export JSON evidence'}),settings=page.getByRole('button',{name:'Cookie Settings',exact:true});
+ const button=page.getByRole('button',{name:'Export JSON evidence'}),settings=page.getByRole('button',{name:'Cookie Preferences',exact:true});
  await button.scrollIntoViewIfNeeded();
  const a=await button.boundingBox(),b=await settings.boundingBox();expect(a).not.toBeNull();expect(b).not.toBeNull();
  const overlap=Math.max(0,Math.min(a!.x+a!.width,b!.x+b!.width)-Math.max(a!.x,b!.x))*Math.max(0,Math.min(a!.y+a!.height,b!.y+b!.height)-Math.max(a!.y,b!.y));expect(overlap).toBe(0);

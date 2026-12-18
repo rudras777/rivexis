@@ -7,12 +7,16 @@ import styles from './cookie-consent.module.css';
 type Decision={version:string;decidedAt:number;expiresAt:number;externalMedia:boolean};
 const ConsentContext=createContext({externalMedia:false,openSettings:()=>{}});
 export function useCookieConsent(){return useContext(ConsentContext)}
+export function CookiePreferences(){const {openSettings}=useCookieConsent();return <button type="button" className={styles.preferenceLink} onClick={openSettings}>Cookie Preferences</button>}
 export function CookieConsent({children}:{children:ReactNode}){
  const path=usePathname();
  const policy=path==='/privacy'||path==='/cookies'||path==='/security';
  const [decision,setDecision]=useState<Decision|null>(null),[ready,setReady]=useState(false),[editing,setEditing]=useState(false),[managing,setManaging]=useState(false),[externalMedia,setExternalMedia]=useState(false),[notice,setNotice]=useState('');
  const memory=useRef<Decision|null>(null),volatile=useRef(false),dialog=useRef<HTMLDivElement>(null),lastFocus=useRef<HTMLElement|null>(null);
- const open=editing||(!decision&&!policy);
+ const [promptReady,setPromptReady]=useState(false);
+ const needsConsent=ready&&!decision&&!policy;
+ const open=editing||(needsConsent&&promptReady);
+ useEffect(()=>{setPromptReady(false);if(!needsConsent)return;const id=setTimeout(()=>setPromptReady(true),3000);return()=>clearTimeout(id)},[needsConsent]);
  const refresh=useCallback(()=>{
   let next:Decision|null=null;
   try{next=readConsent(volatile.current?JSON.stringify(memory.current):localStorage.getItem(CONSENT_KEY))}catch{next=readConsent(JSON.stringify(memory.current))}
@@ -38,8 +42,8 @@ export function CookieConsent({children}:{children:ReactNode}){
   setDecision(next);setEditing(false);setManaging(false);
  }
  return <ConsentContext.Provider value={{externalMedia:ready&&decision?.externalMedia===true,openSettings}}>
-  <div inert={open} className={open?styles.blurred:undefined} data-consent-platform="" data-consent-ready={ready}>{children}</div>
-  {!open&&<div className={styles.settings}><button type="button" onClick={openSettings}>Cookie Settings</button><span aria-live="polite" className={styles.srOnly}>{notice}</span></div>}
+  <div inert={open} aria-hidden={open?true:undefined} className={open?styles.blurred:undefined} data-consent-platform="" data-consent-ready={ready}>{children}{path!=='/'&&<footer className={styles.footer} aria-label="Privacy preferences"><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a><CookiePreferences/></footer>}</div>
+  <span aria-live="polite" className={styles.srOnly}>{notice}</span>
   {open&&<div className={styles.overlay}>
    <div ref={dialog} className={styles.dialog} data-ready={ready} role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-description" tabIndex={-1} onKeyDown={event=>{
     if(event.key==='Escape'){event.preventDefault();event.stopPropagation()}

@@ -1,0 +1,34 @@
+name: landing
+on:
+  pull_request:
+    paths:
+      - 'apps/web/components/landing/**'
+      - 'apps/web/components/Home.tsx'
+      - 'apps/web/components/CookieConsent.tsx'
+      - 'apps/web/components/cookie-consent.module.css'
+      - 'apps/web/lib/landing-example*'
+      - 'apps/web/e2e/landing-decision.spec.ts'
+      - 'scripts/decision-lab/playwright.landing.config.mts'
+      - '.github/workflows/landing.yml'
+permissions:
+  contents: read
+concurrency:
+  group: landing-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  landing-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: python scripts/decision-lab/verify_freeze.py
+      - run: node --test apps/web/lib/landing-example.test.mjs
+      - run: npm run build:web
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.landing.config.mts
