@@ -7,19 +7,33 @@ The owner explicitly requested replacing the landing page and revising platform-
 The repository contains 1047 source/document files in the initial `rg --files` inventory. Root architecture, engineering standards, naming registry, web instructions, current checkpoint, main branch and actual public production page were inspected. Production baseline is PR177 squash `7b308f825d87eb51660c36aceec9e682fc37af68`. New development PR178/179 is deliberately absent from this release branch. Public desktop and375px mobile before images were observed in Browser; the four screenshots mentioned in the attachment were not separately attached in this message. Actual deployed sections and their source are the comparison baseline.
 
 | Surface | Authoritative implementation / status | Landing treatment |
+
 |---|---|---|
+
 | Home | `app/page.tsx`, `Home.tsx`; previous Ethereum art and three illustrations; `landing.css` | Replace Home body through isolated `components/landing`; old artwork/components/CSS retained for other consumers |
+
 | Typography/tokens | `layout.tsx` uses installed Geist1.7.2, SIL OFL1.1; `product.css` and subsequent control/theme styles | Reuse the installed font and actual black/lime/light tokens. Scoped regular-weight headings,16–18px body, tabular metrics. No font request/dependency/global token change |
+
 | Navigation/auth | `PublicNav`, `PublicNavigation`, `Brand`, `AuthActions` / `FeatureLink`, shared public-session query and destination sanitizer | Reused with explicit tabindex0 on the skip link for native WebKit keyboard focus. Guest feature links retain login destination; verified sessions retain workspace routes; no new auth client |
+
 | LiquidationGuard | `/workspace`, `DeFiContext`, block-pinned Edge adapters and shared `defi-model.mjs`; Aave normal-mode and bounded Morpho | Existing route and coverage. Landing demonstrates only the educational Aave fixture, never a live wallet |
+
 | Scenario/Defense | `/workspace/scenarios`, `/workspace/frontier`, canonical scenario/frontier; 5% budget increments, at most two actions | Canonical sensitivity and bounded selected repayment; show the collateral alternative missing the target |
+
 | GasGuard | `/workspace/transactions`, existing supported read-only transaction workflow | Canonical withdrawal effect; explicitly no call, allowance or gas estimate was checked. No PROCEED/MODIFY/WAIT/AVOID claims |
+
 | Other workspace views | Overview, wallets, decisions, reports, history, saved, investigations, networks, protocol-history, contracts, monitors/alerts, provider/settings/workspace management | Preserved. Do not promote monitoring records or browser polling as continuous protection |
+
 | Legacy engine routes | Dynamic `/workspace/engines/[engine]` redirects to workspace; runtime-boundary layout says provider evidence can be UNKNOWN. `api.ts` maps B1–B5/F1–F5; retained Python runtime is not current Edge deployment | Not advertised as ten live provider engines |
+
 | Manual Decision Lab | Root state, pre-trade, reverse-risk, compare(sale/loan), returns(CSV), portfolio, yield, exit, journal routes at released main | Editorial index labels manual/supplied/file workflows explicitly; no hidden-exposure or historical-crisis tool invented |
+
 | Future review models | PR178 kernels / PR179 evidence are unmerged development | Omitted from marketing; no decision-invalidation or actual-outcome verification claim |
+
 | Charts/icons/motion | Local SVG PositionCharts, ObservationChart, FrontierChart; optional official TradingView ExchangeChart; local FunctionIcon stroke family; CSS motion | New lightweight SVG examples only. No chart/animation dependency, market API, coin image, canvas, video or optional provider request |
+
 | Consent | Global `CookieConsent`, local `cookie-consent.mjs`, existing ExchangeChart opt-in; external media only, no ads/optional analytics | Three-second eligible-visit delay; same180-day/version/storage semantics; footer access, no floating trigger |
+
 | Backend/infrastructure | Existing Providers, same-origin bounded proxy, Supabase API47/auth/RLS/Postgres, Brevo transport, Cloudflare Worker/gateway | No migration, API/auth, credentials, resource, DNS, email or service changes |
 
 ## Implemented presentation
@@ -42,13 +56,11 @@ Run canonical Next build and existing Worker build, full relevant regressions, f
 
 Rollback: protected revert of this landing/consent slice to the previous approved frontend. Existing resources, original financial models, users, sessions and data do not need restoration. Test captures are isolated fixtures; genuine Browser observations and production acceptance are recorded separately in the checkpoint.
 
-
 ## 18 December follow-through
 
 The first138-case run had131 passes/7 failures: duplicate background/modal policy links in3 engines, the renamed demo CTA fixture in3 engines and WebKit skip focus. An initial hydration-ready test wait did not solve focus:30-case stress produced20 passes and10 WebKit failures. Alt+Tab also failed; that temporary experiment and diagnostic logging were removed. Diagnostics proved WebKit skipped anchors without an explicit tab index and focused the new chart button. Adding tabindex0 to the actual shared skip link restored ordinary Tab focus; the unchanged focus/Enter assertions passed. No alternate shortcut, retry, skipped case or weakened assertion is retained. Nine exact landing exceptions include this one-attribute accessibility fix and the public-document generator headline sentinel. Final integrated run and production status are recorded in the checkpoint, separately from these historical failures.
 
 The Worker build correctly rejected the new page against its old landing-heading sentinel. Only that expected headline in `apps/web/scripts/build-worker.mjs` is updated; full HTML, SHA/build identity, anonymous-cookie exclusion, security headers, asset existence and recovery-form checks are retained. Public-document routing, deployments and infrastructure are unchanged.
-
 
 ## Owner steering and release prerequisite —18 December
 
@@ -61,3 +73,9 @@ Required CI found GHSA-p4f5-76q4-ffq7 in the existing Vite8.3.5 development-serv
 The normal Vite patch resolution updated PostCSS to8.5.35, which requires source-map-js1.3.0. The complete SBOM correctly rejected the prior forced1.2.2 pin. The existing root direct pin and override are upgraded together to1.3.0, retaining every other security override. No package is downgraded and the inventory is not narrowed. Reinstall succeeds, audit has no high/critical findings and the complete locked SBOM contains372 components. Twelve exact original-file exceptions now cover the landing, consent and necessary release dependency maintenance. One pre-existing moderate semver advisory remains visible under the unchanged audit policy; no new audit exception is introduced.
 
 Rollback after the dependency patch: prefer a protected UI/consent revert that retains the Vite/source-map security updates and adjusts the public-document headline sentinel to the reverted page. An emergency existing-Worker rollback can use the prior known-good frontend artifact after verifying its identity; it requires no customer-data restore. Do not intentionally restore a vulnerable development dependency graph as the long-term source rollback.
+
+### CI portability follow-through —18 December
+
+Candidate9d168b4 passed all138 local three-engine checks and9 compiled-Worker checks. CI found18 screenshot writes using a workstation-relative output folder, plus a Firefox secondary-page navigation timeout. Screenshots now use Playwright testInfo.outputPath (unique existing test output directory); secondary-page public health/session requests receive the same isolated fixtures as the original page, and navigation waits for response commit followed by explicit consent hydration and unchanged UI/storage assertions. No timeout increase, retry, assertion removal or application change. CI119-pass/19-fail receipt is retained; fresh checks required.
+
+Broader web CI374-pass/17-fail exposed obsolete orbit/hero/threshold selectors after the requested replacement. Regressions now inspect the new deterministic SVGs, independent HF/bar geometry and native header auth entries while retaining accessibility, no-network, motion, cursor and routing coverage. Two existing fake-clock financial suites now seed the explicit returning-visitor consent at their own October fixture timestamp, rather than future real-clock consent rejected on refresh; no finance timer/math/provider behavior changed. All original monitoring/stale-evidence assertions remain. Exact file blobs are recorded by the boundary guard; fresh full regressions required.

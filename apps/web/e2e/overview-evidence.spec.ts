@@ -1,3 +1,4 @@
+import {CONSENT_KEY,makeConsent} from '../lib/cookie-consent.mjs';
 import {test,expect,type Page} from './browser-test';
 import AxeBuilder from '@axe-core/playwright';
 import {sampleSnapshot} from '../../../supabase/functions/rivexis-api/defi-sample.mjs';
@@ -5,6 +6,7 @@ import {DEFAULT_PREFERENCES} from '../../../supabase/functions/rivexis-api/accou
 const wallet='0x'+'1'.repeat(40),instant=new Date('2026-10-18T03:00:00Z');
 const snapshot=(changes:Record<string,unknown>={})=>({...sampleSnapshot(instant.getTime()),sample:false,wallet,blockNumber:'28000123',blockHash:'0x'+'1'.repeat(64),...changes});
 async function setup(page:Page,data=snapshot(),fixed=true){
+ await page.addInitScript(({key,value})=>localStorage.setItem(key,value),{key:CONSENT_KEY,value:JSON.stringify(makeConsent({externalMedia:true},instant.getTime()))});
  await page.clock.install({time:instant});if(fixed)await page.clock.setFixedTime(instant);
  await page.route('**/health',r=>r.fulfill({json:{status:'ready'}}));
  await page.route('**/api/v1/auth/session-status',r=>r.fulfill({json:{authenticated:true,email_verified:true}}));
