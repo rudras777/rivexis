@@ -19,6 +19,7 @@ export const FEATURES = Object.freeze([
   ['Return Research','/decision-lab/returns','csv import statistics benchmark volatility sharpe drawdown',false],
   ['Yield Analysis','/decision-lab/yield','yield apr apy lending staking pool lp rewards interest',false],
   ['Exit Analysis','/decision-lab/exit','exit liquidity order book slippage pool proceeds',false],
+  ['Decision Review','/decision-lab/review','thesis invalidation rule replay outcome actual comparison review history',false],
   ['Decision Journal','/decision-lab/journal','journal file reports replay revisions',false],
   ['Methodology','/methodology','formulas sources models coverage limitations',false],
   ['Documentation','/docs','docs help guide',false],

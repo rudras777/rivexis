@@ -37,6 +37,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.extended-worker.config.mts
       - name: Verify local journal replay and export through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.journal-worker.config.mts
+      - name: Verify manual review and immutable history through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.review-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-
