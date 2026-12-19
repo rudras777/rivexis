@@ -74,6 +74,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.hedge-worker.config.mts
       - name: Verify manual hidden exposure through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.exposure-worker.config.mts
+      - name: Verify bounded manual allocation candidates through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.allocation-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-
@@ -82,6 +84,15 @@ jobs:
           --config playwright.compatibility.config.ts --project=firefox
           --grep 'monitor rejects invalid block identity without replacing verified evidence|verification works with a manually supplied email when session storage is blocked'
           --repeat-each=20 --max-failures=1
+      - name: Diagnose observed Firefox public navigation without JavaScript
+        working-directory: apps/web
+        run: >-
+          node ../../node_modules/@playwright/test/cli.js test cookie-consent.spec.ts
+          --config ../../scripts/decision-lab/playwright.firefox-nojs.config.mts --project=firefox
+          --repeat-each=20 --max-failures=1
+      - name: Require complete separate no-JavaScript diagnostic evidence
+        if: always()
+        run: node scripts/decision-lab/verify-firefox-nojs.mjs
       - name: Record bounded fixture failure context
         if: always()
         run: node scripts/decision-lab/print-firefox-diagnostics.mjs

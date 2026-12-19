@@ -221,3 +221,18 @@ exposureResult.exposures.push({});
 // @ts-expect-error Manual source cannot become verified.
 exposureResult.graphSources[0].verified=true;
 void numericExposure;void doubleCountedNode;
+
+import {evaluateAllocationCandidates,type AllocationInput} from '../index.mjs';
+declare const allocationInput:AllocationInput;
+const allocationResult=evaluateAllocationCandidates(allocationInput);
+// @ts-expect-error Covariance entries must be decimal strings, never binary floats.
+evaluateAllocationCandidates({...allocationInput,covariance:[[0.04]]});
+// @ts-expect-error Unsupported objectives cannot impersonate this finite-grid model.
+evaluateAllocationCandidates({...allocationInput,objective:'RISK_PARITY'});
+// @ts-expect-error No global optimum may be asserted.
+allocationResult.search.globalOptimumClaimed=true;
+// @ts-expect-error Trade candidates are immutable and read-only.
+allocationResult.candidates.push({});
+// @ts-expect-error Wallet/borrowing actions are outside this spot candidate contract.
+const borrowAsAllocationAction:NonNullable<typeof allocationResult.best>['actions'][number]={kind:'borrow',liabilityId:'loan',amount:'10',fee:'0'};
+void borrowAsAllocationAction;
