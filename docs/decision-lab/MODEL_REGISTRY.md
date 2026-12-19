@@ -97,3 +97,8 @@ The five models above now have local UI candidates at `/decision-lab/yield` and 
 ## Review history integration —19 December2026
 
 `review-journal.mjs` is a bounded interchange/history adapter over the exact manual review models, not an additional financial model. Separate V1 format, full replay, immutable observation IDs, explicit criteria versions, per-decision chronological revisions.8 history tests/440 package/804 combined financial tests passed locally. No UI, persistence, source verification or activation is included; see [dated scope](REVIEW_JOURNAL_CORE_20261219.md).
+
+
+## Manual hedge comparison —19 December2026
+
+manual-hedge-comparison@0.1.0: additive manual signed linear hedge and cash-cost comparison, explicit basis/coverage/funding/margin shortfalls; exact Decimal kernel plus separate replay evidence. No venue validation or live adapter. [Contract](HEDGE_COMPARISON_20261219.md).

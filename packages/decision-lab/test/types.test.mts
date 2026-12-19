@@ -199,3 +199,12 @@ reviewJournal.revisions.push({});
 // @ts-expect-error Review journals use a separate format from Yield/Exit histories.
 const legacyAsReview:ReviewJournal={format:'RIVEXIS_LOCAL_JOURNAL_V1',schemaVersion:'1',revisions:[]};
 void legacyAsReview;
+import {evaluateHedgeComparison,type HedgeComparisonInput} from '../index.mjs';
+declare const hedgeInput:HedgeComparisonInput;
+const hedgeResult=evaluateHedgeComparison(hedgeInput);
+// @ts-expect-error Financial return inputs are decimal strings.
+evaluateHedgeComparison({...hedgeInput,positionReturn:0.1});
+// @ts-expect-error No venue validation can be invented.
+hedgeResult.fundingAssessment.venueValidated=true;
+// @ts-expect-error No verified market data mode is accepted.
+evaluateHedgeComparison({...hedgeInput,dataMode:'VERIFIED_OBSERVATION'});

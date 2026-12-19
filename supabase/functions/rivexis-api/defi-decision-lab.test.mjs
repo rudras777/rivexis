@@ -44,3 +44,6 @@ import '../../../packages/decision-lab/test/thesis-review.test.mjs';
 import '../../../packages/decision-lab/test/thesis-review-reference.test.mjs';
 import '../../../packages/decision-lab/test/review-evidence.test.mjs';
 import '../../../packages/decision-lab/test/review-journal.test.mjs';
+import '../../../packages/decision-lab/test/hedge-comparison.test.mjs';
+import '../../../packages/decision-lab/test/hedge-reference.test.mjs';
+import '../../../packages/decision-lab/test/hedge-evidence.test.mjs';
