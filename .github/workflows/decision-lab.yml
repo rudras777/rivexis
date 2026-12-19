@@ -88,9 +88,11 @@ jobs:
         working-directory: apps/web
         run: >-
           node ../../node_modules/@playwright/test/cli.js test cookie-consent.spec.ts
-          --config playwright.compatibility.config.ts --project=firefox
-          --grep 'without JavaScript public content'
+          --config ../../scripts/decision-lab/playwright.firefox-nojs.config.mts --project=firefox
           --repeat-each=20 --max-failures=1
+      - name: Require complete separate no-JavaScript diagnostic evidence
+        if: always()
+        run: node scripts/decision-lab/verify-firefox-nojs.mjs
       - name: Record bounded fixture failure context
         if: always()
         run: node scripts/decision-lab/print-firefox-diagnostics.mjs
