@@ -47,3 +47,6 @@ import '../../../packages/decision-lab/test/review-journal.test.mjs';
 import '../../../packages/decision-lab/test/hedge-comparison.test.mjs';
 import '../../../packages/decision-lab/test/hedge-reference.test.mjs';
 import '../../../packages/decision-lab/test/hedge-evidence.test.mjs';
+import '../../../packages/decision-lab/test/hidden-exposure.test.mjs';
+import '../../../packages/decision-lab/test/exposure-reference.test.mjs';
+import '../../../packages/decision-lab/test/exposure-evidence.test.mjs';

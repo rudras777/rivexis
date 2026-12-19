@@ -102,3 +102,8 @@ The five models above now have local UI candidates at `/decision-lab/yield` and 
 ## Manual hedge comparison —19 December2026
 
 manual-hedge-comparison@0.1.0: additive manual signed linear hedge and cash-cost comparison, explicit basis/coverage/funding/margin shortfalls; exact Decimal kernel plus separate replay evidence. No venue validation or live adapter. [Contract](HEDGE_COMPARISON_20261219.md).
+
+
+## Manual Hidden Exposure —19 December2026
+
+manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate qualitative dependencies, gross/net/liability/unknown residuals and conditional supplied-return shocks. Strict separate replay evidence and UI candidate. No verified adapter/protocol offset/probability. [Contract](HIDDEN_EXPOSURE_20261219.md).

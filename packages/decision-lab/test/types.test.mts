@@ -208,3 +208,16 @@ evaluateHedgeComparison({...hedgeInput,positionReturn:0.1});
 hedgeResult.fundingAssessment.venueValidated=true;
 // @ts-expect-error No verified market data mode is accepted.
 evaluateHedgeComparison({...hedgeInput,dataMode:'VERIFIED_OBSERVATION'});
+
+import {evaluateHiddenExposure,type HiddenExposureInput,type ExposureNode} from '../index.mjs';
+declare const exposureInput:HiddenExposureInput;
+const exposureResult=evaluateHiddenExposure(exposureInput);
+// @ts-expect-error Economic value must remain an exact decimal string.
+const numericExposure:HiddenExposureInput={...exposureInput,positions:[{positionId:'position',nodeId:'token',side:'ASSET',value:100,sourceLabel:'Manual',sourceAsOf:'2026-01-01T00:00:00Z',maximumAgeSeconds:300}]};
+// @ts-expect-error A composite cannot claim its own directly counted asset.
+const doubleCountedNode:ExposureNode={id:'wrapper',kind:'COMPOSITE',assetId:'manual:eth',sourceLabel:'Manual',sourceAsOf:'2026-01-01T00:00:00Z',maximumAgeSeconds:300};
+// @ts-expect-error Underlying exposures are immutable.
+exposureResult.exposures.push({});
+// @ts-expect-error Manual source cannot become verified.
+exposureResult.graphSources[0].verified=true;
+void numericExposure;void doubleCountedNode;

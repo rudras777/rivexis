@@ -27,3 +27,8 @@ The added Decision Lab CI workflow uses the same pinned checkout/setup-node acti
 ## Manual hedge comparison —19 December2026
 
 Manual hedge implementation adds zero providers, dependencies, subscriptions, persistence or mail. Public standard CI tests are partitioned, not removed; no new artifacts/cache/premium runners. Fresh hosting headroom and exact candidate checks remain required before frontend release. Additional expenditure INR0; no paid fallback.
+
+
+## Manual Hidden Exposure —19 December2026
+
+Hidden Exposure adds no provider, dependency, service, persistence or paid capability. The existing public standard-runner acceptance includes its tests; no new artifact/cache reservation or premium runner. Current hosting allowance requires fresh inspection before activation. Additional expenditure INR0; no paid fallback.

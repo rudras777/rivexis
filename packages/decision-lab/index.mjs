@@ -30,3 +30,5 @@ export * from './review-evidence.mjs';
 export * from './review-journal.mjs';
 export * from './hedge-comparison.mjs';
 export * from './hedge-evidence.mjs';
+export * from './hidden-exposure.mjs';
+export * from './hidden-exposure-evidence.mjs';
