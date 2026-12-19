@@ -275,3 +275,8 @@ Partial ModuleD now includes manual net-exit cost/principal/funding/residual acc
 ## Extended manual evidence —12December2026
 
 Partial P10/P11 building block: immutable replay/evidence adapter over the five new manual exit/yield models, distinct from portfolio evidence. Six focused tests,389package/753finance checks pass. Fingerprint binds inputs, not source/result attestation. Worker-backed Exit/Yield UI, validated import, opt-in device journal/revisions, outcome review and invalidation remain incomplete. No provider/storage/DB/monitor/email/wallet/deployment or new expense.
+
+
+## Manual hedge comparison —19 December2026
+
+P08.8 manual Hedge Comparison implemented, validation in progress; not deployed. P08 remains PARTIAL: validated empirical sizing, allocation optimizer, full multi-action/crisis and hidden-exposure graph remain outstanding. No new provider, account sync, durable monitor, email, wallet or spending activation. [Scope](HEDGE_COMPARISON_20261219.md).

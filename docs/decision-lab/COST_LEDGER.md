@@ -22,3 +22,8 @@ The local `reserveOptionalWork` helper demonstrates conservative70/85% warning/s
 Fresh local Browser observation of the Cloudflare account confirms Workers Free is the current plan: 100,000 requests/day, 10ms CPU/request, 3,000 build minutes/month. Account Today displayed1,417/100,000 requests and600/200,000 observability events. This month displayed6/3,000 build minutes,19.2k requests and65.2k CPU milliseconds. These are dated dashboard readings, not reserved capacity or a promise of future usage. Existing production remains Worker98cfb3c4 / main39ccf14. The new manual route adds no provider/database/auth/email operation; its delivery and inherited service-health check still consume existing hosting resources. No change to plans, limits, payment, quotas or infrastructure. Budget production reserve before each activation; suspend optional network work when unknown.
 
 The added Decision Lab CI workflow uses the same pinned checkout/setup-node actions and standard public Ubuntu runner. It uploads no additional artifacts and creates no new cache reservation or hosted service. Existing workflows and protected checks are unchanged. Free-plan hard limits are retained; no paid fallback is permitted. Additional charges incurred by this local implementation: INR0. Production activation remains pending applicable release approval and exact candidate checks.
+
+
+## Manual hedge comparison —19 December2026
+
+Manual hedge implementation adds zero providers, dependencies, subscriptions, persistence or mail. Public standard CI tests are partitioned, not removed; no new artifacts/cache/premium runners. Fresh hosting headroom and exact candidate checks remain required before frontend release. Additional expenditure INR0; no paid fallback.

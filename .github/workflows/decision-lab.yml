@@ -13,9 +13,9 @@ concurrency:
   group: decision-lab-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  isolated-workflow:
+  model-contracts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -26,10 +26,41 @@ jobs:
       - run: npm ci
       - run: python scripts/decision-lab/verify_freeze.py
       - run: node --test packages/decision-lab/test/*.test.mjs
+      - run: node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --lib ES2022,DOM packages/decision-lab/test/types.test.mts
+      - run: python scripts/decision-lab/test_require_acceptance.py
+  isolated-browser:
+    needs: model-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm ci
       - run: npm run build:web
-      - run: npx --no-install playwright install --with-deps chromium firefox webkit
-      - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.config.mts
-      - name: Build existing Worker format with the bounded portfolio client worker
+      - run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.config.mts --project=${{ matrix.browser }}
+  compiled-workflow:
+    needs: model-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_RIVEXIS_BUILD_SHA: ${{ github.sha }}
+      RIVEXIS_EXPECTED_BUILD_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build:web
+      - run: npx --no-install playwright install --with-deps chromium firefox
+      - name: Build existing Worker format with bounded client workers
         run: npm --workspace @rivexis/web run build:vinext
       - name: Verify real portfolio calculation and export through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.portfolio-worker.config.mts
@@ -39,6 +70,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.journal-worker.config.mts
       - name: Verify manual review and immutable history through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.review-worker.config.mts
+      - name: Verify manual hedge comparison through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.hedge-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-
@@ -50,4 +83,17 @@ jobs:
       - name: Record bounded fixture failure context
         if: always()
         run: node scripts/decision-lab/print-firefox-diagnostics.mjs
-      # No new artifact upload, cache reservation, hosted API or paid runner.
+  isolated-workflow:
+    if: ${{ always() }}
+    needs: [model-contracts, isolated-browser, compiled-workflow]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Require every existing acceptance group
+        env:
+          MODELS_RESULT: ${{ needs.model-contracts.result }}
+          BROWSERS_RESULT: ${{ needs.isolated-browser.result }}
+          COMPILED_RESULT: ${{ needs.compiled-workflow.result }}
+        run: python scripts/decision-lab/require_acceptance.py
+      # Standard public runners only. No new artifacts, cache reservations or paid service.
