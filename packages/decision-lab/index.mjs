@@ -28,3 +28,5 @@ export * from './local-journal.mjs';
 export * from './thesis-review.mjs';
 export * from './review-evidence.mjs';
 export * from './review-journal.mjs';
+export * from './hedge-comparison.mjs';
+export * from './hedge-evidence.mjs';

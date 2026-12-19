@@ -16,6 +16,7 @@ export const FEATURES = Object.freeze([
   ['Reverse Risk','/decision-lab/reverse-risk','loss budget reverse solver exposure limit',false],
   ['Borrow vs Sell','/decision-lab/compare','comparison liquidity loan sale cash goal',false],
   ['Portfolio Impact','/decision-lab/portfolio','holdings allocation rebalance stress weights',false],
+  ['Hedge Comparison','/decision-lab/hedge','hedge hedging funding basis margin linear exposure pnl',false],
   ['Return Research','/decision-lab/returns','csv import statistics benchmark volatility sharpe drawdown',false],
   ['Yield Analysis','/decision-lab/yield','yield apr apy lending staking pool lp rewards interest',false],
   ['Exit Analysis','/decision-lab/exit','exit liquidity order book slippage pool proceeds',false],
