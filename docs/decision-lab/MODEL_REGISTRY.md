@@ -112,3 +112,8 @@ manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate 
 ## Manual Allocation Candidates — 19 December 2026
 
 `manual-allocation-candidates@0.1.0` samples at most three debt-free long-only assets plus cash using the unchanged exact state-transition/covariance kernels. Declared costs/lots/locks/cash/weight/turnover/return/stress constraints, separate full-replay evidence and local worker-backed UI. No global optimum, global infeasibility, verified liquidity, market estimate or execution claim. [Contract and release gates](ALLOCATION_CANDIDATES_20261219.md). Development candidate; activation is recorded in exact-commit production evidence. INR0 additional services.
+
+
+## Supplied price-path replay —19 December2026
+
+`manual-path-replay@0.1.0`: exact unchanged-quantity price-return paths, declared cash growth, observed endpoint NAV/drawdown/recovery and retained restrictions. Dedicated local CSV/report workflow; no actual historical/protocol verification or cost-adjusted performance. [Contract, validation and release gates](PATH_REPLAY_20261219.md). Candidate not active until protected release and live acceptance. INR0.

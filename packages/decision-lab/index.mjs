@@ -34,3 +34,5 @@ export * from './hidden-exposure.mjs';
 export * from './hidden-exposure-evidence.mjs';
 export * from './allocation-candidates.mjs';
 export * from './allocation-evidence.mjs';
+export * from './path-replay.mjs';
+export * from './path-replay-evidence.mjs';

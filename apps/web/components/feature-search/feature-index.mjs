@@ -17,6 +17,7 @@ export const FEATURES = Object.freeze([
   ['Borrow vs Sell','/decision-lab/compare','comparison liquidity loan sale cash goal',false],
   ['Portfolio Impact','/decision-lab/portfolio','holdings allocation rebalance stress weights',false],
   ['Allocation Candidates','/decision-lab/allocation','allocation optimizer sampled candidates weights covariance costs rebalance',false],
+  ['Supplied Path Replay','/decision-lab/replay','supplied historical returns path replay nav drawdown buy and hold',false],
   ['Hidden Exposure','/decision-lab/exposure','look through underlying wrapper lp composition dependency graph exposure',false],
   ['Hedge Comparison','/decision-lab/hedge','hedge hedging funding basis margin linear exposure pnl',false],
   ['Return Research','/decision-lab/returns','csv import statistics benchmark volatility sharpe drawdown',false],

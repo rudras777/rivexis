@@ -1,5 +1,10 @@
 # Decision Lab V2.1 implementation tracker
 
+## Current reconciliation — supplied path replay candidate,19 December2026
+
+Production includes Allocation PR185 atdda6f90 / Worker97a30252, alongside earlier manual modules. CAP-11 now has an implemented development candidate for supplied price-return buy-and-hold path replay, exact NAV/observed drawdown/cash/locks, separate replay reports, CSV import and one bounded Worker. [Contract](PATH_REPLAY_20261219.md).510package/874finance/64independentFractionpaths and initial23Chromium checks pass. Final three-engine/compiled/protected/live acceptance remains pending; replay is not yet deployed or active. No verified historical-event dataset, protocol backtest, rebalancing or Monte Carlo claim. Full V2.1 stays PARTIAL and INR0. Earlier pending statements below are dated history.
+
+
 ## Current reconciliation — Allocation development, 19 December 2026
 
 Production includes manual review PR182, Hedge PR183 and Hidden Exposure PR184. Current production is `ebf262d048e4c459e6f36c5147a4c7fbefc43889`, Worker `8f6365b8`, automatic build `c17ad895-3cfd-41f6-b661-b43a06bb644d`. Earlier pending/no-UI entries below are historical. Each is bounded manual analysis, without verified live adapters, durable monitoring or account persistence.

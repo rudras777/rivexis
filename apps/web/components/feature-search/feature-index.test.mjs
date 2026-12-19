@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FEATURES,searchFeatures} from './feature-index.mjs';
 
 test('specific feature names and financial aliases resolve to existing tool routes',()=>{
-  for(const [query,href] of [['invalidation','/decision-lab/review'],['yield','/decision-lab/yield'],['slippage','/decision-lab/exit'],['csv','/decision-lab/returns'],['health factor','/workspace'],['gas fees','/workspace/transactions'],['token dilution','/decision-lab/pre-trade'],['journal','/decision-lab/journal'],['SETTINGS','/workspace/settings']]){
+  for(const [query,href] of [['path replay','/decision-lab/replay'],['invalidation','/decision-lab/review'],['yield','/decision-lab/yield'],['slippage','/decision-lab/exit'],['csv','/decision-lab/returns'],['health factor','/workspace'],['gas fees','/workspace/transactions'],['token dilution','/decision-lab/pre-trade'],['journal','/decision-lab/journal'],['SETTINGS','/workspace/settings']]){
     assert.equal(searchFeatures(query)[0]?.href,href,query);
   }
   assert.deepEqual(searchFeatures('xxxx-no-feature'),[]);
