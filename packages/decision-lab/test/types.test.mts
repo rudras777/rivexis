@@ -236,3 +236,17 @@ allocationResult.candidates.push({});
 // @ts-expect-error Wallet/borrowing actions are outside this spot candidate contract.
 const borrowAsAllocationAction:NonNullable<typeof allocationResult.best>['actions'][number]={kind:'borrow',liabilityId:'loan',amount:'10',fee:'0'};
 void borrowAsAllocationAction;
+
+import {evaluatePathReplay,type PathReplayInput} from '../index.mjs';
+declare const replayInput:PathReplayInput;
+const replayResult=evaluatePathReplay(replayInput);
+// @ts-expect-error Cash growth must remain an exact decimal string.
+evaluatePathReplay({...replayInput,cashReturn:0.01});
+// @ts-expect-error This model cannot impersonate a constant-weight rebalance.
+evaluatePathReplay({...replayInput,convention:'CONSTANT_WEIGHT'});
+// @ts-expect-error Manual price replay is never a protocol backtest.
+replayResult.protocolBacktest=true;
+// @ts-expect-error Dated path output is immutable.
+replayResult.path.push({});
+// @ts-expect-error Declared sources cannot become verified observations.
+replayResult.sources[0].verified=true;
