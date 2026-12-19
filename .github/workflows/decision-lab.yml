@@ -84,6 +84,13 @@ jobs:
           --config playwright.compatibility.config.ts --project=firefox
           --grep 'monitor rejects invalid block identity without replacing verified evidence|verification works with a manually supplied email when session storage is blocked'
           --repeat-each=20 --max-failures=1
+      - name: Diagnose observed Firefox public navigation without JavaScript
+        working-directory: apps/web
+        run: >-
+          node ../../node_modules/@playwright/test/cli.js test cookie-consent.spec.ts
+          --config playwright.compatibility.config.ts --project=firefox
+          --grep 'without JavaScript public content'
+          --repeat-each=20 --max-failures=1
       - name: Record bounded fixture failure context
         if: always()
         run: node scripts/decision-lab/print-firefox-diagnostics.mjs
