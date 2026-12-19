@@ -74,6 +74,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.hedge-worker.config.mts
       - name: Verify manual hidden exposure through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.exposure-worker.config.mts
+      - name: Verify bounded manual allocation candidates through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.allocation-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-

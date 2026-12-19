@@ -50,3 +50,6 @@ import '../../../packages/decision-lab/test/hedge-evidence.test.mjs';
 import '../../../packages/decision-lab/test/hidden-exposure.test.mjs';
 import '../../../packages/decision-lab/test/exposure-reference.test.mjs';
 import '../../../packages/decision-lab/test/exposure-evidence.test.mjs';
+import '../../../packages/decision-lab/test/allocation-candidates.test.mjs';
+import '../../../packages/decision-lab/test/allocation-reference.test.mjs';
+import '../../../packages/decision-lab/test/allocation-evidence.test.mjs';

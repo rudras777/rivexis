@@ -1,5 +1,12 @@
 # Decision Lab V2.1 implementation tracker
 
+## Current reconciliation — Allocation development, 19 December 2026
+
+Production includes manual review PR182, Hedge PR183 and Hidden Exposure PR184. Current production is `ebf262d048e4c459e6f36c5147a4c7fbefc43889`, Worker `8f6365b8`, automatic build `c17ad895-3cfd-41f6-b661-b43a06bb644d`. Earlier pending/no-UI entries below are historical. Each is bounded manual analysis, without verified live adapters, durable monitoring or account persistence.
+
+CAP-08 now has a development candidate for bounded debt-free long-only sampled Allocation with exact costs/lots/cash/locks/PSD/stress constraints, independent Fraction references, separate replay reports and an isolated worker-backed UI. [Contract](ALLOCATION_CANDIDATES_20261219.md). It remains inactive until exact-commit browser, compiled Worker, protected CI and production verification. Full V2.1 remains PARTIAL, including broader optimization, empirical sizing, multi-action/crisis workflows and verified/private/durable/enterprise/audit gates. Additional expenditure INR0. Identity remains RIVEXIS — Risk, Value, Execution, Analysis.
+
+
 ## Manual review interface candidate —19 December2026
 
 [Manual decision review](MANUAL_REVIEW_UI_20261219.md) adds rule replay, modeled-versus-supplied outcome comparison and separate local history controls over the existing exact models. Current candidate validation/activation is recorded in the append-only checkpoint; this is not yet a production acceptance claim. Historical source-only notes below describe earlier slices. CAP-06/15 remain partial: manual workflow does not verify sources, persist accounts, monitor continuously or deliver alerts. Production baseline is now PR181/b8d5def with public/authorized feature search and continuous landing flow; PR180 references below are history. INR0.

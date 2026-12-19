@@ -32,3 +32,5 @@ export * from './hedge-comparison.mjs';
 export * from './hedge-evidence.mjs';
 export * from './hidden-exposure.mjs';
 export * from './hidden-exposure-evidence.mjs';
+export * from './allocation-candidates.mjs';
+export * from './allocation-evidence.mjs';

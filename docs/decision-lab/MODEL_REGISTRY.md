@@ -107,3 +107,8 @@ manual-hedge-comparison@0.1.0: additive manual signed linear hedge and cash-cost
 ## Manual Hidden Exposure —19 December2026
 
 manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate qualitative dependencies, gross/net/liability/unknown residuals and conditional supplied-return shocks. Strict separate replay evidence and UI candidate. No verified adapter/protocol offset/probability. [Contract](HIDDEN_EXPOSURE_20261219.md).
+
+
+## Manual Allocation Candidates — 19 December 2026
+
+`manual-allocation-candidates@0.1.0` samples at most three debt-free long-only assets plus cash using the unchanged exact state-transition/covariance kernels. Declared costs/lots/locks/cash/weight/turnover/return/stress constraints, separate full-replay evidence and local worker-backed UI. No global optimum, global infeasibility, verified liquidity, market estimate or execution claim. [Contract and release gates](ALLOCATION_CANDIDATES_20261219.md). Development candidate; activation is recorded in exact-commit production evidence. INR0 additional services.
