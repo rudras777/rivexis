@@ -1,5 +1,13 @@
 # Decision Lab V2.1 implementation tracker
 
+## Manual review interface candidate —19 December2026
+
+[Manual decision review](MANUAL_REVIEW_UI_20261219.md) adds rule replay, modeled-versus-supplied outcome comparison and separate local history controls over the existing exact models. Current candidate validation/activation is recorded in the append-only checkpoint; this is not yet a production acceptance claim. Historical source-only notes below describe earlier slices. CAP-06/15 remain partial: manual workflow does not verify sources, persist accounts, monitor continuously or deliver alerts. Production baseline is now PR181/b8d5def with public/authorized feature search and continuous landing flow; PR180 references below are history. INR0.
+
+## Manual review development —19 December2026
+
+[Review journal core](REVIEW_JOURNAL_CORE_20261219.md) integrates the exact PR178/179 manual model/evidence blobs and adds a separate immutable review-history format. Fresh8 history/440 package/804 financial tests pass; SDK types, web types, AST228, Next build and freeze pass. Source-only development: no review UI, storage, source verification, monitoring, delivery or activation. CAP-06/15 remain partial. The current public search release is tracked independently in PR181; these development changes are excluded from it. INR0.
+
 ## Current release reconciliation —19 December2026
 
 Production frontend is PR180/`1bff2d6f9d66046f390bd96f774a0592359ed4e4`, Worker`dbf26552`; this includes prior PR175 manual Yield/Exit/CSV/portfolio and PR177 file-journal releases. The older pending/no-UI statements below are dated history, not today's deployment status. Actual acceptance and rollback are recorded in the append-only implementation checkpoint. The full mandate remains **PARTIAL**. RIVEXIS — Risk, Value, Execution, Analysis. Additional expenditure INR0.

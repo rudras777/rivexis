@@ -1,5 +1,7 @@
 # Initial model governance
 
+15 December addition: manual-thesis-invalidation@0.1.0 and manual-outcome-comparison@0.1.0 are private, locally verified building blocks only. Exact scalar thresholds, bounded immutable replay/event keys and comparable manual outcome differences; no independently verified actuals, journal/UI integration, notification or activation. See [methods and validation](THESIS_REVIEW_MODELS_20261215.md). Earlier dated status entries remain historical.
+
 Owner: Rivexis implementation owner; independent external validator not appointed. Internal arithmetic checks are not an independent audit. Manual-state and four bounded manual Pre-Trade calculators are production-active; see MANUAL_RELEASE_20261206.md and PRETRADE_RELEASE_20261206.md. Reverse models remain inactive.
 
 | Model | Version | Purpose / data | Method / units | Validation / exclusions | Release status |
@@ -87,3 +89,11 @@ Extended evidence adapter: strict immutable dispatch over five new manual exit/y
 ## Manual Yield and Exit interface candidates —15December2026
 
 The five models above now have local UI candidates at `/decision-lab/yield` and `/decision-lab/exit`, using one bounded worker per screen and the unchanged strict evidence adapter. Prior12December “no UI” entries are historical kernel receipts. Concise copy, explicit missing inputs, conditional/infeasible/stale results and exact local exports are documented in [the interface guide](MANUAL_YIELD_EXIT_UI_20261215.md). These routes remain unreleased; manual-rate yield remains flat-principal/same-currency, and LP remains equal-value50/50. Live rates, executable quotes, actual protocol withdrawals, leveraged yield and full-module completion are not activated or claimed. Additional expenditure₹0.
+
+## Manual review evidence candidate —15December2026
+
+`RIVEXIS_MANUAL_REVIEW_REPORT_V1` replays the two manual thesis/outcome models, retaining declared source/time, exact results and content-bound inputs without attestation. Separate format; original Yield/Exit importer and local journal remain unchanged. Eight focused evidence cases; no UI or activation. [Scope and limits](REVIEW_EVIDENCE_20261215.md). PR177 journal is now live at7b308f8; model PR178 and this evidence remain development-only. ₹0 additional services.
+
+## Review history integration —19 December2026
+
+`review-journal.mjs` is a bounded interchange/history adapter over the exact manual review models, not an additional financial model. Separate V1 format, full replay, immutable observation IDs, explicit criteria versions, per-decision chronological revisions.8 history tests/440 package/804 combined financial tests passed locally. No UI, persistence, source verification or activation is included; see [dated scope](REVIEW_JOURNAL_CORE_20261219.md).

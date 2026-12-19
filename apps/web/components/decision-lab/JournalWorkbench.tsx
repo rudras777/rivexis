@@ -33,7 +33,7 @@ export function JournalWorkbench(){
  function open(){if(disabled||!source)return;invalidate();job.run({kind:'OPEN',text:source.text},payload=>{setJournal(JSON.parse(payload) as LocalJournal);setDecision('');setLabel('');setReport(null);setSource(null);setFileKey(value=>value+1);setNotice('Journal opened in this session.');})}
  function download(){if(disabled||!journal.revisions.length)return;invalidate();job.run({kind:'EXPORT',journal},payload=>{const url=URL.createObjectURL(new Blob([payload],{type:'application/json'})),anchor=document.createElement('a');anchor.href=url;anchor.download='rivexis-local-journal-v1.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice('Download requested.');})}
  return <main className={`${styles.page} ${layout.page} ${journalStyle.page}`}>
-  <header className={styles.header}><Brand/><nav aria-label="Decision Lab navigation"><Link prefetch={false} href="/decision-lab">Decision Lab</Link><Link prefetch={false} href="/decision-lab/yield">Yield</Link><Link prefetch={false} href="/decision-lab/exit">Exit</Link></nav></header>
+  <header className={styles.header}><Brand/><nav aria-label="Decision Lab navigation"><Link prefetch={false} href="/decision-lab/review">Review</Link><Link prefetch={false} href="/decision-lab">Decision Lab</Link><Link prefetch={false} href="/decision-lab/yield">Yield</Link><Link prefetch={false} href="/decision-lab/exit">Exit</Link></nav></header>
   <section className={styles.intro}><h1>Decision journal</h1></section>
   <div className={layout.workspace}>
    <section aria-labelledby="journal-inputs"><h2 id="journal-inputs">Add a revision</h2><form className={styles.form} method="post" onSubmit={append}><fieldset className={styles.fields} disabled={!job.hydrated}>
