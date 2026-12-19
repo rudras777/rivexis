@@ -280,3 +280,8 @@ Partial P10/P11 building block: immutable replay/evidence adapter over the five 
 ## Manual hedge comparison —19 December2026
 
 P08.8 manual Hedge Comparison implemented, validation in progress; not deployed. P08 remains PARTIAL: validated empirical sizing, allocation optimizer, full multi-action/crisis and hidden-exposure graph remain outstanding. No new provider, account sync, durable monitor, email, wallet or spending activation. [Scope](HEDGE_COMPARISON_20261219.md).
+
+
+## Manual Hidden Exposure —19 December2026
+
+P08.9 manual graph kernel/evidence/UI candidate implemented;473package/837finance and Chromium21 focused browser pass. Final three-engine/full/compiled/protected/live gates outstanding; not deployed. Full P08/V2.1 remains PARTIAL. No private sync/live adapter/monitoring/email/wallet/spending activation.
