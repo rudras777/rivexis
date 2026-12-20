@@ -117,3 +117,8 @@ manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate 
 ## Supplied price-path replay —19 December2026
 
 `manual-path-replay@0.1.0`: exact unchanged-quantity price-return paths, declared cash growth, observed endpoint NAV/drawdown/recovery and retained restrictions. Dedicated local CSV/report workflow; no actual historical/protocol verification or cost-adjusted performance. [Contract, validation and release gates](PATH_REPLAY_20261219.md). Candidate not active until protected release and live acceptance. INR0.
+
+
+## Manual sequence editor —20December2026
+
+`manual-sequence-workbench@0.1.0`, `RIVEXIS_MANUAL_SEQUENCE_REPORT_V1`: bounded manual orchestrator over unchanged exact strategy-comparison/state kernels; two ordered paths plus no-action,8steps each, stopped-prefix and unknown-terminal handling, explicit common source and replay. [Contract](SEQUENCE_WORKBENCH_20261220.md). Development only until protected/compiled/live acceptance. No new loan/protocol/execution model or source attestation; fullV2.1PARTIAL, INR0.
