@@ -1,5 +1,10 @@
 # Decision Lab V2.1 implementation tracker
 
+## Sequence workflow development —20December2026
+
+Path Replay PR186 is active at8b44903/Workera18cff62; older pending entries below are historical. CAP-10 now has a contained manual sequence editor/evidence candidate over unchanged shared accounting/terminal models, two ordered alternatives plus no-action, stopped-prefix ledgers and local report replay. [Contract](SEQUENCE_WORKBENCH_20261220.md). Model/SDK/build and initial browser checks pass; final layout, compiled/protected/live acceptance remains pending. Not yet deployed or active. FullV2.1 staysPARTIAL, additional expenditureINR0; verified/protocol/durable/private/advanced actions remain separate gates.
+
+
 ## Current reconciliation — supplied path replay candidate,19 December2026
 
 Production includes Allocation PR185 atdda6f90 / Worker97a30252, alongside earlier manual modules. CAP-11 now has an implemented development candidate for supplied price-return buy-and-hold path replay, exact NAV/observed drawdown/cash/locks, separate replay reports, CSV import and one bounded Worker. [Contract](PATH_REPLAY_20261219.md).510package/874finance/64independentFractionpaths and initial23Chromium checks pass. Final three-engine/compiled/protected/live acceptance remains pending; replay is not yet deployed or active. No verified historical-event dataset, protocol backtest, rebalancing or Monte Carlo claim. Full V2.1 stays PARTIAL and INR0. Earlier pending statements below are dated history.

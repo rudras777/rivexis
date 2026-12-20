@@ -250,3 +250,13 @@ replayResult.protocolBacktest=true;
 replayResult.path.push({});
 // @ts-expect-error Declared sources cannot become verified observations.
 replayResult.sources[0].verified=true;
+
+import {evaluateSequenceWorkbench,type SequenceWorkbenchInput} from '../index.mjs';
+declare const sequenceInput:SequenceWorkbenchInput;
+const sequenceResult=evaluateSequenceWorkbench(sequenceInput).result;
+// @ts-expect-error Decimal money is a string, never a floating point value.
+evaluateSequenceWorkbench({...sequenceInput,comparison:{...sequenceInput.comparison,requiredWithdrawal:0.1}});
+// @ts-expect-error Sources remain unverified.
+sequenceResult.source.verified=true;
+// @ts-expect-error Ordered output cannot be rewritten.
+sequenceResult.plans[0].steps.push({});

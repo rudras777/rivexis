@@ -36,3 +36,5 @@ export * from './allocation-candidates.mjs';
 export * from './allocation-evidence.mjs';
 export * from './path-replay.mjs';
 export * from './path-replay-evidence.mjs';
+
+export {evaluateSequenceWorkbench,createSequenceEvidence,importSequenceEvidence} from './sequence-workbench.mjs';

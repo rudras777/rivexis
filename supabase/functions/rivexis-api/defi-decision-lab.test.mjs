@@ -56,3 +56,4 @@ import '../../../packages/decision-lab/test/allocation-evidence.test.mjs';
 import '../../../packages/decision-lab/test/path-replay.test.mjs';
 import '../../../packages/decision-lab/test/path-replay-reference.test.mjs';
 import '../../../packages/decision-lab/test/path-replay-evidence.test.mjs';
+import '../../../packages/decision-lab/test/sequence-workbench.test.mjs';
