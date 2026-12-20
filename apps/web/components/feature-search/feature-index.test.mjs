@@ -16,3 +16,5 @@ test('catalog is unique, frozen, bounded and limited to fixed same-origin featur
   assert.deepEqual(searchFeatures('<script>alert(1)</script>'),[]);
   assert.deepEqual(searchFeatures('yield'+' '.repeat(91)+'ignored'),searchFeatures('yield'));
 });
+
+test('return-floor research resolves to the existing allocation view',()=>{assert.equal(searchFeatures('return floor comparison')[0].href,'/decision-lab/allocation')});

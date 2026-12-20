@@ -274,3 +274,15 @@ bootstrapResult.batches[0].endingValues.push({});
 bootstrapResult.sources[0].verified=true;
 // @ts-expect-error Bootstrap is never a protocol-state backtest.
 bootstrapResult.protocolBacktest=true;
+
+import {evaluateAllocationCurve,type AllocationCurveInput} from '../index.mjs';
+declare const allocationCurveInput:AllocationCurveInput;
+const allocationCurveResult=evaluateAllocationCurve(allocationCurveInput).result;
+// @ts-expect-error Return floors are exact decimal strings.
+evaluateAllocationCurve({...allocationCurveInput,returnFloors:[0.1,0.2]});
+// @ts-expect-error Results cannot be presented as verified market observations.
+allocationCurveResult.source.verified=true;
+// @ts-expect-error Finite comparison cannot claim a global optimum.
+allocationCurveResult.search.globalOptimumClaimed=true;
+// @ts-expect-error Nested evaluations remain immutable.
+allocationCurveResult.points[0].evaluation.best!.actions.push({});

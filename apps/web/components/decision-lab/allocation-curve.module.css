@@ -1,0 +1,5 @@
+.results{min-width:0}.results p,.results th,.results td,.results summary,.results li,.chart span{font-size:16px;line-height:1.65}.table{overflow:auto;max-width:100%;margin:24px 0}.table table{min-width:640px;table-layout:auto}.table th,.table td{padding:14px 12px;width:auto}.table:focus-visible{outline:2px solid var(--brand);outline-offset:4px}.chart{margin:32px 0}.chart figcaption{font-size:18px;line-height:1.65}.chart>div{margin:24px 0}.labels{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.track{height:10px;margin-top:10px;background:var(--surface);border-radius:3px}.track span{display:block;height:100%;background:var(--brand);border-radius:3px}
+
+.editor>div{margin-block:20px}.editor>button{margin-block:4px 20px}.results{margin-bottom:24px}.results>details,.results>button{margin-block:24px}
+
+.editor{margin-top:24px}.editor>fieldset{margin-top:24px}.editor>fieldset>div{margin-block:16px}.editor>fieldset>button{margin-block:8px 16px}

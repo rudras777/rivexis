@@ -1,5 +1,10 @@
 # Decision Lab V2.1 implementation tracker
 
+## Current reconciliation — allocation return-floor candidate,20 December2026
+
+Bootstrap PR188 is active at66d4846 / Workered99cc51; older pending statements below are history. CAP-08 now adds a contained finite return-floor comparison candidate inside the existing Allocation view, reusing the unchanged engine for2–5explicit thresholds, full source/cost/ledger replay and bounded2280iterations. [Contract](ALLOCATION_CURVE_20261220.md). Local540package/904financial/64independentFractionledgers pass; final browser/compiled/protected/live acceptance pending. Not yet deployed or active. Continuous/global efficient frontier, risk parity, calibrated inputs, verified adapters/private sync/durable monitoring remain separate gates. FullV2.1PARTIAL, INR0.
+
+
 ## Current reconciliation — bootstrap research candidate, 20 December 2026
 
 Sequence Comparison PR187 is active at `2a1882f` / Worker `fd62f81a`; older pending entries below are historical. CAP-11 / mandate 8.6 now has a contained conditional joint-row bootstrap candidate over unchanged exact return/path/tail kernels: three declared seeds, complete supplied calibration, bounded debt-free positive-wealth paths, signed tails, seed sensitivity, one distribution chart and separate full-replay reports. [Contract and release gates](BOOTSTRAP_RESEARCH_20261220.md). Implemented and locally tested; not yet deployed or active. Calibrated/live/leveraged/protocol simulations, actual historical crisis verification, persistent private workspaces and durable monitoring remain separate gates. Full V2.1 PARTIAL; additional expenditure INR0. RIVEXIS — Risk, Value, Execution, Analysis.

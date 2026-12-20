@@ -127,3 +127,8 @@ manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate 
 ## Conditional manual bootstrap research —20 December2026
 
 `manual-bootstrap-research@0.1.0`, `RIVEXIS_MANUAL_BOOTSTRAP_REPORT_V1`: complete supplied joint-row sampling, three explicit deterministic seed batches, unchanged quantities/price-only cash-growth paths, signed horizon VaR/ES, anchored drawdown and exact histogram. Separate full replay; no source verification, crisis/serial dependence, leverage, costs, calibration, protocol, execution or forecast claim. [Contract and release gates](BOOTSTRAP_RESEARCH_20261220.md). Development candidate; exact-commit production receipt determines activation. INR0 additional services; full V2.1 PARTIAL.
+
+
+## Finite allocation return-floor comparison —20December2026
+
+`manual-allocation-curve@0.1.0` / `RIVEXIS_MANUAL_ALLOCATION_CURVE_V1`: additive nested calls to unchanged sampled Allocation, explicit2–5floors/12divisions, full replay, cost/source/empty-sample limits. No interpolation, continuous frontier, global optimum, recommendation or verified return claim. [Contract](ALLOCATION_CURVE_20261220.md). Candidate pending exact-commit protected/live acceptance, INR0. Original allocation kernels and reports unchanged.
