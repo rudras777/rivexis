@@ -41,3 +41,6 @@ export {evaluateSequenceWorkbench,createSequenceEvidence,importSequenceEvidence}
 
 export {evaluateBootstrapResearch,BOOTSTRAP_LIMITS} from './bootstrap-research.mjs';
 export {createBootstrapEvidence,importBootstrapEvidence} from './bootstrap-evidence.mjs';
+
+export * from './allocation-curve.mjs';
+export * from './allocation-curve-evidence.mjs';

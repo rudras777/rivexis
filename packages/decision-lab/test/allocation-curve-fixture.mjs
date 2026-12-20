@@ -1,0 +1,4 @@
+import {allocationFixture} from './allocation-fixture.mjs';
+export function allocationCurveFixture(){const allocation=allocationFixture();allocation.gridDivisions=10;return {schemaVersion:'1',modelId:'manual-allocation-curve',modelVersion:'0.1.0',dataMode:'MANUAL_HYPOTHETICAL',baseCurrency:allocation.baseCurrency,asOf:allocation.asOf,allocation,returnFloors:['0.1','0.15','0.18','0.25']}}
+
+export function allocationCurveMaximumFixture(){const f=allocationCurveFixture(),a=f.allocation;a.gridDivisions=12;a.maximumCashWeight='0.5';a.currentState.assets.push({...a.currentState.assets[1],id:'manual:c'});a.assetTerms.push({...a.assetTerms[1],assetId:'manual:c',expectedReturn:'0.3'});a.covarianceAssetIds.push('manual:c');a.covariance=[['0.04','0.015','0'],['0.015','0.09','0'],['0','0','0.16']];a.stressScenarios[0].returns.push({assetId:'manual:c',fraction:'-0.3'});f.returnFloors=['-0.1','0','0.1','0.2','0.4'];return f}

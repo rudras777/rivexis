@@ -59,3 +59,5 @@ import '../../../packages/decision-lab/test/path-replay-evidence.test.mjs';
 import '../../../packages/decision-lab/test/sequence-workbench.test.mjs';
 import '../../../packages/decision-lab/test/bootstrap-research.test.mjs';
 import '../../../packages/decision-lab/test/bootstrap-reference.test.mjs';
+
+import '../../../packages/decision-lab/test/allocation-curve.test.mjs';

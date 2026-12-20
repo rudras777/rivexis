@@ -16,7 +16,7 @@ export const FEATURES = Object.freeze([
   ['Reverse Risk','/decision-lab/reverse-risk','loss budget reverse solver exposure limit',false],
   ['Borrow vs Sell','/decision-lab/compare','comparison liquidity loan sale cash goal',false],
   ['Portfolio Impact','/decision-lab/portfolio','holdings allocation rebalance stress weights',false],
-  ['Allocation Candidates','/decision-lab/allocation','allocation optimizer sampled candidates weights covariance costs rebalance',false],
+  ['Allocation Candidates','/decision-lab/allocation','allocation optimizer sampled candidates weights covariance costs rebalance frontier return floor comparison',false],
   ['Bootstrap Research','/decision-lab/bootstrap','bootstrap seeded simulation simulations advanced monte carlo resampling distribution',false],
   ['Sequence Comparison','/decision-lab/sequences','sequence comparison ordered actions buy sell borrow repay',false],
   ['Supplied Path Replay','/decision-lab/replay','supplied historical returns path replay nav drawdown buy and hold',false],

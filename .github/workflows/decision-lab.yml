@@ -82,6 +82,8 @@ jobs:
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.sequence-worker.config.mts
       - name: Verify bounded seeded bootstrap research through the compiled Worker
         run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.bootstrap-worker.config.mts
+      - name: Verify nested allocation return-floor comparisons through the compiled Worker
+        run: node node_modules/@playwright/test/cli.js test --config scripts/decision-lab/playwright.curve-worker.config.mts
       - name: Diagnose the two observed Firefox baseline failures without retries
         working-directory: apps/web
         run: >-
