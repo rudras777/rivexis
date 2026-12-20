@@ -1,5 +1,10 @@
 # Decision Lab V2.1 implementation tracker
 
+## Current reconciliation — bootstrap research candidate, 20 December 2026
+
+Sequence Comparison PR187 is active at `2a1882f` / Worker `fd62f81a`; older pending entries below are historical. CAP-11 / mandate 8.6 now has a contained conditional joint-row bootstrap candidate over unchanged exact return/path/tail kernels: three declared seeds, complete supplied calibration, bounded debt-free positive-wealth paths, signed tails, seed sensitivity, one distribution chart and separate full-replay reports. [Contract and release gates](BOOTSTRAP_RESEARCH_20261220.md). Implemented and locally tested; not yet deployed or active. Calibrated/live/leveraged/protocol simulations, actual historical crisis verification, persistent private workspaces and durable monitoring remain separate gates. Full V2.1 PARTIAL; additional expenditure INR0. RIVEXIS — Risk, Value, Execution, Analysis.
+
+
 ## Sequence workflow development —20December2026
 
 Path Replay PR186 is active at8b44903/Workera18cff62; older pending entries below are historical. CAP-10 now has a contained manual sequence editor/evidence candidate over unchanged shared accounting/terminal models, two ordered alternatives plus no-action, stopped-prefix ledgers and local report replay. [Contract](SEQUENCE_WORKBENCH_20261220.md). Model/SDK/build and initial browser checks pass; final layout, compiled/protected/live acceptance remains pending. Not yet deployed or active. FullV2.1 staysPARTIAL, additional expenditureINR0; verified/protocol/durable/private/advanced actions remain separate gates.

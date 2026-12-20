@@ -260,3 +260,17 @@ evaluateSequenceWorkbench({...sequenceInput,comparison:{...sequenceInput.compari
 sequenceResult.source.verified=true;
 // @ts-expect-error Ordered output cannot be rewritten.
 sequenceResult.plans[0].steps.push({});
+
+import {evaluateBootstrapResearch,type BootstrapInput} from '../index.mjs';
+declare const bootstrapInput:BootstrapInput;
+const bootstrapResult=(await evaluateBootstrapResearch(bootstrapInput)).result;
+// @ts-expect-error Financial confidence remains an exact decimal string.
+evaluateBootstrapResearch({...bootstrapInput,confidence:0.95});
+// @ts-expect-error The model cannot impersonate independent per-asset sampling.
+evaluateBootstrapResearch({...bootstrapInput,sampling:'INDEPENDENT_ASSETS'});
+// @ts-expect-error Simulated output is immutable.
+bootstrapResult.batches[0].endingValues.push({});
+// @ts-expect-error Hypothetical sources cannot become verified.
+bootstrapResult.sources[0].verified=true;
+// @ts-expect-error Bootstrap is never a protocol-state backtest.
+bootstrapResult.protocolBacktest=true;

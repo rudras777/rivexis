@@ -38,3 +38,6 @@ export * from './path-replay.mjs';
 export * from './path-replay-evidence.mjs';
 
 export {evaluateSequenceWorkbench,createSequenceEvidence,importSequenceEvidence} from './sequence-workbench.mjs';
+
+export {evaluateBootstrapResearch,BOOTSTRAP_LIMITS} from './bootstrap-research.mjs';
+export {createBootstrapEvidence,importBootstrapEvidence} from './bootstrap-evidence.mjs';

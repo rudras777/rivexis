@@ -122,3 +122,8 @@ manual-hidden-exposure@0.1.0: explicit recursive economic composition, separate 
 ## Manual sequence editor —20December2026
 
 `manual-sequence-workbench@0.1.0`, `RIVEXIS_MANUAL_SEQUENCE_REPORT_V1`: bounded manual orchestrator over unchanged exact strategy-comparison/state kernels; two ordered paths plus no-action,8steps each, stopped-prefix and unknown-terminal handling, explicit common source and replay. [Contract](SEQUENCE_WORKBENCH_20261220.md). Development only until protected/compiled/live acceptance. No new loan/protocol/execution model or source attestation; fullV2.1PARTIAL, INR0.
+
+
+## Conditional manual bootstrap research —20 December2026
+
+`manual-bootstrap-research@0.1.0`, `RIVEXIS_MANUAL_BOOTSTRAP_REPORT_V1`: complete supplied joint-row sampling, three explicit deterministic seed batches, unchanged quantities/price-only cash-growth paths, signed horizon VaR/ES, anchored drawdown and exact histogram. Separate full replay; no source verification, crisis/serial dependence, leverage, costs, calibration, protocol, execution or forecast claim. [Contract and release gates](BOOTSTRAP_RESEARCH_20261220.md). Development candidate; exact-commit production receipt determines activation. INR0 additional services; full V2.1 PARTIAL.
